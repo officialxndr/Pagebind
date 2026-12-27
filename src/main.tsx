@@ -1,0 +1,34 @@
+import { createRoot } from 'react-dom/client'
+import { App } from './App'
+import { apply } from './appearance'
+import { call, config, inDesktop, inPanel, setConfig } from './config'
+import { loadPageStates } from './local'
+import { connect, disconnect, open } from './space'
+import { startTabs } from './tabs'
+import './styles.css'
+
+apply()
+// The Windows app has no tabs: web links go to the default browser.
+if (inDesktop) { const own = window.open.bind(window); window.open = (u, ...more) => { const url = String(u ?? ''); if (!/^(https?|mailto|tel):/.test(url)) return own(u, ...more); void (window as any).__TAURI_INTERNALS__.invoke('plugin:opener|open_url', { url }); return null } }
+const link = new URLSearchParams(location.search).get('p')
+async function boot() {
+  if (link) { const { Public } = await import('./Public'); return createRoot(document.getElementById('root')!).render(<Public token={link} />) }
+  await loadPageStates()
+  const url = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '')
+  // Home Assistant can give the panel a new path, so a hosted app always uses the address it was opened from.
+  if (config.hosted && config.server && config.server.url !== url) setConfig({ server: { ...config.server, url } })
+  if (!inDesktop && !config.hosted) {
+    try { if ((await call('GET', 'info', undefined, { url, token: '' })).app === 'homeleaf') setConfig({ hosted: true }) } catch { /* no server here: work locally */ }
+  }
+  await Promise.all(config.spaces.map(s => open(s.id)))
+  startTabs()
+  createRoot(document.getElementById('root')!).render(<App />)
+  void connect()
+}
+void boot()
+if (!link) addEventListener('online', () => void connect())
+addEventListener('pagehide', e => { if (!e.persisted) disconnect() })
+// A file dropped where nothing takes it must not replace the app with that file.
+for (const t of ['dragover', 'drop'] as const) addEventListener(t, e => { if (!e.defaultPrevented && e.dataTransfer?.types.includes('Files')) e.preventDefault() })
+void navigator.storage?.persist?.()
+if (import.meta.env.PROD && !inDesktop && !inPanel && 'serviceWorker' in navigator) void navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {})

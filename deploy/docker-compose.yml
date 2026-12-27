@@ -1,0 +1,12 @@
+services:
+  pagebind:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    image: pagebind
+    restart: unless-stopped
+    ports: ["8420:8420"]
+    environment:
+      PAGEBIND_MODE: full # or "sync" for the lightweight server without the web app
+      TZ: Etc/UTC # your time zone, used for the nightly backup
+    volumes: ["pagebind:/data"]
+volumes:
+  pagebind:
