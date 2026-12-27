@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Pagebind",
-  "version": "0.23.0",
+  "version": "0.23.1",
   "identifier": "app.homeleaf.desktop",
   "build": {
     "frontendDist": "../dist/web",

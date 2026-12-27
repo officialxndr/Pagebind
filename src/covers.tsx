@@ -21,22 +21,24 @@ export function CoverOf({ value, small, y }: { value: string; small?: boolean; y
   if (bad) return <div className="cover missing">{small ? '' : 'This picture could not be loaded.'}</div>
   return url ? <img className="cover" style={y === undefined ? undefined : { objectPosition: `center ${y}%` }} src={url} alt="" loading={small ? 'lazy' : undefined} draggable={false} crossOrigin={isUnsplash(url) ? 'anonymous' : undefined} onError={() => setBad(true)} /> : null
 }
-/** A cover that can be dragged up and down to choose the part that shows. */
+/** A cover with a button to choose the part that shows: drag it up or down, then save or cancel. */
 export function MoveCover({ space, page: p }: { space: Space; page: Page }) {
-  const box = useRef<HTMLDivElement>(null), [y, setY] = useState<number | null>(null), [touch, setTouch] = useState(false), [can, setCan] = useState(false), at = y ?? p.coverY ?? 50
+  const box = useRef<HTMLDivElement>(null), start = useRef<HTMLButtonElement>(null), [y, setY] = useState<number | null>(null), [held, setHeld] = useState(false), [can, setCan] = useState(false), on = y !== null, at = y ?? p.coverY ?? 50
   /** How much taller the picture is than the space it has. */
   const room = () => { const i = box.current?.querySelector('img'); return i?.naturalWidth ? Math.max(i.clientWidth / i.naturalWidth, i.clientHeight / i.naturalHeight) * i.naturalHeight - i.clientHeight : 0 }
-  const look = () => setCan(room() > 4), fit = (v: number) => Math.round(Math.max(0, Math.min(100, v)) * 10) / 10, keep = (v: number) => space.set(p.id, { coverY: v === 50 ? undefined : v })
-  useEffect(() => { const o = new ResizeObserver(look); o.observe(box.current!); setTouch(false); look(); return () => o.disconnect() }, [p.cover])
+  const look = () => setCan(room() > 4), fit = (v: number) => Math.round(Math.max(0, Math.min(100, v)) * 10) / 10
+  const done = (keep: boolean) => { if (keep) space.set(p.id, { coverY: at === 50 ? undefined : at }); setY(null); setTimeout(() => start.current?.focus({ preventScroll: true })) }
+  useEffect(() => { const o = new ResizeObserver(look); o.observe(box.current!); setY(null); look(); return () => o.disconnect() }, [p.cover])
+  useEffect(() => { if (on) box.current?.focus({ preventScroll: true }) }, [on])
   const down = (e: React.PointerEvent) => {
-    if (e.button || !can || e.pointerType === 'touch' && !touch || (e.target as Element).closest('a,button')) return
-    const el = box.current!, from = at, top = e.clientY, r = room(); let now = from, moved = false; el.setPointerCapture(e.pointerId)
-    const move = (e: PointerEvent) => { if (!moved && Math.abs(e.clientY - top) < 3) return; moved = true; setY(now = fit(from - (e.clientY - top) / r * 100)) }
-    const end = (e: Event) => { el.removeEventListener('pointermove', move); for (const k of ['pointerup', 'pointercancel']) el.removeEventListener(k, end); if (moved && e.type === 'pointerup') keep(now); setY(null) }
+    if (!on || e.button || (e.target as Element).closest('a,button')) return
+    const el = box.current!, from = at, top = e.clientY, r = room(); if (r <= 0) return; el.setPointerCapture(e.pointerId); setHeld(true)
+    const move = (e: PointerEvent) => setY(fit(from - (e.clientY - top) / r * 100)), end = () => { el.removeEventListener('pointermove', move); for (const k of ['pointerup', 'pointercancel']) el.removeEventListener(k, end); setHeld(false) }
     el.addEventListener('pointermove', move); for (const k of ['pointerup', 'pointercancel']) el.addEventListener(k, end)
   }
-  return <div ref={box} className={'cover-box' + (can ? ' can' : '') + (touch ? ' moving' : '') + (y !== null ? ' held' : '')} onLoadCapture={look} onPointerDown={down} {...(can && { role: 'slider', tabIndex: 0, 'aria-label': 'Position of the cover', 'aria-orientation': 'vertical' as const, 'aria-valuenow': Math.round(at), 'aria-valuemin': 0, 'aria-valuemax': 100, onKeyDown: (e: React.KeyboardEvent) => { const d = e.key === 'ArrowUp' ? -4 : e.key === 'ArrowDown' ? 4 : 0; if (d && e.target === e.currentTarget) { e.preventDefault(); keep(fit(at + d)) } } })}>
-    <CoverOf value={p.cover} y={at === 50 ? undefined : at} />{can && <><span className="cover-tip" aria-hidden="true">Drag to move</span><button className="cover-move" onClick={() => setTouch(!touch)}>{touch ? 'Done' : 'Move cover'}</button></>}<Credit c={p.credit} /></div>
+  const keys = (e: React.KeyboardEvent) => { const d = e.key === 'ArrowUp' ? -4 : e.key === 'ArrowDown' ? 4 : 0; if (e.key === 'Escape') { e.preventDefault(); done(false) } else if (e.target !== e.currentTarget) return; else if (e.key === 'Enter') { e.preventDefault(); done(true) } else if (d) { e.preventDefault(); setY(fit(at + d)) } }
+  return <div ref={box} className={'cover-box' + (on ? ' moving' : '') + (held ? ' held' : '')} onLoadCapture={look} onPointerDown={down} {...(on && { role: 'slider', tabIndex: 0, 'aria-label': 'Position of the cover', 'aria-orientation': 'vertical' as const, 'aria-valuenow': Math.round(at), 'aria-valuemin': 0, 'aria-valuemax': 100, onKeyDown: keys })}>
+    <CoverOf value={p.cover} y={at === 50 ? undefined : at} />{on ? <><span className="cover-tip" aria-hidden="true">Drag the picture up or down</span><span className="cover-acts"><button onClick={() => done(false)}>Cancel</button><button className="save" onClick={() => done(true)}>Save position</button></span></> : can && <span className="cover-acts idle"><button ref={start} onClick={() => setY(at)}>Reposition cover</button></span>}<Credit c={p.credit} /></div>
 }
 export const Credit = ({ c }: { c?: Page['credit'] }) => c ? <p className="credit">Photo by <a href={c.url + UTM} target="_blank" rel="noreferrer">{c.name}</a> on <a href={'https://unsplash.com/' + UTM} target="_blank" rel="noreferrer">Unsplash</a></p> : null
 

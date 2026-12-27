@@ -30,7 +30,7 @@ Pagebind is an open source workspace in the spirit of Notion that you host yours
 - **Easy to arrange:** drag blocks and pages anywhere, pick several blocks at once, and keep pages open in tabs
 - **Easy to find:** search in names and text, backlinks, favourites and a graph of how pages link
 - **Hard to lose:** page history, trash and page locks
-- Icons, covers (built in, uploaded, linked or from Unsplash) that you drag into place, reminders in the text, and a journal with a page for each day
+- Icons, covers (built in, uploaded, linked or from Unsplash) that you can reposition, reminders in the text, and a journal with a page for each day
 
 ### Databases
 
