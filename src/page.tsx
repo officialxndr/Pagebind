@@ -68,7 +68,7 @@ export function PageHistory({ space, id, onClose }: { space: Space; id: string; 
 }
 
 // ---------------------------------------------------------------- keys
-const KEYS: [string, [string, string][]][] = [
+export const KEYS: [string, [string, string][]][] = [
   ['Getting around', [['Search, or run a command', 'Ctrl K'], ['Show or hide the sidebar', 'Ctrl \\'], ['New page', 'Ctrl Alt N'], ['Today’s journal', 'Ctrl Alt T'], ['Settings', 'Ctrl ,'], ['This list', 'Ctrl /'], ['Close a side panel or menu', 'Esc']]],
   ['Tabs', [['Open a page in a new tab', 'Ctrl, and click'], ...(ownWindow ? [['New tab', 'Ctrl T'], ['Close this tab', 'Ctrl W'], ['Next or last tab', 'Ctrl Tab, Ctrl Shift Tab'], ['Go to a tab by its place', 'Ctrl 1 to 9'], ['Reopen the tab you closed', 'Ctrl Shift T']] as [string, string][] : [])]],
   ['Writing', [['Any kind of block', '/'], ['Mention a person, page or date', '@'], ['Set a reminder', '@remind tomorrow 9am'], ['Link to a page', '[['], ['Emoji', ':'], ['Bold, italic, underline', 'Ctrl B, I, U'], ['Strike through', 'Ctrl Shift S'], ['Code', 'Ctrl E'], ['Add a link', 'Ctrl K, with text marked'], ['Move into or out of the block above', 'Tab, Shift Tab'], ['Undo, redo', 'Ctrl Z, Ctrl Shift Z']]],

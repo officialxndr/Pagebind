@@ -1,7 +1,7 @@
 // Taking pages and items elsewhere, and a look at a page before going there.
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { FolderTree, House } from 'lucide-react'
-import { config } from './config'
+import { config, prefs } from './config'
 import { inTrash, open, spaces, useSnap, type Option, type Page, type Space } from './space'
 import { pageState } from './local'
 import { COMPUTED, newOption, propsOf, showTime, valueOf } from './values'
@@ -62,7 +62,7 @@ export function PagePeek({ space }: { space: Space }) {
   useEffect(() => {
     let t: ReturnType<typeof setTimeout> | undefined, on: Element | null = null; const off = () => { clearTimeout(t); on = null; setAt(null) }
     const over = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse' || e.buttons) return; const el = (e.target as Element).closest?.('[data-page-link],.bn-editor a[href*="#/"]') ?? null; if (el === on) return
+      if (e.pointerType !== 'mouse' || e.buttons || prefs().peeks === false) return; const el = (e.target as Element).closest?.('[data-page-link],.bn-editor a[href*="#/"]') ?? null; if (el === on) return
       off(); if (!el) return; const link = el.getAttribute('data-page-link') ?? ownLink((el as HTMLAnchorElement).href ?? '')?.page; if (!link) return
       on = el; t = setTimeout(() => el.isConnected && setAt({ id: link, box: el.getBoundingClientRect() }), 450)
     }

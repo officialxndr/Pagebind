@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Plus, Settings2, Table2, Trash2 } from 'lucide-react'
 import type { ChartSpec, Page, Space, View, Widget } from './space'
-import { newId } from './config'
+import { intoWeek, newId } from './config'
 import { byOrder, dayOf, iso, isDay, isDone, isPerson, kindOf, passes, plain, propsOf, rowsFor, valueOf } from './values'
 import { databases } from './cells'
 import { Draw, Filters, type VP } from './Database'
@@ -10,7 +10,7 @@ import { Menu, openRow, TextField, titleOf } from './ui'
 export interface Bucket { key: string; label: string; value: number | null; slot?: number }
 const NONE = '\0none', fmt = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 2 }), short = (n: number) => Math.abs(n) < 10000 ? fmt(n) : n.toLocaleString(undefined, { notation: 'compact', maximumFractionDigits: 1 })
 const bump = (d: Date, by: string) => { if (by === 'day') d.setDate(d.getDate() + 1); else if (by === 'week') d.setDate(d.getDate() + 7); else d.setMonth(d.getMonth() + 1) }
-const startOf = (s: string, by: string) => { const d = new Date(s + 'T12:00'); if (by === 'week') d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); if (by === 'month') d.setDate(1); return iso(d) }
+const startOf = (s: string, by: string) => { const d = new Date(s + 'T12:00'); if (by === 'week') d.setDate(d.getDate() - intoWeek(d)); if (by === 'month') d.setDate(1); return iso(d) }
 
 /** Sort rows into the bars, points or parts of a chart. */
 export function buckets(space: Space, db: Page, rows: Page[], c: ChartSpec): { list: Bucket[]; time: boolean } {

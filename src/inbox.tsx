@@ -4,7 +4,7 @@ import { AtSign, Bell, BellRing, MessageSquare, UserRoundCheck, X } from 'lucide
 import { DefaultThreadStoreAuth } from '@blocknote/core/comments'
 import { YjsThreadStore } from '@blocknote/core/yjs'
 import { inTrash, useSnap, type Page, type Prop, type Space } from './space'
-import { config, inDesktop, setConfig, useConfig } from './config'
+import { config, inDesktop, prefs, setConfig, useConfig } from './config'
 import { isDay, isDone, propsOf, showDate, showTime } from './values'
 import { Dialog, go, Icon, titleOf, toast } from './ui'
 
@@ -47,13 +47,13 @@ export function useNews(space: Space) {
   const snap = useSnap(space), c = useConfig(), [tick, setTick] = useState(0), list = useMemo(() => newsOf(space), [snap, tick, c.me]), seen = lastSeen(space), told = useRef(Date.now())
   useEffect(() => { const t = setInterval(() => setTick(n => n + 1), 20_000); return () => clearInterval(t) }, [])
   useEffect(() => {
-    const fresh = list.filter(n => n.at > told.current); if (!fresh.length) return
+    const quiet = prefs().quiet ?? [], fresh = list.filter(n => n.at > told.current && !quiet.includes(n.kind)); if (!fresh.length) return
     told.current = Math.max(...fresh.map(n => n.at)); const n = fresh.find(n => document.hidden || !location.hash.split('/').includes(n.page)); if (!n) return
     const t = titleOf(space.snap.pages[n.page]), msg = line(space, n)
     toast(`${t}. ${msg.length > 90 ? msg.slice(0, 90) + '…' : msg}`, { label: 'Open', run: () => go(space.id, n.page) })
     if (document.hidden && 'Notification' in window && Notification.permission === 'granted') { try { const o = new Notification(t, { body: msg, icon: './icon-192.png', tag: n.key }); o.onclick = () => { window.focus(); go(space.id, n.page) } } catch { /* phones only allow these from the service worker */ } }
   }, [list, space])
-  return { list, unread: list.filter(n => n.at > seen).length, seen }
+  return { list, unread: list.filter(n => n.at > seen && !c.prefs?.quiet?.includes(n.kind)).length, seen }
 }
 const ICONS = { note: MessageSquare, call: AtSign, given: UserRoundCheck, due: Bell }
 export function Inbox({ space, news, onClose }: { space: Space; news: { list: News[]; seen: number }; onClose: () => void }) {

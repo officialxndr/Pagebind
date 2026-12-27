@@ -4,21 +4,33 @@ import { EmojiPicker } from './emoji'
 import { Assistants } from './assistants'
 import { PublicLinks } from './share'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Check, Download, KeyRound, Laptop, Lock, LockOpen, Palette, Plug, RefreshCw, Server, Smartphone, Smile, Trash2, Upload, UserRound, Users, X } from 'lucide-react'
+import { ArrowDownUp, Bell, Check, Download, Info, Keyboard, KeyRound, Layers, Search, SlidersHorizontal, Laptop, Lock, LockOpen, Palette, Plug, RefreshCw, Server, Smartphone, Smile, Trash2, Upload, UserRound, Users, X } from 'lucide-react'
 import { ApiError, call, config, deviceName, inDesktop, inPanel, isOpenLine, setConfig, useConfig, type Me, type Role } from './config'
 import { become, colorFor, connect, disconnect, PEOPLE, setFace, setName, spaces, unsent, useSnap, useStatus, wipe, type Space } from './space'
 import { ACCENTS, FONTS, setLook, SHADES, shadeOf, useLook } from './appearance'
 import { Dialog, Menu, TextField, toast } from './ui'
 import { KeyForm, saveKey, unsplashReady } from './covers'
+import { About, Data, General, Keys, Notifications } from './Preferences'
+import { SpacesTab } from './Spaces'
 
 export const STATUS = { local: 'Only on this device', connecting: 'Connecting…', online: 'Synced', offline: 'Working offline', signedout: 'Signed out of server' }
 const when = (t: number) => { const m = Math.round((Date.now() - t) / 60000); return m < 2 ? 'Just now' : m < 60 ? `${m} minutes ago` : m < 1440 ? `${Math.round(m / 60)} hours ago` : new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) }
 
-export function Settings({ onClose, space, tab: first = 'look' }: { onClose: () => void; space: Space; tab?: string }) {
-  const [tab, setTab] = useState(first), hasServer = !!useConfig().server
-  const tabs = [['me', 'Profile', UserRound], ['look', 'Appearance', Palette], ['sync', 'Sync', RefreshCw], ['links', 'Connections', Plug], ...(hasServer ? [['people', 'People', Users], ['backups', 'Backups', Server], ['account', 'Account', KeyRound]] : [])] as [string, string, typeof Palette][]
-  return <Dialog onClose={onClose} className="settings" label="Settings"><nav><h2>Settings</h2>{tabs.map(([k, n, I]) => <button key={k} aria-current={tab === k} onClick={() => setTab(k)}><I size={18} />{n}</button>)}</nav>
-    <div className="pane"><button className="close" aria-label="Close settings" onClick={onClose}><X size={20} /></button>{tab === 'me' ? <Profile /> : tab === 'look' ? <Look /> : tab === 'sync' ? <Sync /> : tab === 'links' ? <Connections /> : tab === 'people' ? <People space={space} /> : tab === 'backups' ? <Backups /> : <Account />}</div></Dialog>
+type Part = [key: string, name: string, icon: typeof Palette, /** Other words someone may look for. */ words: string, needsServer?: true]
+const PARTS: [string, Part[]][] = [
+  ['You', [['me', 'Profile', UserRound, 'picture photo avatar emoji name colour cursor'], ['account', 'Account', KeyRound, 'password sign out devices sessions log out', true]]],
+  ['This device', [['general', 'General', SlidersHorizontal, 'start open week monday sunday clock time 12 24 hour spelling preview outline sidebar movement animation new pages width font'], ['look', 'Appearance', Palette, 'theme dark light black background accent colour font text size'], ['news', 'Notifications', Bell, 'comments mentions reminders inbox alerts'], ['keys', 'Shortcuts', Keyboard, 'keyboard keys']]],
+  ['Workspace', [['spaces', 'Spaces', Layers, 'delete leave space colour icon name rename new bring back'], ['people', 'People', Users, 'share members roles invite accounts public links', true], ['data', 'Import and export', ArrowDownUp, 'notion obsidian markdown csv zip download storage']]],
+  ['Server', [['sync', 'Sync', RefreshCw, 'server connect disconnect install encrypted https'], ['links', 'Connections', Plug, 'unsplash ai assistant mcp key claude'], ['backups', 'Backups', Server, 'restore download save', true]]],
+  ['', [['about', 'About', Info, 'version licence source github help problem']]],
+]
+export function Settings({ onClose, space, tab: first = 'look', bring }: { onClose: () => void; space: Space; tab?: string; bring: (l: File[]) => void }) {
+  const [tab, setTab] = useState(first), [q, setQ] = useState(''), hasServer = !!useConfig().server, words = q.toLowerCase().split(/\s+/).filter(Boolean), pane = useRef<HTMLDivElement>(null)
+  const parts = PARTS.map(([g, l]) => [g, l.filter(p => (hasServer || !p[4]) && words.every(w => `${p[1]} ${p[3]}`.toLowerCase().includes(w)))] as [string, Part[]]).filter(g => g[1].length), show = (k: string) => { setTab(k); pane.current?.scrollTo(0, 0) }
+  useEffect(() => void document.querySelector('.settings nav [aria-current=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' }), [tab])
+  return <Dialog onClose={onClose} className="settings" label="Settings"><nav><h2>Settings</h2><label className="set-find"><Search size={16} /><input type="search" aria-label="Find a setting" placeholder="Find a setting" value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && parts[0]) show(parts[0][1][0][0]); if (e.key === 'Escape' && q) { e.preventDefault(); e.stopPropagation(); setQ('') } }} /></label>
+    {parts.map(([g, l]) => <div key={g} role="group" aria-label={g || 'More'}>{g && <h4>{g}</h4>}{l.map(([k, n, I]) => <button key={k} aria-current={tab === k} onClick={() => show(k)}><I size={18} />{n}</button>)}</div>)}{!parts.length && <p className="muted pad small">Nothing here has that name.</p>}</nav>
+    <div className="pane" ref={pane}><button className="close" aria-label="Close settings" onClick={onClose}><X size={20} /></button>{tab === 'me' ? <Profile /> : tab === 'look' ? <Look space={space} /> : tab === 'sync' ? <Sync /> : tab === 'links' ? <Connections /> : tab === 'people' ? <People space={space} /> : tab === 'backups' ? <Backups /> : tab === 'general' ? <General /> : tab === 'news' ? <Notifications /> : tab === 'keys' ? <Keys /> : tab === 'spaces' ? <SpacesTab space={space} /> : tab === 'data' ? <Data space={space} bring={l => { onClose(); bring(l) }} /> : tab === 'about' ? <About /> : <Account />}</div></Dialog>
 }
 
 function Profile() {
@@ -32,13 +44,13 @@ function Profile() {
     <h3>Colour</h3><p className="muted">Behind your initial or emoji, and for your cursor when you write together.</p><div className="accents">{PEOPLE.map((p, i) => <button key={p} aria-label={`Colour ${i + 1}`} aria-pressed={p === color} style={{ background: p }} onClick={() => setFace({ color: p })}>{p === color && <Check size={18} />}</button>)}</div></>
 }
 
-function Look() {
-  const l = useLook()
+function Look({ space }: { space: Space }) {
+  const l = useLook(), c = useConfig(), snap = useSnap(space)
   useEffect(() => { FONTS.forEach(f => void f.load?.()) }, []) // so each name shows in its own font
   return <><h1>Appearance</h1><p className="muted">Saved on this device, so your phone and PC can look different.</p>
     <h3>Background</h3><div className="shades" role="group" aria-label="Background">{SHADES.map(s => <button key={s.id} aria-pressed={shadeOf(l).id === s.id} onClick={() => setLook({ ...(s.dark ? { night: s.id } : { light: s.id }), theme: s.dark ? 'dark' : 'light' })}><span data-theme={s.dark ? 'dark' : 'light'} style={{ background: s.bg }}><i style={{ background: s.side }} /><b /><b /><em /></span>{s.name}</button>)}</div>
     <label className="switch-line"><input type="checkbox" className="check" checked={l.theme === 'system'} onChange={e => setLook({ theme: e.target.checked ? 'system' : shadeOf(l).dark ? 'dark' : 'light' })} /><span>Match my device<small>{l.theme === 'system' ? `${SHADES.find(s => s.id === (l.light ?? 'white'))!.name} by day and ${SHADES.find(s => s.id === (l.night ?? 'slate'))!.name.toLowerCase()} when your device goes dark.` : `Goes between ${SHADES.find(s => s.id === (l.light ?? 'white'))!.name.toLowerCase()} and ${SHADES.find(s => s.id === (l.night ?? 'slate'))!.name.toLowerCase()}, the last light and dark ones you picked, along with your device.`}</small></span></label>
-    <h3>Accent colour</h3><div className="accents">{ACCENTS.map(([n, c]) => <button key={c} aria-label={n} title={n} aria-pressed={l.accent === c} style={{ background: c }} onClick={() => setLook({ accent: c })}>{l.accent === c && <Check size={18} />}</button>)}<label className="custom" aria-label="Choose any colour" title="Choose any colour" style={{ background: ACCENTS.some(a => a[1] === l.accent) ? undefined : l.accent }}><input type="color" value={l.accent} onChange={e => setLook({ accent: e.target.value })} /></label></div>
+    <h3>Accent colour</h3>{snap.color && !c.prefs?.plain && <p className="muted">“{snap.name}” has its own colour, which shows in its place while you are there. You can change that under Spaces.</p>}<div className="accents">{ACCENTS.map(([n, c]) => <button key={c} aria-label={n} title={n} aria-pressed={l.accent === c} style={{ background: c }} onClick={() => setLook({ accent: c })}>{l.accent === c && <Check size={18} />}</button>)}<label className="custom" aria-label="Choose any colour" title="Choose any colour" style={{ background: ACCENTS.some(a => a[1] === l.accent) ? undefined : l.accent }}><input type="color" value={l.accent} onChange={e => setLook({ accent: e.target.value })} /></label></div>
     <h3>Text size</h3><div className="choices">{([[15, 'Small'], [16, 'Normal'], [18, 'Large'], [20, 'Larger']] as const).map(([s, n]) => <button key={s} aria-pressed={l.size === s} onClick={() => setLook({ size: s })}>{n}</button>)}</div>
     <h3>Font</h3>{[...new Set(FONTS.map(f => f.kind))].map(k => <div key={k}><h4>{k}</h4><div className="fonts">{FONTS.filter(f => f.kind === k).map(f => <button key={f.id} aria-pressed={l.font === f.id} style={{ fontFamily: `${f.stack}, sans-serif` }} onClick={() => setLook({ font: f.id })}><b>{f.name}</b><span>The quick brown fox</span></button>)}</div></div>)}</>
 }

@@ -1,4 +1,4 @@
-import { newId, config } from './config'
+import { newId, config, hour12, intoWeek, prefs } from './config'
 import { COLORS, statusOptions, type Calc, type Filter, type Option, type Page, type Prop, type PropType, type Snap, type Sort, type Space, type Stage, type View } from './space'
 import { FormulaError, parse, run, str, type Val } from './formula'
 
@@ -15,7 +15,7 @@ export const addDays = (s: string, n: number) => { const d = new Date(dayOf(s) +
 export const daysBetween = (a: string, b: string) => Math.round((Date.parse(dayOf(b) + 'T00:00Z') - Date.parse(dayOf(a) + 'T00:00Z')) / 86_400_000)
 /** A new day that keeps the time an old date had, and how long it ran. */
 export const onDay = (day: string, was?: string): string => { if (!was || day.length !== 10) return day; const a = startOf(was), b = endOf(was), s = day + a.slice(10); return b === a ? s : `${s}/${addDays(b, daysBetween(a, day))}${b.slice(10)}` }
-export const clock = (d: Date) => d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+export const clock = (d: Date) => d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', hour12: hour12() })
 const DAY = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }), DAY_YEAR = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' }), NUMBER = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 })
 export const showDate = (s: string): string => { if (s.includes('/')) { const a = startOf(s), b = endOf(s); return `${showDate(a)} → ${dayOf(a) === dayOf(b) && b[10] === 'T' ? clock(new Date(b)) : showDate(b)}` } const d = new Date(dayOf(s) + 'T12:00'); return isNaN(+d) ? s : (d.getFullYear() !== new Date().getFullYear() ? DAY_YEAR : DAY).format(d) + (s[10] === 'T' ? `, ${clock(new Date(s))}` : '') }
 
@@ -132,10 +132,10 @@ export const SPANS: Record<Span, string> = { near: 'How soon', day: 'Day', week:
 export const canGroup = (p: Prop) => !['files', 'button'].includes(p.type)
 /** A group: what tells it from others, its name, and where it comes among them. */
 export interface Bucket { id: string; name: string; at: number | string }
-const monday = (d: string) => addDays(d, -((new Date(dayOf(d) + 'T12:00').getDay() + 6) % 7)), monthName = (d: string) => new Date(d + 'T12:00').toLocaleDateString(undefined, { month: 'long', year: 'numeric' })
+const monday = (d: string) => addDays(d, -intoWeek(new Date(dayOf(d) + 'T12:00'))) /* or whichever day the week begins with here */, monthName = (d: string) => new Date(d + 'T12:00').toLocaleDateString(undefined, { month: 'long', year: 'numeric' })
 /** The stretch of time a day belongs to. Its key is the first day of it, so a row put there can take that day. */
 export function dateBucket(d: string, by: Span = 'near', now = iso()): Bucket {
-  d = dayOf(d); const k = d + by + now; let b = buckets.get(k); if (!b) { if (buckets.size > 5000) buckets.clear(); buckets.set(k, b = findBucket(d, by, now)) } return b
+  d = dayOf(d); const k = d + by + now + (prefs().week ?? ''); let b = buckets.get(k); if (!b) { if (buckets.size > 5000) buckets.clear(); buckets.set(k, b = findBucket(d, by, now)) } return b
 }
 const buckets = new Map<string, Bucket>() // naming a month is slow, and a big database asks thousands of times
 function findBucket(d: string, by: Span, now: string): Bucket {

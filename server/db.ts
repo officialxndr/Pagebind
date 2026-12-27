@@ -14,7 +14,7 @@ const now = () => Date.now()
 const sha = (s: string) => createHash('sha256').update(s).digest('hex')
 export const newId = () => randomBytes(10).toString('hex')
 export const ID = /^[a-z0-9]{10,40}$/
-const KEEP_BACKUPS = 30
+const KEEP_BACKUPS = 30, KEEP_SPACES = 30 * 864e5
 
 function hash(password: string, salt = randomBytes(16)) {
   return salt.toString('hex') + ':' + scryptSync(password.normalize('NFKC'), salt, 32).toString('hex')
@@ -47,7 +47,8 @@ export class Store {
       CREATE TABLE IF NOT EXISTS templates(id TEXT PRIMARY KEY, name TEXT NOT NULL, icon TEXT NOT NULL, about TEXT NOT NULL, author TEXT NOT NULL, data BLOB NOT NULL, created INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS links(token TEXT PRIMARY KEY, space TEXT NOT NULL REFERENCES spaces ON DELETE CASCADE, page TEXT NOT NULL, kind TEXT NOT NULL, view TEXT NOT NULL, created INTEGER NOT NULL, UNIQUE(space,page,kind,view));
       CREATE TABLE IF NOT EXISTS keys(id TEXT PRIMARY KEY, token TEXT UNIQUE NOT NULL, user TEXT NOT NULL REFERENCES users ON DELETE CASCADE, name TEXT NOT NULL, write INTEGER NOT NULL, space TEXT NOT NULL, created INTEGER NOT NULL, seen INTEGER NOT NULL);
-      PRAGMA user_version=4;`)
+      CREATE TABLE IF NOT EXISTS gone(space TEXT PRIMARY KEY, user TEXT NOT NULL, name TEXT NOT NULL, at INTEGER NOT NULL, members TEXT NOT NULL);
+      PRAGMA user_version=5;`)
   }
 
   private get<T>(sql: string, ...a: any[]) { return this.db.prepare(sql).get(...a) as T | undefined }
@@ -107,6 +108,7 @@ export class Store {
   spaces(user: string) { return this.all<{ id: string; role: Role }>('SELECT space id,role FROM members m JOIN spaces s ON s.id=m.space WHERE user=? ORDER BY s.created', user) }
   role(space: string, user: string) { return this.get<{ role: Role }>('SELECT role FROM members WHERE space=? AND user=?', space, user)?.role }
   addSpace(id: string, owner: string) {
+    if (this.get('SELECT 1 FROM gone WHERE space=?', id)) return false // deleted: a device that still holds a copy must not bring it back
     if (this.get('SELECT 1 FROM spaces WHERE id=?', id)) return this.role(id, owner) !== undefined
     this.run('INSERT INTO spaces VALUES(?,?)', id, now())
     this.run('INSERT INTO members VALUES(?,?,?)', id, owner, 'owner')
@@ -116,6 +118,27 @@ export class Store {
   setMember(space: string, user: string, role: Role) { this.run('INSERT INTO members VALUES(?,?,?) ON CONFLICT DO UPDATE SET role=excluded.role', space, user, role) }
   removeMember(space: string, user: string) { this.run('DELETE FROM members WHERE space=? AND user=?', space, user) }
 
+  // ---- deleted spaces. Nobody can reach one, but whoever deleted it can bring it back for a while.
+  dropSpace(space: string, user: string, name: string) {
+    this.run('INSERT INTO gone VALUES(?,?,?,?,?) ON CONFLICT DO UPDATE SET user=excluded.user,name=excluded.name,at=excluded.at,members=excluded.members', space, user, name.slice(0, 200), now(), JSON.stringify(this.all('SELECT user,role FROM members WHERE space=?', space)))
+    this.run('DELETE FROM members WHERE space=?', space)
+  }
+  dropped(user: string) { return this.all<{ id: string; name: string; at: number }>("SELECT space id,name,at FROM gone WHERE user=? AND members<>'' AND at>? ORDER BY at DESC", user, now() - KEEP_SPACES) }
+  bringBack(space: string, user: string) {
+    if (!this.dropped(user).some(g => g.id === space)) return false
+    const l = JSON.parse(this.get<{ members: string }>('SELECT members FROM gone WHERE space=?', space)!.members) as { user: string; role: Role }[]
+    for (const m of l) if (this.get('SELECT 1 FROM users WHERE id=?', m.user)) this.setMember(space, m.user, m.role)
+    this.run('DELETE FROM gone WHERE space=?', space); return true
+  }
+  /** Remove for good what was deleted long ago. The id stays known, so that no old device sends the space back. */
+  sweep(before = now() - KEEP_SPACES) {
+    for (const { space } of this.all<{ space: string }>("SELECT space FROM gone WHERE members<>'' AND at<=?", before)) {
+      this.run('DELETE FROM spaces WHERE id=?', space) // takes its files and links along
+      this.run('DELETE FROM docs WHERE name=? OR substr(name,1,?)=?', 'space:' + space, space.length + 6, `page:${space}:`)
+      this.run("UPDATE gone SET members='' WHERE space=?", space)
+    }
+  }
+
   // ---- content
   loadDoc(name: string) { return this.get<{ data: Uint8Array }>('SELECT data FROM docs WHERE name=?', name)?.data }
   saveDoc(name: string, data: Uint8Array) { this.run('INSERT INTO docs VALUES(?,?,?) ON CONFLICT DO UPDATE SET data=excluded.data,updated=excluded.updated', name, data, now()) }
@@ -124,7 +147,7 @@ export class Store {
 
   // ---- public links. The token is all a visitor needs, so it is long and random.
   links(space: string) { return this.all<Link>('SELECT token,space,page,kind,view FROM links WHERE space=? ORDER BY created', space).map(l => ({ ...l })) }
-  link(token: string) { return this.get<Link>('SELECT token,space,page,kind,view FROM links WHERE token=?', token) }
+  link(token: string) { return this.get<Link>('SELECT token,space,page,kind,view FROM links WHERE token=? AND space NOT IN (SELECT space FROM gone)', token) }
   addLink(space: string, page: string, kind: string, view: string) { this.run('INSERT INTO links VALUES(?,?,?,?,?,?) ON CONFLICT DO NOTHING', randomBytes(24).toString('base64url'), space, page, kind, view, now()); return this.links(space).find(l => l.page === page && l.kind === kind && l.view === view)! }
   removeLink(space: string, token: string) { this.run('DELETE FROM links WHERE space=? AND token=?', space, token) }
 

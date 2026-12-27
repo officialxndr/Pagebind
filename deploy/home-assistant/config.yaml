@@ -1,5 +1,5 @@
 name: Pagebind
-version: "0.22.0"
+version: "0.23.0"
 slug: pagebind
 description: Notes, documents and databases on your own server
 arch: [aarch64, amd64]

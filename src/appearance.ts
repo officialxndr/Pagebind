@@ -50,10 +50,14 @@ export function readable(hex: string, on: string, min = 4.6) {
   for (let t = 0; t <= 1; t += 0.04) { const m = c.map(v => Math.round(v + (to - v) * t)); if (contrast(m, bg) >= min) return `rgb(${m.join(' ')})` }
   return to ? '#fff' : '#000'
 }
+let tint = ''
+/** A space can bring its own accent colour while it is open. */
+export const wear = (color: string) => { if (color !== tint) { tint = color; apply() } }
+export const contrastOn = (color: string) => contrast(rgb(color), [255, 255, 255]) >= 3 ? '#fff' : '#10131a'
 export function apply() {
   const dark = isDark(), r = document.documentElement, f = FONTS.find(x => x.id === look.font) ?? FONTS[0], s = r.style
   const shade = shadeOf(); r.dataset.theme = dark ? 'dark' : 'light'; r.dataset.shade = shade.id
-  const acc = /^#[0-9a-f]{6}$/i.test(look.accent) ? look.accent : base.accent
+  const acc = tint || (/^#[0-9a-f]{6}$/i.test(look.accent) ? look.accent : base.accent)
   s.setProperty('--pick', acc)
   // A very dark accent would vanish on the dark theme, and a very pale one on the light theme.
   s.setProperty('--acc', readable(acc, shade.bg, 3))

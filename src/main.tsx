@@ -1,13 +1,14 @@
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { apply } from './appearance'
-import { call, config, inDesktop, inPanel, setConfig } from './config'
+import { applyPrefs, call, config, inDesktop, inPanel, prefs, setConfig } from './config'
 import { loadPageStates } from './local'
-import { connect, disconnect, open } from './space'
-import { startTabs } from './tabs'
+import { journal } from './journal'
+import { connect, disconnect, open, spaces, sweep } from './space'
+import { settled, startTabs } from './tabs'
 import './styles.css'
 
-apply()
+apply(); applyPrefs()
 // The Windows app has no tabs: web links go to the default browser.
 if (inDesktop) { const own = window.open.bind(window); window.open = (u, ...more) => { const url = String(u ?? ''); if (!/^(https?|mailto|tel):/.test(url)) return own(u, ...more); void (window as any).__TAURI_INTERNALS__.invoke('plugin:opener|open_url', { url }); return null } }
 const link = new URLSearchParams(location.search).get('p')
@@ -21,9 +22,12 @@ async function boot() {
     try { if ((await call('GET', 'info', undefined, { url, token: '' })).app === 'homeleaf') setConfig({ hosted: true }) } catch { /* no server here: work locally */ }
   }
   await Promise.all(config.spaces.map(s => open(s.id)))
-  startTabs()
+  const fresh = location.hash.length < 3; startTabs()
+  // Opened without a certain page in mind: go where the settings say.
+  const first = config.spaces.find(s => config.last?.startsWith(s.id)) ?? config.spaces[0], start = prefs().start
+  if (fresh && start && first) { const s = spaces.get(first.id)!, to = start !== 'today' ? start : s.readOnly ? 'home' : journal(s); history.replaceState(history.state, '', `#/${first.id}/${to}`); settled() }
   createRoot(document.getElementById('root')!).render(<App />)
-  void connect()
+  void connect(); void sweep().catch(() => {})
 }
 void boot()
 if (!link) addEventListener('online', () => void connect())

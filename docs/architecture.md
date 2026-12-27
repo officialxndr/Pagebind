@@ -29,6 +29,8 @@ If a server is wiped and set up again, devices that sign in with a copy of a spa
 
 A **space** is the unit of sharing. Each person starts with a private one and can share any space, as owner, editor or viewer. The server checks this for every document and file. A single page can only be shared by a public link, to read.
 
+Deleting a space only takes everyone's access away and notes it in the server's `gone` table. The space itself is removed 30 days later, but its id stays there. Without that, any device that still held a copy would send the space back, as it does when a server is new.
+
 Comments on a page are in the space document's `notes`. Comments on marked text are in `threads:<page>` there, with only their id in the text. The inbox (`src/inbox.tsx`) stores nothing but when a person last looked: every line in it is worked out from the space.
 
 A person's picture is a small image kept in the space's list of people, next to their name. The newest change wins, by its time, and each device copies it to its other spaces.

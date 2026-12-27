@@ -124,12 +124,15 @@ export function startDrag(e: React.PointerEvent, over: (el: HTMLElement | null, 
   addEventListener('pointermove', pm); addEventListener('pointerup', end); addEventListener('pointercancel', end); addEventListener('touchmove', tm, { passive: false })
 }
 
-let toastTimer: ReturnType<typeof setTimeout>
+let toastTimer: ReturnType<typeof setTimeout>, toastHome: ReturnType<typeof setInterval>
 export function toast(msg: string, ...acts: { label: string; run: () => void }[]) {
-  document.querySelector('.toast')?.remove(); clearTimeout(toastTimer)
-  const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.append(msg)
-  for (const act of acts) { const b = document.createElement('button'); b.textContent = act.label; b.onclick = () => { act.run(); d.remove() }; d.append(b) }
-  d.popover = 'manual'; document.body.append(d); d.showPopover(); toastTimer = setTimeout(() => d.remove(), 6000)
+  document.querySelector('.toast')?.remove(); clearTimeout(toastTimer); clearInterval(toastHome)
+  const off = () => { clearTimeout(toastTimer); clearInterval(toastHome); d.remove() }, d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.append(msg)
+  for (const act of acts) { const b = document.createElement('button'); b.textContent = act.label; b.onclick = () => { act.run(); off() }; d.append(b) }
+  // Nothing outside an open dialog can be pressed, so its buttons have to be in there. If the dialog closes first, it moves out.
+  const place = () => { ([...document.querySelectorAll('dialog:modal')].at(-1) ?? document.body).append(d); d.showPopover() }
+  d.popover = 'manual'; place(); if (acts.length) toastHome = setInterval(() => { if (!d.isConnected) place() }, 60); else if (d.parentElement !== document.body) { document.body.append(d); d.showPopover() }
+  toastTimer = setTimeout(off, 6000)
 }
 export const trashPage = (s: Space, id: string) => { const t = titleOf(s.snap.pages[id]); s.trash(id); toast(`“${t}” moved to trash.`, { label: 'Undo', run: () => s.restore(id) }) }
 

@@ -1,8 +1,8 @@
 # What is done and what is next
 
-## Working in 0.22
+## Working in 0.23
 
-**Pages:** nesting, icons with every emoji or a picture of your own, covers (built in, Unsplash, upload or link), sidebar you can reorder, resize and hide, favourites, trash, duplicate, search in names and text that can be narrowed by kind, time and place, backlinks, `/` menu, Markdown shortcuts, `@` mentions of people, pages and dates, `[[` links that can make the page. Full width, small text, three fonts and a lock for each page. Outline, page history, word count, printing. Pages and items can be moved anywhere, also to another space with all that is inside them, and resting on a link shows what it leads to. Tabs, so several pages stay open at once; the app opens with the ones you had.
+**Pages:** nesting, icons with every emoji or a picture of your own, covers (built in, Unsplash, upload or link) that you drag to the part you want, sidebar you can reorder, resize and hide, favourites, trash, duplicate, search in names and text that can be narrowed by kind, time and place, backlinks, `/` menu, Markdown shortcuts, `@` mentions of people, pages and dates, `[[` links that can make the page. Full width, small text, three fonts and a lock for each page. Outline, page history, word count, printing. Pages and items can be moved anywhere, also to another space with all that is inside them, and resting on a link shows what it leads to. Tabs, so several pages stay open at once; the app opens with the ones you had.
 
 **Blocks:** text, headings, lists, to-dos, toggles, quotes, callouts, tables, code with colours for 33 languages, Mermaid diagrams, images, video, audio, files, pages, databases, tabs, columns you make by dragging a block to another's side, bookmarks that show the title and picture of a web page, equations, embeds, table of contents, breadcrumb, synced blocks and buttons. The handle beside a block can turn it into another kind or a page of its own, duplicate it, move it to another page, colour it, or copy a link to it. A pasted link to a page becomes a mention.
 
@@ -21,6 +21,10 @@ Several blocks picked at once can be turned into another kind, coloured or moved
 **In and out:** Markdown, text, Word, HTML, CSV and zip files, including whole exports from Notion (choose HTML, which keeps icons, covers, columns, colours, toggles, bookmarks that show the title and picture of a web page, linked databases and the kind of each property; Markdown & CSV works too but has none of those) and Obsidian. Export as Markdown, CSV or a zip.
 
 **Templates:** fourteen ready-made, your own, files to pass on, and a gallery shared by everyone on a server.
+
+**Spaces:** each with its own colour and icon, which the app wears while it is open. A space can be left, or deleted and brought back for 30 days.
+
+**Settings:** what the app opens with, the first day of the week, the clock, how new pages look, spelling, page previews, what the sidebar shows and what to be told about, all for each device, with a search. A whole space can be exported at once.
 
 **Everywhere:** accent colour, five backgrounds from white to black, 20 fonts, text size, commands and shortcuts, offline use, nightly backups.
 

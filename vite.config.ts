@@ -1,10 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { readFileSync } from 'node:fs'
 
 // base './' keeps every URL relative, so the app also works under a path such as Home Assistant's ingress.
 export default defineConfig({
   base: './',
+  define: { __VERSION__: JSON.stringify(JSON.parse(readFileSync('package.json', 'utf8')).version) },
   build: { outDir: 'dist/web', chunkSizeWarningLimit: 2500 },
   server: { port: 5173, strictPort: true, proxy: { '/api': 'http://127.0.0.1:8420', '/sync': { target: 'ws://127.0.0.1:8420', ws: true } } },
   plugins: [react(), VitePWA({

@@ -53,10 +53,11 @@ export interface Page {
 export interface Person { id: string; name: string; color: string; /** An emoji, or a small picture as a data address. */ face?: string; /** When the look was last changed. */ at?: number }
 /** Something said about a page. */
 export interface Note { id: string; page: string; by: string; at: number; text: string; edited?: number }
-export interface Snap { name: string; ready: boolean; pages: Record<string, Page>; people: Record<string, Person>; /** This person's starred pages, in order. */ stars: string[]; notes: Note[] }
+export interface Snap { name: string; /** The space's own colour and emoji, or empty. */ color: string; icon: string; ready: boolean; pages: Record<string, Page>; people: Record<string, Person>; /** This person's starred pages, in order. */ stars: string[]; notes: Note[] }
 
 export const COLORS = ['gray', 'blue', 'green', 'amber', 'red', 'purple', 'teal', 'pink', 'orange', 'brown']
 /** What every new status starts with. */
+const hex = (v: unknown) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v : ''
 export const statusOptions = (): Option[] => ([['To do', 'gray', 'todo'], ['In progress', 'amber', 'doing'], ['Done', 'green', 'done']] as const).map(([name, color, group]) => ({ id: newId(), name, color, group }))
 export const PEOPLE = ['#2452d6', '#b4431f', '#17724a', '#8a3fb5', '#a8315f', '#0f6f7c', '#7a5a00', '#5b5f6b']
 export const colorFor = (id: string) => PEOPLE[[...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % PEOPLE.length]
@@ -68,6 +69,8 @@ const statusSubs = new Set<() => void>()
 const setStatus = (s: Status) => { if (s !== status) { status = s; statusSubs.forEach(f => f()) } }
 export const useStatus = () => useSyncExternalStore(f => (statusSubs.add(f), () => statusSubs.delete(f)), () => status)
 export const spaces = new Map<string, Space>()
+/** Redraws when any space arrives, or changes its name or looks. */
+export const useSpaces = () => useSyncExternalStore(f => { const off = [...spaces.values()].map(s => s.subscribe(f)); statusSubs.add(f); return () => { off.forEach(o => o()); statusSubs.delete(f) } }, () => [...spaces.values()].map(s => [s.id, s.snap.name, s.snap.color, s.snap.icon].join()).join())
 
 const provider = (name: string, document: Y.Doc, more: object = {}) => {
   if (!socket || !config.server) return null
@@ -129,6 +132,7 @@ export async function open(id: string) {
 async function forget(id: string) {
   const s = spaces.get(id)
   if (s) { s.unlink(); for (const p of Object.keys(s.snap.pages)) { indexedDB.deleteDatabase(`hl:${id}:${p}`); pageState.delete(p); void del('pages', p); void dropVersions(p) } await s.idb?.clearData(); spaces.delete(id) }
+  for (const k of ['files', 'uploads'] as const) for (const f of await keys(k)) if (String(f).startsWith(id + '/')) await del(k, f)
   setConfig({ spaces: config.spaces.filter(x => x.id !== id) })
 }
 export const unsent = () => [...spaces.values()].reduce((n, s) => n + Object.keys(s.snap.pages).filter(p => pageState.get(p)?.dirty).length, 0)
@@ -136,6 +140,7 @@ export const unsent = () => [...spaces.values()].reduce((n, s) => n + Object.key
 /** Remove every trace of the workspace from this browser. */
 export async function wipe() {
   disconnect()
+  for (const g of config.gone ?? []) await open(g.id)
   for (const id of [...spaces.keys()]) await forget(id)
   for (const s of ['files', 'uploads', 'pages', 'versions'] as const) for (const k of await keys(s)) await del(s, k)
   localStorage.removeItem('homeleaf')
@@ -218,7 +223,7 @@ export class Space {
   idb?: IndexeddbPersistence
   provider: HocuspocusProvider | null = null
   loaded: Promise<void>
-  snap: Snap = { name: '', ready: false, pages: {}, people: {}, stars: [], notes: [] }
+  snap: Snap = { name: '', color: '', icon: '', ready: false, pages: {}, people: {}, stars: [], notes: [] }
   undo = new Y.UndoManager([this.pages, this.meta], { captureTimeout: 300 })
   private subs = new Set<() => void>()
   private openPages = new Map<string, OpenPage>()
@@ -243,7 +248,7 @@ export class Space {
       const j = m.toJSON()
       pages[id] = { icon: '', cover: '', parent: null, order: 0, created: 0, updated: 0, ...j, id, title: j.title ?? '', kind: j.kind ?? 'page', props: j.props ?? {}, schema: j.schema ?? {}, views: j.views ?? {} }
     }
-    this.snap = { name: this.meta.get('name') ?? 'Untitled space', ready: true, pages, people: this.people.toJSON() as any, stars: this.readStars(pages), notes: [...this.notes.values()].sort((a, b) => a.at - b.at) }
+    this.snap = { name: this.meta.get('name') ?? 'Untitled space', color: hex(this.meta.get('color')), icon: this.meta.get('icon') ?? '', ready: true, pages, people: this.people.toJSON() as any, stars: this.readStars(pages), notes: [...this.notes.values()].sort((a, b) => a.at - b.at) }
     this.subs.forEach(f => f())
     if (!this.readOnly && !this.numbering && Object.values(pages).some(p => p.kind === 'db' && Object.values(p.schema).some(x => x.type === 'id'))) this.numbering = setTimeout(() => { this.numbering = undefined; void this.loaded.then(() => this.number()) }, 150)
   }
@@ -370,6 +375,8 @@ export class Space {
   onLocal?: (e: { type: 'added' | 'changed'; row: string; prop?: string; now?: any }) => void
   quiet = 0
   private tell(e: Parameters<NonNullable<Space['onLocal']>>[0]) { if (!this.quiet && this.onLocal && !this.readOnly) queueMicrotask(() => this.onLocal?.(e)) }
+  /** Its own colour and emoji. Empty takes one away. */
+  dress(d: { color?: string; icon?: string }) { this.edit(() => { for (const [k, v] of Object.entries(d)) if (v) this.meta.set(k, v); else this.meta.delete(k) }) }
   rename(name: string) { this.edit(() => this.meta.set('name', name)) }
   siblings(parent: string | null) { return kids(this.snap, parent) }
   add(p: Partial<Page> & { parent: string | null }, id = newId()) {
@@ -479,3 +486,19 @@ export async function addSpace(name: string) {
   if (config.server) await refresh()
   return id
 }
+const KEEP_GONE = 30 * 864e5
+/** Delete a space for everyone. With a server it waits there for 30 days, and without one it waits on this device. */
+export async function dropSpace(id: string) {
+  if (config.spaces.length < 2) throw new Error('This is your only space. Make another one first.')
+  if (config.server) { await call('DELETE', 'spaces/' + id); return forget(id) }
+  const s = await open(id); setConfig({ gone: [{ id, name: s.snap.name, at: Date.now() }, ...(config.gone ?? [])], spaces: config.spaces.filter(x => x.id !== id) }); s.unlink(); spaces.delete(id)
+}
+export async function leaveSpace(id: string) { await call('DELETE', `spaces/${id}/members/${config.me!.id}`); await forget(id) }
+/** Spaces that can still be brought back: those kept on this device, and those on the server. */
+export const goneSpaces = async () => [...(config.gone ?? []).map(g => ({ ...g, here: true })), ...(config.server ? (await call<{ id: string; name: string; at: number }[]>('GET', 'spaces/gone')).map(g => ({ ...g, here: false })) : [])]
+export async function bringBack(id: string) {
+  if (config.gone?.some(g => g.id === id)) { setConfig({ gone: config.gone.filter(g => g.id !== id), spaces: [...config.spaces, { id, role: 'owner', remote: false }] }); await open(id); if (config.server) await refresh() }
+  else { await call('POST', `spaces/${id}/back`); await refresh(); await refresh() } // the first may already have been under way
+}
+/** Remove spaces from this device that were deleted long ago. */
+export async function sweep() { for (const g of config.gone ?? []) if (Date.now() - g.at > KEEP_GONE) { await open(g.id); await forget(g.id); setConfig({ gone: config.gone!.filter(x => x.id !== g.id) }) } }

@@ -83,7 +83,7 @@ export function useBoxSelect(ref: RefObject<HTMLElement | null>, off: boolean) {
     const page = ref.current!, scroller = page.closest<HTMLElement>('.main,.peek-in')!
     const down = (e: PointerEvent) => {
       const t = e.target as HTMLElement
-      if (e.button || e.pointerType === 'touch' || isOff.current || t.closest('.pop,dialog,.topbar,.row-handle,.resizer,.tl,.leaflet-container,.form-view,iframe')) return
+      if (e.button || e.pointerType === 'touch' || isOff.current || t.closest('.pop,dialog,.topbar,.cover-box,.row-handle,.resizer,.tl,.leaflet-container,.form-view,iframe')) return
       if (e.clientX > scroller.getBoundingClientRect().left + scroller.clientWidth) return // the scroll bar
       const db = t.closest<HTMLElement>('.db:not(.page)') ?? page.querySelector<HTMLElement>(':scope>.wide>.db'), row = t.closest<HTMLElement>('tr[data-row],.line-box'), cell = !!row && !t.closest('[type=checkbox],a')
       if (!cell && t.closest('button,input,select,textarea,a,label,summary')) return

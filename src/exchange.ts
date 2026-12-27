@@ -200,12 +200,12 @@ export async function bringIn(space: Space, files: File[], parent: string | null
 export const fileName = (s: string) => s.replace(/[\\/:*?"<>|\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().replace(/\.+$/, '').slice(0, 80) || 'Untitled'
 export function save(name: string, data: BlobPart, type: string) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60_000) }
 
-/** A page with everything inside it, as Markdown. One page on its own is a single file, more becomes a zip. */
-export async function takeOut(space: Space, id: string) {
+/** A page with everything inside it, or a whole space, as Markdown. One page on its own is a single file, more becomes a zip. */
+export async function takeOut(space: Space, id: string | null) {
   const { markdown } = await import('./Editor'), s = space.snap.pages, out: Record<string, Uint8Array> = {}, enc = new TextEncoder(), names = new Map<string, string>(), missed: string[] = []
-  const inside = (id: string) => Object.values(s).filter(p => p.parent === id && !p.trashed && ['page', 'db', 'row'].includes(p.kind) && !inTrash(space.snap, p.id)).sort((a, b) => a.order - b.order)
+  const inside = (id: string | null) => Object.values(s).filter(p => p.parent === id && !p.trashed && ['page', 'db', 'row'].includes(p.kind) && !inTrash(space.snap, p.id)).sort((a, b) => a.order - b.order)
   const plan = (p: Page, folder: string) => { let n = fileName(titleOf(p)), i = 2; while ([...names.values()].includes(folder + n)) n = `${fileName(titleOf(p))} ${i++}`; names.set(p.id, folder + n); inside(p.id).forEach(k => plan(k, folder + n + '/')) }
-  plan(s[id], '')
+  if (id) plan(s[id], ''); else inside(null).forEach(p => plan(p, '')); if (!names.size) throw new Error('There is nothing here to export yet.')
   const files = new Map<string, string>()
   for (const [pid, path] of names) {
     const p = s[pid], up = '../'.repeat(path.split('/').length - 1), isDb = p.kind === 'db' || Object.keys(p.views).length > 0
@@ -216,8 +216,8 @@ export async function takeOut(space: Space, id: string) {
     const body = await markdown(space, pid, { ref, link }); if (p.kind === 'row' && pid !== id && !body.trim()) continue
     out[path + '.md'] = enc.encode(`# ${titleOf(p)}\n\n${facts ? facts + '\n\n' : ''}${body}`)
   }
-  const all = Object.keys(out), name = fileName(titleOf(s[id]))
-  if (all.length === 1) save(name + all[0].slice(all[0].lastIndexOf('.')), out[all[0]] as BlobPart, all[0].endsWith('.csv') ? 'text/csv' : 'text/markdown')
+  const all = Object.keys(out), name = fileName(id ? titleOf(s[id]) : space.snap.name)
+  if (all.length === 1 && id) save(name + all[0].slice(all[0].lastIndexOf('.')), out[all[0]] as BlobPart, all[0].endsWith('.csv') ? 'text/csv' : 'text/markdown')
   else { const { zipSync } = await import('fflate'); save(`${name} ${iso()}.zip`, zipSync(out) as BlobPart, 'application/zip') }
   return missed
 }

@@ -1,6 +1,6 @@
 {
   "name": "pagebind",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "private": true,
   "license": "AGPL-3.0-only",
   "repository": "github:officialxndr/Pagebind",
@@ -12,7 +12,7 @@
     "build:server": "node scripts/build-server.mjs",
     "start": "node dist/server/server.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:e2e": "node tests/e2e.mjs && node tests/e2e-data.mjs && node tests/e2e-types.mjs && node tests/e2e-pages.mjs && node tests/e2e-select.mjs && node tests/e2e-db.mjs && node tests/e2e-more.mjs && node tests/e2e-public.mjs && node tests/e2e-blocks.mjs && node tests/e2e-ai.mjs && node tests/e2e-views.mjs && node tests/e2e-home.mjs && node tests/e2e-suggest.mjs && node tests/e2e-calendar.mjs",
+    "test:e2e": "node tests/e2e.mjs && node tests/e2e-data.mjs && node tests/e2e-types.mjs && node tests/e2e-pages.mjs && node tests/e2e-select.mjs && node tests/e2e-db.mjs && node tests/e2e-more.mjs && node tests/e2e-public.mjs && node tests/e2e-blocks.mjs && node tests/e2e-ai.mjs && node tests/e2e-views.mjs && node tests/e2e-home.mjs && node tests/e2e-suggest.mjs && node tests/e2e-calendar.mjs && node tests/e2e-settings.mjs",
     "test:desktop": "node tests/desktop.mjs",
     "desktop": "tauri dev",
     "desktop:build": "tauri build",

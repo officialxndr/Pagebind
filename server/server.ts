@@ -15,7 +15,7 @@ import { Calendars, Oops, wish } from './calendars.ts'
 import { SignInAgain } from './google.ts'
 import { ID, Store, restore, type Role, type Session } from './db.ts'
 
-const VERSION = '0.22.0'
+const VERSION = '0.23.0'
 const env = process.env
 // Settings from before the app was renamed still work.
 for (const k of Object.keys(env)) if (k.startsWith('HOMELEAF_')) env['PAGEBIND_' + k.slice(9)] ??= env[k]
@@ -40,7 +40,8 @@ if (!isMainThread) { /* only here to read a calendar, see ics.ts */ } else if (f
 } else start()
 
 function start() {
-  const store = new Store(DATA), calendars = new Calendars(store.db, DATA, k => store.setting(k), (k, v) => store.setSetting(k, v), env.PAGEBIND_PREVIEW_PRIVATE === '1')
+  const store = new Store(DATA); store.sweep()
+  const calendars = new Calendars(store.db, DATA, k => store.setting(k), (k, v) => store.setSetting(k, v), env.PAGEBIND_PREVIEW_PRIVATE === '1')
 
   // ---- live sync. "space:<id>" holds a space's page list and databases, "page:<space>:<id>" holds one page's text.
   const spaceOf = (name: string) => { const [kind, s, p, extra] = name.split(':'); return !extra && ID.test(s ?? '') && (kind === 'space' ? !p : kind === 'page' && ID.test(p ?? '')) ? s : null }
@@ -184,6 +185,9 @@ function start() {
     ['DELETE', /^keys\/(\w+)$/, c => store.removeKey(c.s.user.id, c.p[0])],
     ['GET', /^spaces$/, c => store.spaces(c.s.user.id)],
     ['POST', /^spaces$/, async c => { const { id } = await json(c.req); if (!ID.test(id)) throw new Fail(400, 'Bad space id.'); if (!store.addSpace(id, c.s.user.id)) throw new Fail(403, 'That space belongs to someone else.') }],
+    ['GET', /^spaces\/gone$/, c => store.dropped(c.s.user.id)],
+    ['DELETE', /^spaces\/(\w+)$/, c => { inSpace(c, 'owner'); store.dropSpace(c.p[0], c.s.user.id, String(docOf('space:' + c.p[0]).getMap('meta').get('name') ?? 'Untitled space')); recheck() }],
+    ['POST', /^spaces\/(\w+)\/back$/, c => { if (!store.bringBack(c.p[0], c.s.user.id)) throw new Fail(404, 'That space cannot be brought back any more.'); recheck() }],
     ['GET', /^spaces\/(\w+)\/members$/, c => { inSpace(c); return store.members(c.p[0]) }],
     ['POST', /^spaces\/(\w+)\/members$/, async c => {
       inSpace(c, 'owner'); const b = await json(c.req)
@@ -191,7 +195,7 @@ function start() {
       if (b.user === c.s.user.id) throw new Fail(400, 'You cannot change your own role.')
       store.setMember(c.p[0], b.user, b.role); recheck()
     }],
-    ['DELETE', /^spaces\/(\w+)\/members\/(\w+)$/, c => { inSpace(c, 'owner'); if (c.p[1] === c.s.user.id) throw new Fail(400, 'You cannot remove yourself.'); store.removeMember(c.p[0], c.p[1]); recheck() }],
+    ['DELETE', /^spaces\/(\w+)\/members\/(\w+)$/, c => { const me = c.p[1] === c.s.user.id; if (me) inSpace(c); else inSpace(c, 'owner'); if (me && store.role(c.p[0], c.p[1]) === 'owner' && !(store.members(c.p[0]) as any[]).some(m => m.id !== c.p[1] && m.role === 'owner')) throw new Fail(400, 'You are its only owner. Make someone else an owner first, or delete the space.'); store.removeMember(c.p[0], c.p[1]); recheck() }],
     // Changes suggested by someone who can only look. They go beside the page, never into it.
     ['POST', /^spaces\/(\w+)\/suggest$/, async c => {
       inSpace(c); limit('s' + c.s.user.id, 20, 10 * 60_000); let b: any; try { b = JSON.parse((await body(c.req, 4_000_000)).toString()) } catch (e) { if (e instanceof Fail) throw e; throw new Fail(400, 'That request was not understood.') }
@@ -337,7 +341,7 @@ function start() {
   const backup = async () => { sync.flushPendingStores(); await new Promise(r => setTimeout(r, 300)); return store.backup() }
   let last = store.listBackups()[0]?.at ?? 0
   const nightly = setInterval(async () => {
-    const d = new Date()
+    const d = new Date(); store.sweep()
     if (d.getHours() !== BACKUP_HOUR || Date.now() - last < 2 * 3600_000) return
     try { last = Date.now(); console.log('Backup saved:', await backup()) } catch (e) { console.error('Backup failed:', e) }
   }, 60_000)

@@ -22,7 +22,11 @@ export interface Config {
   /** How this person looks to others: a small picture or an emoji, and a colour. The newest one wins on every device. */ face?: { face: string; color: string; at: number }
   /** When this person last looked at their inbox. */ seen?: number
   /** Widths of the side panels, and whether the page list is hidden. */ /** Items open in the middle of the window, not at its side. */ centre?: boolean; /** The calendar: how much it shows, what is hidden on this device, and where new things go. */ calMode?: 'month' | 'week' | 'day'; calOff?: string[]; calTo?: string; peek?: number; side?: number; shut?: boolean
+  /** How the app behaves on this device. */ prefs?: Prefs
+  /** Spaces deleted while there was no server. Their pages stay on this device for a while. */ gone?: { id: string; name: string; at: number }[]
 }
+/** What someone can choose in the settings. Anything missing means the usual way. */
+export interface Prefs { /** The day a week begins with, where Sunday is 0. */ week?: 0 | 1 | 6; hour?: 12 | 24; start?: 'home' | 'calendar' | 'today'; spell?: false; peeks?: false; outline?: false; calm?: true; /** New pages: full width, and their font. */ wide?: true; font?: 'serif' | 'mono'; /** Buttons left out of the sidebar. */ hide?: string[]; /** Kinds of news not to speak up about. */ quiet?: string[]; /** Keep the accent colour when a space has its own. */ plain?: true }
 const KEY = 'homeleaf'
 const read = (): Config => {
   const base: Config = { me: null, server: null, spaces: [], hosted: false, open: {} }
@@ -36,6 +40,14 @@ export function setConfig(p: Partial<Config>) {
   subs.forEach(f => f())
 }
 export const useConfig = () => useSyncExternalStore(f => (subs.add(f), () => subs.delete(f)), () => config)
+
+export const prefs = (): Prefs => config.prefs ?? {}
+export const setPrefs = (p: Partial<Prefs>) => { setConfig({ prefs: { ...config.prefs, ...p } }); applyPrefs() }
+/** Settings that work on the whole window. */
+export const applyPrefs = () => { const r = document.documentElement; r.spellcheck = prefs().spell !== false; r.toggleAttribute('data-calm', !!prefs().calm) }
+/** How many days into its week a day is. 0 is the first day of the week. */
+export const intoWeek = (d: Date) => (d.getDay() - (prefs().week ?? 1) + 7) % 7
+export const hour12 = () => prefs().hour ? prefs().hour === 12 : undefined
 
 /** crypto.randomUUID is missing on plain-http pages, so ids are made from random bytes. */
 export const newId = () => [...crypto.getRandomValues(new Uint8Array(10))].map(b => b.toString(16).padStart(2, '0')).join('')

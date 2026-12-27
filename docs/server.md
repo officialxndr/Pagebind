@@ -83,6 +83,10 @@ The full server has an MCP address, `/api/mcp`. Make a key in the app under Sett
 
 The assistant must be able to reach your server. An assistant that runs online cannot reach an address that only works at home. What it reads goes to the company that runs it.
 
+## Deleted spaces
+
+When an owner deletes a space, everyone loses it at once, also on devices that were offline. Whoever deleted it can bring it back for 30 days under Settings, Spaces. After that the server removes it for good. Nightly backups made before then still hold it.
+
 ## Backups
 
 Every night the server writes one file to `backups` inside its data folder and keeps the newest 30. It contains everything: accounts, pages, databases and attachments. Admins can also make and download backups under Settings, Backups.

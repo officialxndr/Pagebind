@@ -40,7 +40,7 @@ export function desk(d: Desk, version: string) {
   const snapOf = (space: string): Snap => {
     const doc = d.doc('space:' + space), pages: Record<string, Page> = {}
     for (const [id, m] of doc.getMap<Y.Map<any>>('pages')) { const j = m.toJSON(); pages[id] = { icon: '', cover: '', parent: null, order: 0, created: 0, updated: 0, ...j, id, title: j.title ?? '', kind: j.kind ?? 'page', props: j.props ?? {}, schema: j.schema ?? {}, views: j.views ?? {} } as Page }
-    return { name: String(doc.getMap('meta').get('name') ?? 'Untitled space'), ready: true, pages, people: doc.getMap('people').toJSON() as Snap['people'], stars: [], notes: Object.values(doc.getMap('notes').toJSON()) as Snap['notes'] }
+    return { name: String(doc.getMap('meta').get('name') ?? 'Untitled space'), color: '', icon: '', ready: true, pages, people: doc.getMap('people').toJSON() as Snap['people'], stars: [], notes: Object.values(doc.getMap('notes').toJSON()) as Snap['notes'] }
   }
   const gone = (s: Snap, id: string) => { const seen = new Set<string>(); for (let p: string | null = id; p && !seen.has(p); p = s.pages[p]?.parent ?? null) { if (s.pages[p]?.trashed) return true; seen.add(p) } return false }
   const nameOf = (s: Snap) => (id: string) => s.pages[id] ? s.pages[id].title || 'Untitled' : '', seen = (s: Snap, p?: Page): p is Page => !!p && p.kind !== 'synced' && p.kind !== 'template' && !gone(s, p.id)

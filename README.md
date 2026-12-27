@@ -30,7 +30,7 @@ Pagebind is an open source workspace in the spirit of Notion that you host yours
 - **Easy to arrange:** drag blocks and pages anywhere, pick several blocks at once, and keep pages open in tabs
 - **Easy to find:** search in names and text, backlinks, favourites and a graph of how pages link
 - **Hard to lose:** page history, trash and page locks
-- Icons, covers (built in, uploaded, linked or from Unsplash), reminders in the text, and a journal with a page for each day
+- Icons, covers (built in, uploaded, linked or from Unsplash) that you drag into place, reminders in the text, and a journal with a page for each day
 
 ### Databases
 
@@ -68,7 +68,7 @@ Home shows the pages you were at last, and what is late, due today or coming up.
 ### Together
 
 - Edit the same page at the same time
-- Spaces with owners, editors and viewers
+- Spaces with owners, editors and viewers, each with its own colour and icon
 - Comments on a page or on marked text
 - Suggested edits, which can be taken or left out one by one
 - Public links to a page, and public forms that fill a database
@@ -80,6 +80,10 @@ Home shows the pages you were at last, and what is late, due today or coming up.
 | ![Appearance settings](docs/images/appearance.png) | ![A board on a black background](docs/images/dark.png) |
 
 Five backgrounds from white to black, any accent colour, 20 fonts and four text sizes. Each device keeps its own look.
+
+![The settings of a space](docs/images/spaces.png)
+
+Give every space its own colour and icon. Choose what the app opens with, when the week starts, what the sidebar shows and what you are told about. A deleted space can be brought back for 30 days.
 
 ### Start quickly
 
