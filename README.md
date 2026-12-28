@@ -7,7 +7,7 @@
 
 Pagebind is an open source workspace in the spirit of Notion that you host yourself. It works offline, syncs between your devices through a server you run, and needs no account with anyone else.
 
-> **Early days.** Pagebind is young and changes quickly. Keep backups of anything you care about. The Docker and Home Assistant packages have not been tried on real installs yet.
+> **Early days.** Pagebind is young and changes quickly. Keep backups of anything you care about. The Docker and Home Assistant packages are tested on GitHub, but not on many real installs yet.
 
 ## Contents
 
@@ -137,7 +137,7 @@ The installer is then in `src-tauri/target/release/bundle/nsis`.
 |---|---|
 | Standalone | `npm start` |
 | Docker | `docker compose -f deploy/docker-compose.yml up -d --build` |
-| Home Assistant | `npm run build`, `npm run addon`, then copy `dist/home-assistant/pagebind` to your local apps folder |
+| Home Assistant | In the store, open ⋮, Repositories, and add `https://github.com/officialxndr/Pagebind` |
 
 There are two kinds of server. The **full** one also serves the web app. The **sync only** one is lighter, for people who just use the installed app.
 

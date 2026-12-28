@@ -38,11 +38,19 @@ docker compose -f deploy/docker-compose.yml up -d --build
 
 Home Assistant now calls add-ons "apps". It needs Home Assistant OS or a Supervised install.
 
+**From this repository, with updates**
+
+1. In Home Assistant, open Settings, Apps (or Add-ons), then the store.
+2. Open the ⋮ menu, choose Repositories and add `https://github.com/officialxndr/Pagebind`.
+3. Find Pagebind in the store, install it, start it, and open it from the side panel to create the admin account.
+
+**From a folder, for your own changes**
+
 1. Run `npm run build`, then `npm run addon`.
 2. Copy `dist/home-assistant/pagebind` into the local apps folder on Home Assistant, using the Samba or SSH app. The folder is `local_apps`, or `addons` on older versions.
 3. In the app store, choose Check for updates, then install Pagebind from the local section.
 
-It appears in the Home Assistant side panel. Phones and the Windows app connect to port 8420 directly.
+The two count as different apps, each with data of its own, so choose one. It appears in the Home Assistant side panel. Phones and the Windows app connect to port 8420 directly.
 
 ## Linked calendars
 

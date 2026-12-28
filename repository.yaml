@@ -1,0 +1,4 @@
+# Lets Home Assistant use this repository as a store. The app itself is in deploy/home-assistant.
+name: Pagebind
+url: https://github.com/officialxndr/Pagebind
+maintainer: officialxndr

@@ -11,6 +11,7 @@ const places = [
   ['src-tauri/tauri.conf.json', `^  "version": "${V}"`],
   ['deploy/home-assistant/config.yaml', `^version: "${V}"`],
   ['deploy/home-assistant/Dockerfile', `io\\.hass\\.version="${V}"`],
+  ['deploy/home-assistant/Dockerfile', `^ARG BUILD_VERSION="${V}"`],
   ['server/server.ts', `^const VERSION = '${V}'`],
 ]
 const next = process.argv[2], found = new Set()

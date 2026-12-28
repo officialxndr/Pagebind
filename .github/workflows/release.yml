@@ -68,8 +68,24 @@ jobs:
           done
           if [ -n "$failed" ]; then echo "::error::Failed:$failed"; exit 1; fi
 
+  # The two packages with a server in them: do they build, start and answer?
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npm run addon
+      - name: Home Assistant app
+        run: bash scripts/try-image.sh dist/home-assistant/pagebind
+      - name: Docker
+        run: bash scripts/try-image.sh . deploy/Dockerfile
+
   release:
-    needs: [version, test]
+    needs: [version, test, server]
     if: (github.event_name == 'push' && needs.version.outputs.new == 'true') || (github.event_name == 'workflow_dispatch' && (inputs.try || (github.ref == 'refs/heads/main' && needs.version.outputs.new == 'true')))
     runs-on: windows-latest
     timeout-minutes: 60
@@ -82,6 +98,10 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 24, package-manager-cache: false }
       - run: npm ci
+      # The server on its own. The Home Assistant app fetches it from the release.
+      - run: npm run build
+      - run: tar czf pagebind-server.tar.gz -C dist web server
+        shell: bash
       - run: npm run desktop:build
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
@@ -115,7 +135,17 @@ jobs:
           } > notes.md
           cat notes.md >> "$GITHUB_STEP_SUMMARY"
           if [ "$TRY" = true ]; then
-            gh release create "try-$GITHUB_RUN_ID" "$file" latest.json --draft --target "$GITHUB_SHA" --title "Try of $VERSION" --notes-file notes.md
+            gh release create "try-$GITHUB_RUN_ID" "$file" latest.json pagebind-server.tar.gz --draft --target "$GITHUB_SHA" --title "Try of $VERSION" --notes-file notes.md
           else
-            gh release create "v$VERSION" "$file" latest.json --target "$GITHUB_SHA" --title "Pagebind $VERSION" --notes-file notes.md --latest
+            gh release create "v$VERSION" "$file" latest.json pagebind-server.tar.gz --target "$GITHUB_SHA" --title "Pagebind $VERSION" --notes-file notes.md --latest
           fi
+
+  # What Home Assistant does when someone installs Pagebind from this repository.
+  store:
+    needs: [server, release]
+    if: ${{ !cancelled() && github.event_name == 'push' && needs.server.result == 'success' && needs.release.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash scripts/try-image.sh deploy/home-assistant
