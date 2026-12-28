@@ -23,6 +23,7 @@ If a server is wiped and set up again, devices that sign in with a copy of a spa
 - A two-way relation is stored on one side only. The other side looks it up, so the two can never disagree after offline edits.
 - Formulas (`src/formula.ts`) have their own small parser. Nothing is run as JavaScript. They store property ids, so renaming is safe.
 - Automations (`src/actions.tsx`) run on the device where the change was made. Scheduled ones give new rows an id made from the automation and the date, so two devices make one row between them.
+- The ready-made templates are plain text in `src/shelf`. [How to write one](templates.md).
 - Templates (`src/templates.ts`) are plain data. Everything read from a file or the shared gallery is checked and given new ids.
 
 ## People

@@ -1,0 +1,322 @@
+Travel
+# 🎒 Packing list | One list for every trip, by bag and by weather. [sea]
++ Bag: Hand luggage, Suitcase, On me; Packed check; For: Always, Warm, Cold, Rain, Beach; How many number
+> board Bag; Still to pack: table where Packed = no; board For
+- Passport; On me; n; Always
+- Charger and adapter; Hand luggage; n; Always
+- Toothbrush; Suitcase; n; Always
+- Swimming things; Suitcase; n; Beach
+- Woolly hat; Suitcase; n; Cold
+# 🏙️ City break | Three days in a city: mornings, afternoons and evenings. [blocks]
+!! 🏙️ Where, and from when to when:
+<<
+## Day one
+**Morning**
+-
+**Afternoon**
+-
+**Evening**
+-
+||
+## Day two
+**Morning**
+-
+**Afternoon**
+-
+**Evening**
+-
+||
+## Day three
+**Morning**
+-
+**Afternoon**
+-
+>>
+@ 📍 Places
++ Kind: See, Eat, Shop, Rest; Where place; Open; Price number; Must see check
+> board Kind; map Where; table
+- Old town hall tower; See; ; 10 to 18; 8; y
+- Market hall; Eat; ; Until 16
+# 🚐 Road trip | Stops, distances, beds and songs for the car. [hills]
+@ 🛣️ Stops
++ Day date; Where place; Km from last number; Sleep at; Cost number; Booked check
+> table by Day; map Where; bar Km from last
+- Bordeaux; 20; Bordeaux@44.84,-0.58; 0; Friends; 0; y
+- San Sebastián; 22; San Sebastián@43.32,-1.98; 240; Guest house; 95; y
+- Bilbao; 24; Bilbao@43.26,-2.93; 100; Campsite; 28; n
+
+## In the car
+[] Water and snacks
+[] Phone holder and cable
+[] Paper map, just in case
+[] Warning triangle and vests
+## Songs
+-
+# 🗺️ Places I have been | Countries and cities on a map, with a memory for each.
++ Where place; When date; With; Stars stars; Kind: City, Nature, Island, Family; Photo files
+> gallery; map Where; table last When; board Kind
+- Lisbon; Lisbon@38.72,-9.14; -400; Jo; 5; City
+- Isle of Skye; Isle of Skye@57.27,-6.22; -800; Parents; 5; Island
+- Kyoto; Kyoto@35.01,135.77; -1100; Alone; 4; City
+~ ## What I remember | ## The best thing I ate | ## I would go back for
+# 🌍 Dream destinations | Where to go next, when it is best and what it might cost.
++ Where place; Best in+: Spring, Summer, Autumn, Winter; Days number; Cost number; Longing stars; Who with; Photo files
+> gallery; map Where; board Best in; table last Longing
+- 🌋 Iceland; Reykjavík@64.15,-21.94; Summer+Winter; 8; 2100; 5; Jo
+- 🏯 Japan; Tokyo@35.68,139.69; Spring+Autumn; 14; 3200; 5
+- 🚞 Slovenia by train; Ljubljana@46.06,14.51; Summer; 6; 700; 4; Family
+# ✈️ Flight details | Bookings, seats and times where you can find them at the gate.
++ Leaves time; Lands time; From; To; Booking code text; Seat; Bags; Checked in check; Ticket files
+> table by Leaves; calendar Leaves; list
+- Outbound; 30 07:40; 30 10:15; Home; Lisbon; ; 14A; One each; n
+- Way back; 37 18:20; 37 22:55; Lisbon; Home; ; 15C; One each; n
+# 🏕️ Camping trip | Pitch, kit, meals and a plan for rain. [forest]
+@ ⛺ Kit
++ Kind: Sleep, Cook, Clothes, Light, Fun; Packed check; Who brings it
+> board Kind; Missing: table where Packed = no
+- Tent and pegs; Sleep; n; Us
+- Stove and gas; Cook; n; Ben
+- Head torches; Light; n; Everyone
+- Cards; Fun; n; Cleo
+
+## Meals
+| | Breakfast | Lunch | Dinner |
+| --- | --- | --- | --- |
+| Friday |  |  | Pasta |
+| Saturday | Porridge | Bread and cheese | Chilli |
+| Sunday | Eggs |  |  |
+## If it rains
+- Tarp over the table
+- Nearest café:
+- Give up at:
+# 🛳️ Cruise planner | Ports, trips ashore and what to wear to dinner. [sea]
+@ ⚓ Ports
++ Arrives time; Leaves time; Where place; On land: Trip, On our own, Stay on board; Cost number
+> table by Arrives; map Where; board On land
+- Athens; 32 07:00; 32 18:00; Athens@37.94,23.65; On our own; 40
+- Santorini; 33 08:00; 33 21:00; Santorini@36.39,25.46; Trip; 85
+
+## Dinner
+| Evening | Dress | Table |
+| --- | --- | --- |
+| 1 | Casual |  |
+| 2 | Smart |  |
+## Cabin
+Deck:  Number:
+# 💼 Business trip | Meetings, addresses, receipts and what to send afterwards.
+| | |
+| --- | --- |
+| Where |  |
+| From and to |  |
+| Hotel |  |
+| Paid by |  |
+@ 🤝 Meetings
++ When time; With; Where place; Goal; Follow up check
+> table by When; map Where
+- First meeting; 10 10:00; Example Ltd; ; Agree the price
+- Lunch; 10 12:30; Sam; ; Say hello
+
+@ 🧾 Receipts
++ Day date; Amount number; Kind: Travel, Hotel, Food, Other; Receipt files
+> table; share Kind / Amount
+- Train there; 10; 46; Travel
+
+## Send when back
+[] Thank-you notes
+[] Expenses
+[] What we agreed, in writing
+# 🧒 Travelling with children | Snacks, games, medicine and a plan that includes a nap.
+## Hand luggage
+[] Snacks, twice as many as you think
+[] Full change of clothes for each child
+[] Wipes
+[] Favourite cuddly toy
+[] Medicine and thermometer
+[] Headphones
+## Games that need nothing
+- I spy
+- Twenty questions
+- The quiet game, once
+## A day that works
+| Time | What |
+| --- | --- |
+| Morning | One big thing |
+| Noon | Lunch, then a rest |
+| Afternoon | Playground or water |
+| Evening | Early dinner |
+## If someone gets lost
+Meet at:
+Phone number written on their arm
+# 📔 Travel journal | A page a day: where, who, what you ate and a photo. [dusk]
++ Day date; Where place; Weather: Sun, Cloud, Rain, Snow; Best bite; Mood stars; Photo files
+> gallery; map Where; table by Day; calendar Day
+- 🌞 First day by the sea; -5; ; Sun; Grilled sardines; 5
+- ☔ Museum weather; -4; ; Rain; Custard tarts; 4
+~ ## Today | ## Someone we met | ## Something small I do not want to forget
+# 🛂 Papers and visas | Passports, visas, insurance and copies of everything.
++ Whose; Kind: Passport, Visa, Insurance, Licence, Vaccination; Good until date; Applied on date; Status!: Needed, Applied, Have it; Copy files
+> table by Good until; board Status; board Whose
+- My passport; Me; Passport; 900; ; Have it
+- Child's passport; Mia; Passport; 80; ; Needed
+- Travel insurance; Everyone; Insurance; 200; ; Have it
+# 🗣️ Phrasebook | The twenty sentences that get you through any country.
++ In their language; Say it like; For: Hello, Food, Getting around, Help
+> board For; table
+- Hello; Olá; oh-LAH; Hello
+- Thank you; Obrigado / obrigada; oh-bree-GAH-doo; Hello
+- The bill, please; A conta, por favor; ah CON-tah; Food
+- Where is the station?; Onde fica a estação?; OND FEE-ka; Getting around
+- I need a doctor; Preciso de um médico; preh-SEE-zoo; Help
+# 🏨 Hotels compared | Places to stay side by side: price, distance, breakfast and gut feeling.
++ A night number; Nights number; In all = {A night} * {Nights}; Where place; Breakfast check; Cancel until date; Feeling stars; Link url; Photo files; Booked check
+> gallery; map Where; table; bar A night
+- Old mill guest house; 95; 4; ; y; 20; 5
+- Station hotel; 72; 4; ; n; 28; 3
+# 🥾 Long-distance walk | Stages, beds, blisters and stamps, for a week or more on foot. [hills]
+@ 👣 Stages
++ Day date; Km number; Metres up number; Sleep at; Booked check; Done!: Ahead, Walked
+> table by Day; bar Km; board Done
+- Stage 1; 15; 18; 420; Hostel; y; Ahead
+- Stage 2; 16; 23; 310; Farm; y; Ahead
+- Stage 3; 17; 20; 650; Hut; n; Ahead
+
+## In the pack
+[] Blister plasters
+[] Two pairs of socks, no more
+[] Rain jacket
+[] Water for half a day
+[] Headlamp
+Weight, all in:
+## Before we go
+[] Walk 15 km with the full pack
+[] Break in the boots
+# 🚂 Rail adventure | Trains, changes and seats across several countries.
++ Leaves time; Arrives time; From; To; Train; Minutes to change number; Seat booked check; Cost number; Ticket files
+> table by Leaves; calendar Leaves; To book: table where Seat booked = no
+- First train; 25 08:10; 25 11:42; Home; Paris; ; 55; y; 69
+- Second train; 25 12:37; 25 18:05; Paris; Milan; ; ; n; 84
+# 🏖️ Beach day | A small list, so nobody forgets the sun cream again. [sea]
+<<
+## Bag
+[] Sun cream
+[] Towels
+[] Water
+[] Hats
+[] Book
+[] Bucket and spade
+[] Bag for wet things
+||
+## Cool box
+[] Sandwiches
+[] Fruit
+[] Something cold
+[] Ice packs from the freezer
+>>
+## Good to know
+- High tide at:
+- Parking:
+- Shade after:
+# 🧳 Family holiday hub | Ideas, bookings and packing for everyone, in one place. [hills]
+@ 💡 What each of us wants
++ Who; Kind: Water, Animals, Food, Walking, Nothing at all; Picked check
+> board Who; board Kind
+- Feed goats; Mia; Animals; y
+- An afternoon with a book; Dad; Nothing at all; y
+- Slides; Tom; Water
+
+@ 🧾 Bookings
++ When dates; Status!: To book, Booked, Paid; Cost number; Papers files
+> timeline When; board Status; bar Cost
+- Cottage; 40..47; Booked; 620
+- Ferry; 40..40; To book; 140
+
+## Before we leave
+[] Neighbour has a key
+[] Fridge empty
+[] Heating down
+[] Everyone has been to the toilet
+# 🎟️ Things to do nearby | Weekend ideas within an hour of home.
++ Kind: Museum, Walk, Swim, Food, Playground; Where place; Minutes away number; Costs: Free, A little, A lot; Weather+: Sun, Rain; Been check; Stars stars
+> board Kind; map Where; For rain: table by Minutes away where Weather = Rain; Not been yet: table where Been = no
+- Transport museum; Museum; ; 40; A little; Rain; n
+- Heron pond walk; Walk; ; 15; Free; Sun; y; 4
+# 🌐 Living abroad | Papers, flat, bank and friends in a new country.
+@ 📋 To sort out
++ When: Before, First week, First month, Later; Kind: Papers, Home, Money, Health, People; Done check; Deadline date; Link url
+> board When; To do: table by Deadline where Done = no; board Kind
+- Work or study permit; Before; Papers; y
+- Register the address; First week; Papers; n; 14
+- Open a bank account; First week; Money
+- Find a doctor; First month; Health
+- Language café on Tuesdays; First month; People
+
+## Words I needed today
+-
+## I miss
+-
+## Better here
+-
+# 🗃️ Trip archive | Every trip you have made, with its cost and best moment.
++ When dates; Where place; Nights number; Cost number; With; Best moment; Stars stars; Photo files
+> gallery; timeline When; map Where; bar Cost
+- Weekend in Ghent; -90..-87; Ghent@51.05,3.72; 3; 310; Jo; Waffles in the rain; 5
+- A week in the hills; -300..-293; ; 7; 640; Family; The cow at the window; 4
+# 🚙 Hire car notes | Pick-up, scratches, fuel and photos to prove it.
+| | |
+| --- | --- |
+| Company |  |
+| Booking |  |
+| Pick up |  |
+| Bring back |  |
+| Money held on the card |  |
+## At pick-up
+[] Photos of all four sides and the wheels
+[] Fuel level photo
+[] Miles or km written down
+[] Where is the petrol cap button?
+[] Which fuel?
+## At return
+[] Tank full
+[] Photos again
+[] Nothing under the seats
+[] Paper that says all is well
+# 🧭 Local's guide to my town | Send this to friends who visit. Your best places, not the famous ones.
+!! 📍 Start here:
+@ 📍 My places
++ Kind: Coffee, Dinner, View, Shop, Walk; Where place; Go when; Why I like it; Tell them I sent you check
+> board Kind; map Where; list
+- The bench above the river; View; ; Sunset; You can hear the weir
+- Corner bakery; Coffee; ; Before nine; Cinnamon buns; y
+
+## Getting around
+-
+## Do not bother with
+-
+# 🌦️ Weekend away | Friday to Sunday, planned on half a page.
+**Where:**  **With:**  **Budget:**
+<<
+## Friday
+- Leave at:
+- Dinner:
+||
+## Saturday
+- Morning:
+- Afternoon:
+- Dinner:
+||
+## Sunday
+- Slow breakfast
+- One last thing:
+- Home by:
+>>
+## Bring
+[] Tickets
+[] Pyjamas
+[] Good shoes and lazy shoes
+## If plans fall through
+-
+# 🤿 Dive log | Depth, time, air and everything you saw down there. [sea]
++ Day date; Where place; Depth, m number; Minutes number; Air at start number; Air at end number; Used = {Air at start} - {Air at end}; Water temp number; Buddy; Saw; Photo files
+> table last Day; map Where; gallery; line Day / Depth, m
+- Dive 1; -20; ; 9; 38; 200; 70; 24; Ben; Two rays and an octopus
+- Dive 2; -19; ; 14; 41; 200; 60; 23; Ben; A turtle

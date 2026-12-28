@@ -1,0 +1,245 @@
+Money
+# 🐷 Savings goals | What you are saving for and how close you are.
++ Goal number; Saved number; Left = {Goal} - {Saved}; Done bar = round({Saved} / {Goal} * 100); Want it by date
+> table; bar Saved; timeline Want it by
+- 🏖️ Summer holiday; 1500; 900; 150
+- 🛟 Rainy day money; 3000; 2100; 300
+- 🚲 New bike; 800; 120; 200
+# 💳 Subscriptions | Everything that takes money each month, and whether you still want it.
++ Each month number; Each year = {Each month} * 12; Kind: Film and TV, Music, Apps, News, Gym; Renews on date; Keep it: Yes, Thinking, Cancel; Paid with
+> table by Renews on; dash Kind / Each month; board Keep it; calendar Renews on
+- Film streaming; 13; Film and TV; 9; Yes; Card
+- Music; 11; Music; 14; Yes; Card
+- Photo app; 5; Apps; 3; Cancel; Phone
+- Gym; 29; Gym; 1; Thinking; Bank
+# 📉 Paying off debt | Every debt, what is left and which one goes first.
++ Owed at first number; Left number; Paid off bar = round(({Owed at first} - {Left}) / {Owed at first} * 100); Interest percent; Each month number; Months to go = ceil({Left} / {Each month}); Order number
+> table by Order; bar Left
+- Credit card; 2400; 1300; 19; 150; 1
+- Car loan; 6000; 4100; 6; 180; 2
+- Loan from Mum; 500; 200; 0; 50; 3
+# ✉️ Envelope budget | Give each pot of money a job, and see what is left in it.
+@ ✉️ Envelopes
++ This month number; Spent number; Left = {This month} - {Spent}; Used bar = round({Spent} / {This month} * 100)
+> table; bar This month
+- Food; 420; 260
+- Going out; 120; 95
+- Clothes; 60; 0
+- Presents; 40; 25
+
+@ 🧾 Spending
++ Envelope > Envelopes; Amount number; Day date
+> table last Day; calendar Day
+- Weekly shop; Food; 74; -1
+- Cinema; Going out; 22; -3
+- Birthday card and book; Presents; 25; -6
+# 🧾 Tax papers | Collect everything for your tax return through the year.
++ Kind: Income, Work costs, Donations, Medical, Home; Amount number; Day date; Have the paper check; Paper files
+> board Kind; Papers missing: table where Have the paper = no; dash Kind / Amount
+- Yearly pay statement; Income; 28500; -20; y
+- Train to a course; Work costs; 46; -70; n
+- Gift to the animal shelter; Donations; 50; -100; y
+# 📈 Net worth | What you own minus what you owe, once a month.
++ Month date; Own number; Owe number; Net = {Own} - {Owe}; Notes
+> table last Month; line Month / Own; line Month / Net
+- This month; -1; 24600; 9100; Paid extra on the car
+- Last month; -31; 23900; 9500
+- Two months ago; -62; 23500; 9900
+# 🛍️ Wish list with a pause | Wait thirty days before you buy. Most wishes go away.
++ Price number; Wanted since date; Decide on = dateAdd({Wanted since}, 30, "days"); Still want it: Yes, Not sure, No; Link url; Photo files
+> gallery; board Still want it; table by Wanted since
+- Noise-cancelling headphones; 220; -25; Yes
+- Fifth pair of trainers; 90; -12; Not sure
+- Bread machine; 80; -40; No
+# 💼 Freelance income | Invoices, hours and what to set aside for tax.
++ Client; Status!: To send, Sent, Paid; Amount number; Set aside = round({Amount} * 0.3); Sent on date; Due date; Invoice files
+> board Status; Overdue first: table by Due where Status not Paid; dash Client / Amount
+- Logo work; Example Ltd; Sent; 650; -10; 20
+- Workshop; Town library; Paid; 300; -45; -15
+- Website texts; Example Ltd; To send; 420
+# 🎁 Gift budget | Who gets what, what it cost and whether it is wrapped.
++ For; When date; Idea; Budget number; Spent number; Status!: Thinking, Bought, Wrapped, Given; Link url
+> board Status; table by When; bar For / Spent
+- Dad's birthday; Dad; 15; Fishing book; 25; 22; Bought
+- Wedding; Ana and Leo; 40; ; 80; ; Thinking
+# 🏦 Accounts overview | Which accounts you have and what each is for, without numbers or passwords.
+!! 🔒 Leave out account numbers, codes and passwords.
+@ 🏦 Accounts
++ Bank; For: Everyday, Saving, Bills, Children; Whose; Has a card check; Letters go to
+> table; board For
+- Joint account; Example Bank; Bills; Both of us; y; Email
+- Holiday pot; Example Bank; Saving; Both of us; n; App
+
+## If something happens to us
+Who should know that this page exists:
+# 🪙 No-spend month | A month of buying only what you need, day by day.
+## My rules
+- Always fine: rent, bills, food, travel to work
+- Not this month: takeaways, clothes, gadgets
+- My one exception:
+@ 🪙 Days
++ Day date; Spent nothing check; If not, what; Amount number
+> calendar Day; table last Day
+- Day 1; -2; y
+- Day 2; -1; n; Coffee with Jo; 4
+- Day 3; 0
+
+## What I will do with what I save
+# 🏠 Buying a home | The numbers, papers and people for a first home.
+@ 📋 Steps
++ Status!: To do, Doing, Done; Stage: Money, Looking, Offer, Papers, Keys; By date; Who helps
+> board Stage; table by By
+- Work out what we can afford; Done; Money; -20
+- Talk to a mortgage adviser; Doing; Money; 5; Adviser
+- Find a solicitor; To do; Papers; 25
+- Survey; To do; Offer; 50
+
+## What we can afford
+| | |
+| --- | --- |
+| Deposit saved |  |
+| Each month, at most |  |
+| Fees and moving |  |
+| Kept for surprises |  |
+# 📊 Spending review | Look at last month, find three things to change.
+| Where it went | Planned | Real |
+| --- | --- | --- |
+| Home |  |  |
+| Food |  |  |
+| Getting around |  |  |
+| Fun |  |  |
+| Other |  |  |
+## Worth every penny
+-
+## Not worth it
+-
+## Three changes for next month
+[]
+[]
+[]
+# 🧮 Splitting a trip | Who paid what on holiday, and who owes whom.
++ Paid by: Ana, Ben, Cleo; Amount number; Each = round({Amount} / 3, 2); Kind: Stay, Food, Travel, Fun; Day date
+> table last Day; bar Paid by / Amount; share Kind / Amount
+- House for three nights; Ana; 360; Stay; -6
+- Petrol; Ben; 62; Travel; -6
+- Big dinner; Cleo; 87; Food; -5
+- Boat trip; Ben; 75; Fun; -4
+# 📆 Bill calendar | See every payment before it leaves your account.
++ Amount number; Leaves on date; How: By itself, By hand; Paid check
+> calendar Leaves on; To pay: table by Leaves on where Paid = no; board How
+- Rent; 780; 4; By itself
+- Water; 27; 8; By hand
+- Phone; 18; 11; By itself
+- Council tax; 122; -3; By itself; y
+# 🧑‍🎓 Student budget | Loan in, rent and noodles out. Weeks left worked out.
+<<
+## Coming in each term
+| From | Amount |
+| --- | --- |
+| Loan |  |
+| Job |  |
+| Family |  |
+||
+## Must pay
+| For | Amount |
+| --- | --- |
+| Rent |  |
+| Phone |  |
+| Travel |  |
+>>
+!! 🧮 What is left, divided by the weeks in the term, is what you have each week:
+@ 🍜 This term's spending
++ Amount number; Kind: Food, Books, Going out, Travel; Day date
+> table last Day; share Kind / Amount; line Day / Amount
+- Big shop; 31; Food; -2
+- Second-hand textbook; 18; Books; -9
+- Quiz night; 9; Going out; -4
+# 🧒 Pocket money | What came in, what went out and what they are saving for.
++ Day date; In number; Out number; Change = {In} - {Out}; What for: Pocket money, Chores, Sweets, Toys, Saving
+> table last Day; share What for / Out
+- Saturday money; -2; 3; 0; Pocket money
+- Washed the car; -4; 2; 0; Chores
+- Stickers; -1; 0; 1.5; Toys
+# 📚 Investing journal | Why you bought, not only what. To learn from later.
+!! 🧭 A diary, not advice. Never put in what you cannot do without.
+@ 📚 Decisions
++ Day date; What I did: Bought, Sold, Did nothing; Amount number; How sure stars; Look back on date
+> table last Day; board What I did; calendar Look back on
+- Example: first index fund; -40; Bought; 200; 4; 140
+- Example: scary headline; -12; Did nothing; ; 3; 80
+~ ## Why now? | ## What would prove me wrong? | ## How I felt | ## Looking back | 
+# 🛡️ Insurance overview | What is covered, by whom, and what to do when it goes wrong.
++ Kind: Home, Car, Travel, Health, Life; Company; Each year number; I pay first number; Renews on date; Claims phone; Policy files
+> table by Renews on; bar Kind / Each year; calendar Renews on
+- House and contents; Home; Example Insurance; 216; 100; 200
+- Car; Car; Example Insurance; 340; 250; 245
+# 🧾 Money coming back | Refunds, deposits and expenses you are still waiting for.
++ Status!: Asked, Promised, Received; From; Amount number; Asked on date; Chase on date; Proof files
+> board Status; To chase: table by Chase on where Status not Received; bar From / Amount
+- Returned jacket; Promised; Shop; 65; -8; 3
+- Train delay; Asked; Railway; 14; -3; 11
+- Work travel; Received; Work; 46; -30
+# 🪴 Money habits | Small habits that add up, and how the weeks went.
++ Week date; Packed lunch check; No late-night shopping check; Checked my accounts check; Saved something check; Score bar = round((if({Packed lunch}, 1, 0) + if({No late-night shopping}, 1, 0) + if({Checked my accounts}, 1, 0) + if({Saved something}, 1, 0)) / 4 * 100)
+> table last Week; line Week / Score
+- This week; 0; y; n; y; y
+- Last week; -7; y; y; n; n
+# 💒 Shared money for couples | Talk about money without a row: who pays what, and why.
+## How we see money
+| | Me | You |
+| --- | --- | --- |
+| Growing up, money was… |  |  |
+| I worry about… |  |  |
+| I love spending on… |  |  |
+## Our split
+| What | How | From |
+| --- | --- | --- |
+| Rent and bills | By income | Joint |
+| Food | Half each | Joint |
+| Presents | Each our own | Own |
+## Ask each other first above:
+## Money date, once a month
+[] Look at the joint account
+[] Anything big coming up?
+[] Something nice for us
+# 🏷️ Things to sell | Second-hand sales: where they are listed, who asked and what you got.
++ Status!: To list, Listed, Sold; Asking number; Got number; Where; Buyer; Photo files; Listed on date
+> gallery; board Status; bar Got
+- Oak chair; Listed; 40; ; Online; ; ; -5
+- Old phone; Sold; 90; 80; Friend; Sam; ; -14
+- Box of comics; To list; 30
+# 🧳 Travel fund | Save a little each week towards one big trip. [sea]
+!! 🌍 Where we are going, and what it costs:
+@ 🪙 Put aside
++ Day date; Amount number; From: Pay, Sold something, Skipped a treat, Present
+> table last Day; dash From / Amount; line Day / Amount
+- First of the month; -12; 100; Pay
+- Sold the old lamp; -8; 25; Sold something
+- Lunch from home all week; -3; 20; Skipped a treat
+
+## What it will pay for
+[] Tickets
+[] Somewhere to stay
+[] One very good dinner
+# 🧯 If money gets tight | A calm plan for a hard month, made before you need it.
+## First, the numbers
+| | |
+| --- | --- |
+| Money I can get to today |  |
+| Must pay this month |  |
+| Weeks I can manage |  |
+## Pay these first
+1. Rent or mortgage
+2. Food
+3. Heat, light and water
+4. Getting to work
+## Stop these today
+[] Subscriptions
+[] Takeaways
+[] Extra payments that can wait
+## Call before they call me
+[] Landlord or bank
+[] Energy company
+[] A free debt advice service
+## People who can help
+-

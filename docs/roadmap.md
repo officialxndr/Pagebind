@@ -1,6 +1,6 @@
 # What is done and what is next
 
-## Working in 0.23
+## Working in 0.24
 
 **Pages:** nesting, icons with every emoji or a picture of your own, covers (built in, Unsplash, upload or link) whose position you choose, sidebar you can reorder, resize and hide, favourites, trash, duplicate, search in names and text that can be narrowed by kind, time and place, backlinks, `/` menu, Markdown shortcuts, `@` mentions of people, pages and dates, `[[` links that can make the page. Full width, small text, three fonts and a lock for each page. Outline, page history, word count, printing. Pages and items can be moved anywhere, also to another space with all that is inside them, and resting on a link shows what it leads to. Tabs, so several pages stay open at once; the app opens with the ones you had.
 
@@ -20,7 +20,7 @@ Several blocks picked at once can be turned into another kind, coloured or moved
 
 **In and out:** Markdown, text, Word, HTML, CSV and zip files, including whole exports from Notion (choose HTML, which keeps icons, covers, columns, colours, toggles, bookmarks that show the title and picture of a web page, linked databases and the kind of each property; Markdown & CSV works too but has none of those) and Obsidian. Export as Markdown, CSV or a zip.
 
-**Templates:** each with a picture of what is in it and a preview to click around in. Fourteen ready-made, your own, files to pass on, and a gallery shared by everyone on a server.
+**Templates:** each with a picture of what is in it and a preview to click around in. More than 500 ready-made in twenty categories, with a search, your own, files to pass on, and a gallery shared by everyone on a server.
 
 **Spaces:** each with its own colour and icon, which the app wears while it is open. A space can be left, or deleted and brought back for 30 days.
 

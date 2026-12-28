@@ -1,0 +1,280 @@
+Health and wellbeing
+# 😴 Sleep log | Bedtime, waking up and how rested you feel.
++ Night of date; Hours number; Rested stars; Woke up number; Before bed+: Screens, Coffee, Exercise, Book, Alcohol; Dreams
+> table last Night of; line Night of / Hours; avg Before bed / Rested
+- Last night; -1; 7.5; 4; 0; Book
+- Night before; -2; 6; 2; 2; Screens+Coffee
+- Sunday; -3; 8; 5; 0; Exercise+Book
+# 🙂 Mood tracker | One tap a day, and a chart that shows the weeks.
++ Day date; Mood stars; What helped+: Friends, Sleep, Outside, Music, Work; A few words
+> calendar Day; table last Day; line Day / Mood; avg What helped / Mood
+- Today; 0; 4; Outside+Friends; Long walk with Jo
+- Yesterday; -1; 2; Music; Rainy and tired
+- Two days ago; -2; 3; Work; Finished something
+# 💊 Medicines | What to take, when, and when to order more.
+!! 🩺 Follow what your doctor or pharmacist told you. This page only helps you remember.
+@ 💊 My medicines
++ How much; When+: Morning, Noon, Evening, Night; For; Left number; Order again date; Leaflet files
+> board When; table by Order again; calendar Order again
+- Example tablet; 1 tablet; Morning; Example; 24; 14
+- Example drops; 2 drops; Morning+Evening; Eyes; 1; 30
+
+## Allergies
+-
+# 🩺 Doctor visits | Questions before, notes during and what to do after.
++ When time; Who; Kind: Doctor, Dentist, Optician, Specialist; About; Next visit date; Papers files
+> table last When; calendar When; board Kind
+- Yearly check; 6 09:20; Example doctor; Doctor; Check-up
+~ ## What I want to ask | - [ ] | ## What has changed since last time | ## What they said | ## What I have to do | - [ ]
+# 🌡️ Symptom diary | Write down what you feel and when, to show your doctor.
++ When time; What: Headache, Stomach, Skin, Joints, Other; How bad stars; Lasted, hours number; What I was doing; What helped
+> table last When; board What; line When / How bad; calendar When
+- Headache after work; -1 17:00; Headache; 3; 4; Screen all day; Water and a walk
+- Itchy arms; -4 21:00; Skin; 2; 2; New washing powder
+# ⚖️ Body measurements | Weight and measurements over time, without the drama.
++ Day date; Weight number; Waist number; Hips number; Feeling: Strong, Fine, Tired; Photo files
+> table last Day; line Day / Weight; line Day / Waist
+- This week; -1; 71.2; 82; 98; Strong
+- Last week; -8; 71.8; 83; 98; Fine
+- Two weeks ago; -15; 72.1; 83; 99; Tired
+# ❤️ Blood pressure log | Readings morning and evening, ready to show your doctor.
++ When time; Upper number; Lower number; Pulse number; Arm: Left, Right; Notes
+> table last When; line When / Upper; line When / Lower
+- Morning; 0 07:40; 124; 79; 64; Left
+- Evening; -1 21:10; 128; 82; 68; Left; After coffee
+- Morning before; -1 07:35; 122; 78; 62; Left
+# 💧 Water and vitamins | Eight glasses, two vitamins, one line a day.
++ Day date; Glasses number; Goal bar = round({Glasses} / 8 * 100); Vitamin D check; Iron check
+> table last Day; bar Glasses; calendar Day
+- Today; 0; 3; y; n
+- Yesterday; -1; 8; y; y
+- Day before; -2; 6; n; y
+# 🧘 Meditation journal | Minutes sat, and what came up.
++ Day date; Minutes number; Kind: Breath, Body scan, Walking, Guided; Before stars; After stars; Came up
+> table last Day; line Day / Minutes; board Kind
+- Short sit; 0; 10; Breath; 2; 4; A busy head, then less so
+- In the park; -2; 20; Walking; 3; 5
+# 🫶 Self-care menu | Pick something kind to do, by how much energy you have.
+<<
+## 🪫 Hardly any energy
+- A glass of water
+- Open a window
+- One good song
+- Text a friend a picture
+||
+## 🔋 A bit of energy
+- A shower, slowly
+- Ten minutes outside
+- Tidy one corner
+- Make something warm to eat
+||
+## ⚡ Plenty of energy
+- Cook for someone
+- A long walk
+- Dance in the kitchen
+- Plan something to look forward to
+>>
+## Things that never help me
+-
+## People I can call at any hour
+-
+# 🧠 Thought record | Catch a hard thought, look at it calmly and write a fairer one.
+!! 🫂 This can go alongside help from someone trained, not instead of it.
+@ 🧠 Thoughts
++ Day date; Feeling: Worried, Sad, Angry, Ashamed; Strong before stars; Strong after stars
+> table last Day; board Feeling
+- They did not reply, so they are angry with me; -1; Worried; 4; 2
+~ ## What happened | ## What I thought | ## What speaks for it | ## What speaks against it | ## A fairer way to see it
+# 🆘 Rough day plan | Written on a good day, for the days that are not.
+## Signs that a rough patch is starting
+-
+## Things I can do by myself
+1.
+2.
+3.
+## Places and people that take my mind off it
+-
+## People I can ask for help
+| Who | Phone |
+| --- | --- |
+|  |  |
+|  |  |
+## Professionals and helplines
+| Who | Phone |
+| --- | --- |
+|  |  |
+In an emergency, call the emergency number where you live.
+## What is worth staying for
+-
+# 🦷 Dental care | Check-ups, treatments and what the dentist said.
++ Day date; Kind: Check-up, Cleaning, Filling, Brace, Other; Which tooth; Cost number; Next date; Notes
+> table last Day; calendar Next; bar Kind / Cost
+- Check-up; -160; Check-up; ; 25; 21; All fine
+- Filling; -150; Filling; Lower left; 80
+# 👓 Prescriptions and sizes | Glasses, shoe size, blood group: the facts you always look up.
+| | |
+| --- | --- |
+| Blood group |  |
+| Height |  |
+| Shoe size |  |
+| Ring size |  |
+| Shirt |  |
+| Trousers |  |
+## Glasses
+| | Left | Right |
+| --- | --- | --- |
+| Sphere |  |  |
+| Cylinder |  |  |
+| Axis |  |  |
+Last eye test:
+## Allergies
+-
+# 🏥 Hospital bag | Packed and ready for a planned stay.
+## Papers
+[] ID and insurance card
+[] Letter from the doctor
+[] List of medicines
+## Clothes
+[] Loose clothes and pyjamas
+[] Slippers
+[] Something to go home in
+## For the days
+[] Long charging cable
+[] Book, headphones
+[] Glasses
+[] Lip balm
+## At home
+[] Someone waters the plants
+[] Someone feeds the cat
+[] Fridge emptied
+# 💉 Vaccinations | Jabs for everyone at home, and when the next ones are due.
++ Who; Against; Given on date; Next date; Where; Booklet files
+> table by Next; board Who; calendar Next
+- Tetanus, me; Me; Tetanus; -1500; 2150; Doctor
+- Flu, Grandpa; Grandpa; Flu; -60; 305; Pharmacy
+# 🌸 Cycle tracker | Days, symptoms and mood through the month. Private to you.
+!! 🔒 Keep this in a space that only you can open.
+@ 🌸 Days
++ Day date; Flow: None, Light, Medium, Heavy; Body+: Cramps, Headache, Tired, Tender; Mood stars; Notes
+> calendar Day; table last Day; board Flow
+- Example day; -3; Medium; Cramps+Tired; 2
+- Example day later; -1; Light; Tired; 4
+# 🚭 Quitting something | Day by day without it, with the reasons in plain sight.
+!! 💪 My reason, in one sentence:
+@ 📅 Days
++ Day date; Did it check; How hard stars; When it was hardest; What I did instead
+> calendar Day; table last Day; line Day / How hard
+- Day 1; -2; y; 5; After dinner; Went for a walk
+- Day 2; -1; y; 4; Coffee break; Chewed gum
+- Day 3; 0
+
+## When I want to give in
+1. Wait ten minutes
+2. Drink something cold
+3. Read my reason again
+4. Call:
+## Treats I have earned
+[] One week:
+[] One month:
+[] One hundred days:
+# 🙏 Gratitude jar | One small good thing a day, to read back when you need it.
++ Day date; About: People, Home, Nature, Me, Luck; Photo files
+> gallery; table last Day; board About
+- ☀️ The sun on the kitchen table; 0; Home
+- 📞 Mum's laugh on the phone; -1; People
+- 🐦 A robin that would not leave; -3; Nature
+# 🧴 Skincare routine | What goes on, in which order, and how your skin takes it.
+<<
+## ☀️ Morning
+[] Wash
+[] Moisturiser
+[] Sun cream
+||
+## 🌙 Evening
+[] Wash
+[] Treatment, three times a week
+[] Moisturiser
+>>
+@ 🧴 Products
++ Step: Wash, Treat, Moisturise, Protect; Opened on date; Lasts, months number; Bin it on = dateAdd({Opened on}, {Lasts, months}, "months"); Skin says: Loves it, Fine, Not again; Price number
+> board Step; table by Opened on; board Skin says
+- Gentle face wash; Wash; -40; 12; Loves it; 9
+- Sun cream 50; Protect; -80; 12; Fine; 14
+# 👵 Caring for someone | Visits, medicines and notes for everyone who helps look after a person.
+@ 📅 Visits and care
++ When time; Who; Kind: Visit, Doctor, Shopping, Bath, Call; How it went; Tell the others check
+> calendar When; table last When; board Kind; To tell: table where Tell the others = yes
+- Lunch and a walk; 1 12:00; Ana; Visit
+- Doctor; 5 10:30; Ben; Doctor
+- Slept badly; -1 09:00; Cleo; Call; Tired but cheerful; y
+
+<<
+## Good to know
+- Likes:
+- Does not like:
+- Eats well:
+||
+## Phone numbers
+| Who | Phone |
+| --- | --- |
+| Doctor |  |
+| Pharmacy |  |
+| Neighbour |  |
+>>
+# 🤰 Pregnancy planner | Weeks, appointments, questions and a list for the baby.
+@ 📅 Appointments
++ When time; Kind: Midwife, Scan, Class, Other; Where; Questions; Pictures files
+> calendar When; table by When
+- First scan; 8 11:00; Scan; Hospital
+- Class, evening one; 30 18:30; Class; Health centre
+
+@ 🧸 Baby things
++ Have it: Need, Coming, Got it; Kind: Sleep, Clothes, Out and about, Feeding; Price number; From
+> board Have it; bar Kind / Price
+- Cot; Got it; Sleep; 0; Cousin
+- Car seat; Need; Out and about; 140
+- Tiny socks; Coming; Clothes; 6; Grandma
+
+## Names we like
+| Name | Me | You |
+| --- | --- | --- |
+|  |  |  |
+# 🧍 Physio exercises | Your exercises, how many, how often and whether it still hurts.
++ Times; Each day number; Pain before stars; Pain after stars; Done today check; Picture files
+> table; gallery; Still to do: table where Done today = no
+- Heel raises; 3 × 15; 2; 3; 2
+- Hamstring stretch; 30 seconds each side; 2; 2; 1
+- One-leg balance; 1 minute; 1; 2; 2
+# 📵 Screen-time reset | A week with less phone, and what you did instead.
+## Why
+## My rules this week
+[] No phone in the bedroom
+[] Grey screen
+[] Social apps off the home screen
+[] One hour before bed without screens
+@ 📱 Days
++ Day date; Hours on the phone number; Picked up number; Instead I
+> table last Day; line Day / Hours on the phone
+- Day 1; -1; 4.5; 82; Read twenty pages
+- Day 2; 0; 3.2; 60; Cooked properly
+
+## What I noticed
+# 🎗️ Health history | One page for a new doctor: illnesses, operations, family and medicines.
+| | |
+| --- | --- |
+| Name |  |
+| Born |  |
+| Blood group |  |
+| Call in an emergency |  |
+## Allergies
+-
+## Medicines now
+| Name | How much | Since |
+| --- | --- | --- |
+|  |  |  |
+## Illnesses and operations
+| Year | What | Where |
+| --- | --- | --- |
+|  |  |  |
+## In the family
+-

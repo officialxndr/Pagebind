@@ -1,0 +1,293 @@
+Pets, garden and nature
+# 🪴 Houseplants | Each plant, where it stands and when it last had water. [forest]
++ Room: Living room, Kitchen, Bedroom, Bathroom; Watered date; Every, days number; Water again = dateAdd({Watered}, {Every, days}, "days"); Light: Shade, Bright, Sun; Photo files; Repotted date
+> gallery; table by Watered; board Room; board Light
+- 🌿 Monstera; Living room; -5; 7; Bright; ; -200
+- 🌵 Cactus; Kitchen; -20; 30; Sun
+- 🌱 Boston fern; Bathroom; -2; 3; Shade; ; -90
+~ ## What it likes | - | ## What went wrong before | - | ## Cuttings given to | -
+# 🐶 Dog's life | Food, walks, vet, training and the bits of paper that go with a dog.
+| | |
+| --- | --- |
+| Name |  |
+| Born |  |
+| Chip number |  |
+| Vet |  |
+| Insurance |  |
+@ 🩺 Health
++ Day date; Kind: Vaccination, Worming, Ticks, Check-up, Ill; Weight number; Next date; Cost number
+> table last Day; calendar Next; line Day / Weight
+- Yearly vaccination; -200; Vaccination; 14.2; 165; 58
+- Tick drops; -20; Ticks; 14.5; 10; 12
+
+@ 🎾 Training
++ How well!: New, Sometimes, Always; Word we say; Works for
+> board How well; table
+- Sit; Always; “Sit”; Anything
+- Come back; Sometimes; Whistle; Cheese
+- Leave the postman alone; New; “Leave it”; Nothing yet
+
+## For whoever looks after the dog
+- Eats:
+- Afraid of:
+- Favourite walk:
+# 🐱 Cat care | Food, vet and habits of the animal that owns you.
+| | |
+| --- | --- |
+| Name, and other names |  |
+| Born |  |
+| Indoors or out |  |
+| Chip number |  |
+<<
+## Eats
+- Likes:
+- Pretends never to have liked:
+||
+## Hides
+- When the bell rings:
+- Before the vet:
+>>
+@ 🩺 Health
++ Day date; Kind: Vaccination, Worming, Teeth, Ill; Weight number; Next date; Cost number
+> table last Day; calendar Next; line Day / Weight
+- Vaccination; -150; Vaccination; 4.4; 215; 52
+- Worming; -40; Worming; 4.5; 50; 9
+# 🐾 Pet sitter guide | Everything a friend needs to know to look after your animals.
+**Away from:**  **Back on:**  **Reach us at:**
+## Every day
+| Time | What | How much |
+| --- | --- | --- |
+| 7:00 | Breakfast |  |
+| 13:00 | Walk or play |  |
+| 18:00 | Dinner |  |
+| 22:00 | Last time out |  |
+## Never
+- Chocolate, grapes, onions
+- Off the lead near the road
+-
+## Odd, but normal
+-
+## Not normal: call the vet
+- Has not eaten for a day
+-
+| Who | Phone |
+| --- | --- |
+| Vet |  |
+| Vet at night |  |
+# 🐠 Aquarium log | Water values, cleaning and who lives in the tank.
+@ 💧 Water
++ Day date; Temperature number; pH number; Nitrate number; Water changed percent; Added
+> table last Day; line Day / Nitrate; line Day / Temperature
+- This week; -1; 25; 7.2; 15; 30; Plant food
+- Last week; -8; 24.5; 7.1; 25; 25
+
+@ 🐟 Who lives here
++ How many number; Since date; Eats; Gets on with; Photo files
+> gallery; table
+- 🐟 Neon tetras; 12; -200; Flakes; Everyone
+- 🐌 Snails; 3; -90; Algae; Everyone
+# 🐔 Chicken keeper | Eggs a day, feed, cleaning and names for every hen.
+@ 🥚 Eggs
++ Day date; Eggs number; Weather: Sun, Cloud, Rain, Cold; Notes
+> table last Day; line Day / Eggs; avg Weather / Eggs
+- Today; 0; 4; Cloud
+- Yesterday; -1; 5; Sun
+- Before; -2; 2; Cold; Hilda is moulting
+
+@ 🐔 Hens
++ Breed; Hatched; Eggs are; Character; Photo files
+> gallery; table
+- 🐔 Hilda; Sussex; 2024; Cream; Boss
+- 🐓 Dot; Mixed; 2025; Blue; Escapes
+
+## Every week
+[] Clean the house
+[] Look at feet and feathers
+[] Scrub the water bowl
+# 🥕 Vegetable garden | Beds, sowing, harvest and what grew badly, for next year. [forest]
+@ 🌱 Sowing and planting
++ Bed: Bed 1, Bed 2, Bed 3, Greenhouse, Pots; Sow date; Plant out date; Pick from date; State!: Planned, Sown, Growing, Picked; Picked, kg number
+> timeline Sow / Pick from; board Bed; board State; bar Picked, kg
+- 🍅 Tomatoes; Greenhouse; 20; 65; 150; Planned
+- 🥬 Lettuce; Bed 1; 5; 30; 55; Planned
+- 🧄 Garlic; Bed 2; -60; ; 160; Growing
+- 🥔 Potatoes; Bed 3; -140; ; -30; Picked; 11.5
+
+## Never after each other
+- Potatoes after tomatoes
+- Cabbage after cabbage
+## For next year
+-
+# 🌷 Garden through the year | Jobs for every month, so nothing is pruned at the wrong time.
++ Month: Jan and Feb, Mar and Apr, May and Jun, Jul and Aug, Sep and Oct, Nov and Dec; Kind: Sow, Prune, Feed, Tidy, Harvest; Done check
+> board Month; board Kind; table
+- Prune the apple tree; Jan and Feb; Prune
+- Sow tomatoes indoors; Mar and Apr; Sow
+- Feed the roses; May and Jun; Feed
+- Cut the lavender; Jul and Aug; Prune
+- Plant tulips and daffodils; Sep and Oct; Sow
+- Leave the seed heads for the birds; Nov and Dec; Tidy
+# 🌻 Seed box | Packets you have, how old they are and when to sow.
++ Kind: Vegetable, Flower, Herb; Sow in+: Spring, Summer, Autumn; Good until plain; Left: Plenty, A few, Empty; From; Packet files
+> board Kind; board Left; table by Good until
+- 🌼 Marigold; Flower; Spring; 2028; Plenty; Own seeds
+- 🥕 Carrot; Vegetable; Spring+Summer; 2027; A few; Shop
+- 🌿 Dill; Herb; Spring; 2026; Empty; Swap
+# 🐝 Bee hive notes | What you saw in each hive, and what the bees need next.
++ Hive: Hive 1, Hive 2; Looked in on date; Queen seen check; Frames of brood number; Mood: Calm, Lively, Cross; Honey, kg number; Next time I; Photo files
+> table last Looked in on; board Hive; line Looked in on / Frames of brood; bar Hive / Honey, kg
+- Hive 1, first look; Hive 1; -14; y; 5; Calm; 0; Add a box
+- Hive 2, first look; Hive 2; -14; n; 3; Lively; 0; Look for eggs
+- Hive 1, harvest; Hive 1; -3; y; 6; Cross; 9; Wear better gloves
+# 🐦 Bird list | Birds you saw, where, how many and how sure you are.
++ Seen on date; Where place; How many number; Sure stars; Seen or heard: Seen, Heard, Both; Photo files; Notes
+> gallery; table last Seen on; map Where; board Seen or heard
+- 🦆 Tufted duck; -2; ; 6; 5; Seen
+- 🦉 Tawny owl; -9; ; 1; 4; Heard; ; Eleven at night, oak tree
+- 🐦 Goldfinch; -1; ; 3; 5; Both; ; On the thistles
+# 🍄 Foraging notes | What grows where and when. Only eat what you know for certain.
+!! ⚠️ If you are not completely sure, leave it. Ask someone who knows, in person.
+@ 🧺 Finds
++ Kind: Berry, Leaf, Nut, Mushroom, Flower; Month; Where place; How sure stars; Looks like, careful; Made into; Photo files
+> gallery; board Kind; map Where; table
+- 🫐 Blackberries; Berry; Aug and Sep; ; 5; ; Jam
+- 🌸 Elderflower; Flower; Jun; ; 5; Other white flowers; Cordial
+- 🌰 Hazelnuts; Nut; Sep; ; 5; ; Eaten on the way home
+# 🌧️ Weather diary | Rain, wind, warmest and coldest, measured at home.
++ Day date; Warmest number; Coldest number; Rain, mm number; Wind: Still, Breeze, Strong, Storm; Sky: Clear, Cloud, Fog, Snow; Seen
+> table last Day; line Day / Warmest; line Day / Coldest; bar Day / Rain, mm
+- Today; 0; 9; 2; 0; Breeze; Clear
+- Yesterday; -1; 7; 4; 12; Strong; Cloud; First crocus
+- Before; -2; 6; -1; 0; Still; Fog; Frost on the car
+# 🔭 Stargazing log | What you saw, with what, and how dark it was. [dusk]
++ Night of date; Kind: Moon, Planet, Star, Cluster, Galaxy, Meteor; With: Eyes, Binoculars, Telescope; Sky stars; Where place; Drawing files; Notes
+> gallery; table last Night of; board Kind; map Where
+- 🪐 Saturn, with ears; -12; Planet; Telescope; 4; ; ; The rings, at last
+- 🌠 Seven shooting stars; -40; Meteor; Eyes; 5; ; ; One with a green tail
+- 🌌 Andromeda galaxy; -41; Galaxy; Binoculars; 5; ; ; A smudge two million years old
+# 🌳 Trees near me | Learn ten trees by leaf, bark and place.
++ Leaf; Bark; Where place; I know it: Not yet, With leaves, Even in winter; Photo files
+> gallery; board I know it; map Where
+- 🌳 Oak; Lobed, short stalk; Deep cracks; ; With leaves
+- 🍁 Maple; Five points; Smooth when young; ; With leaves
+- 🌲 Larch; Soft needles that fall; Scaly, pinkish; ; Not yet
+# 🐴 Riding log | Lessons, horses, jumps and falls.
++ Day date; Horse; Kind: Lesson, Hack, Jumping, Groundwork; Minutes number; Went stars; Learned; Next lesson
+> table last Day; board Horse; board Kind; line Day / Minutes
+- Trot without stirrups; -2; Bella; Lesson; 45; 3; Sit deeper; Again
+- Through the woods; -9; Max; Hack; 80; 5; He is afraid of bins
+# 🎣 Fishing log | Water, weather, bait and the one that got away.
++ Day date; Where place; Fish; Length number; Bait; Weather; Put back check; Photo files
+> table last Day; map Where; gallery; bar Fish / Length
+- A decent perch; -7; ; Perch; 31; Worm; Cloudy, still; y
+- The one that got away; -7; ; Unknown; 0; Spinner; Getting dark
+- Two small roach; -21; ; Roach; 18; Bread; Sunny; y
+# 🐹 Small pet care | Hamsters, rabbits, guinea pigs: food, cage and cuddles.
+<<
+## Every day
+[] Fresh water
+[] Food
+[] Hay
+[] Say hello
+||
+## Every week
+[] Clean the corners
+[] Look at teeth and claws
+[] New cardboard to chew
+||
+## Every month
+[] Whole cage
+[] Weigh
+[] Order hay
+>>
+@ ⚖️ Weight
++ Animal; Day date; Grams number; Looks well check
+> table last Day; line Day / Grams
+- Peanut, now; Peanut; -2; 910; y
+- Peanut, last month; Peanut; -32; 890; y
+
+## Safe to eat
+- Cucumber, dandelion, carrot tops
+## Never
+- Potato, onion, chocolate
+# 🪵 Compost and rainwater | What goes in, what stays out, and when it is ready.
+<<
+## In
+- Peel and coffee grounds
+- Dry leaves, card
+- Grass, in thin layers
+- Egg shells, crushed
+||
+## Not in
+- Meat and cooked food
+- Weeds with seeds
+- Glossy paper
+- Cat litter
+>>
+!! 🍂 One part green and wet, two parts brown and dry.
+@ 🪱 Heap diary
++ Day date; Did: Added, Turned, Watered, Used; Warm: Cold, Warm, Hot; Smells: Of forest, Of nothing, Bad
+> table last Day; board Did
+- Turned it all; -10; Turned; Hot; Of forest
+- Two bags of leaves; -3; Added; Warm; Of nothing
+# 🏡 Garden design | Sun, soil, wishes and a plan drawn before you dig.
+@ 🌿 Plants I want
++ Height number; Light: Sun, Half shade, Shade; Flowers in+: Spring, Summer, Autumn, Winter; Colour; Price number; Decided check; Picture files
+> gallery; board Light; board Flowers in; bar Price
+- 💜 Lavender; 50; Sun; Summer; Purple; 6; y
+- 🤍 Hellebore; 40; Shade; Winter; White; 9
+- 🌾 Tall grass; 150; Sun; Autumn; Gold; 12
+
+<<
+## The place
+- Size:
+- Sun from  to
+- Soil:
+- Wet corner:
+||
+## We want
+[] Somewhere to sit
+[] Something to eat
+[] Somewhere for bees
+[] Little to mow
+>>
+# 🦔 Wildlife camera | Who visits at night, and at what time.
++ When time; Animal: Fox, Hedgehog, Cat, Badger, Bird, Mouse, Other; How many number; Doing; Video files
+> table last When; bar Animal / How many; gallery; calendar When
+- 🦊 Fox with a shoe; -1 02:14; Fox; 1; Stealing
+- 🦔 Two hedgehogs; -2 22:40; Hedgehog; 2; Arguing
+- 🐈 Next door's cat; -2 23:55; Cat; 1; Staring into the lens
+# 🏞️ National parks | Parks you have been to and want to see, on a map. [hills]
++ Where place; Status!: Want to go, Been; Went on date; Best in: Spring, Summer, Autumn, Winter; Stars stars; Do not miss; Photo files
+> gallery; map Where; board Status; board Best in
+- Plitvice Lakes; Plitvice Lakes@44.88,15.62; Been; -500; Autumn; 5; The lower lakes, early
+- Snowdonia; Snowdonia@52.92,-3.89; Want to go; ; Summer; ; The little train up
+- Yosemite; Yosemite@37.87,-119.54; Want to go; ; Spring; ; Waterfalls in May
+# 🐕 Dog walking round | Dogs, keys, times and who pays what.
++ Owner; Phone phone; Days+: Mon, Tue, Wed, Thu, Fri; Minutes number; Price number; Gets on with others check; Photo files; Address place
+> board Days; gallery; table; map Address
+- 🐕 Rufus; Ms Example; ; Mon+Wed+Fri; 60; 12; y
+- 🐩 Coco; Mr Sample; ; Tue+Thu; 30; 8; n
+~ ## Lead, treats and tricks | - | ## Afraid of | - | ## Key and door | Code is told in person, never written here.
+# 🌊 Tides and beach finds | Shells, glass and strange things the sea gave back. [sea]
++ Found on date; Where place; Kind: Shell, Glass, Stone, Wood, Mystery; Tide: Low, Rising, High; Kept check; Photo files
+> gallery; board Kind; map Where; table last Found on
+- 💎 Blue glass, very smooth; -5; ; Glass; Low; y
+- 🦈 A tiny shark's tooth; -5; ; Mystery; Low; y
+- 🪵 Plank with a number; -60; ; Wood; High
+# 🐣 Raising a puppy or kitten | The first weeks at home: sleeping, toilet, firsts and vet visits.
+@ 🐾 Firsts
++ Kind: Meets, Learns, Vet, Goes to; Status!: Not yet, Tried, Fine with it; Day date; How it went; Photo files
+> board Status; gallery; board Kind
+- Hears the vacuum cleaner; Meets; Tried; -2; Hid behind the sofa
+- Sits for a treat; Learns; Fine with it; -1; In ten minutes!
+- First vaccination; Vet; Not yet; 6
+- A bus, from far away; Goes to; Not yet
+
+## Every day
+[] Out after sleeping, eating and playing
+[] Five minutes of learning, no more
+[] Lots of naps
+[] Gentle hands on paws, ears and mouth
+## Accidents in the house
+Clean up, say nothing, go out earlier next time.

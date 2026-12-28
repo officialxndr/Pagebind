@@ -1,0 +1,242 @@
+Marketing and sales
+# 📣 Campaign planner | Goal, audience, channels, budget and results for each campaign.
++ Status!: Idea, Planning, Running, Ended; When dates; Goal; Channel+: Email, Social, Print, Search, Event; Budget number; Spent number; Result; Owner person
+> timeline When; board Status; bar Budget; board Channel
+- Spring sale; Planning; 14..28; 200 orders; Email+Social; 600; 0
+- Open studio; Running; -5..6; 80 visitors; Event+Print; 300; 240
+~ ## For whom | ## One thing they should remember | ## What we make | - [ ] | ## What came of it
+# 📱 Social media calendar | Posts with picture, text and channel, ready to go out.
++ Channel+: Instagram, Facebook, LinkedIn, TikTok; Status!: Idea, Writing, Ready, Posted; Goes out time; Picture files; Tags; Likes number; Link url
+> calendar Goes out; board Status; gallery; board Channel
+- How our candles are poured; Instagram+TikTok; Ready; 1 09:00
+- We are looking for help on Saturdays; Facebook; Writing; 3 12:00
+- Before and after; Instagram; Posted; -4 09:00; ; ; 124
+~ ## Text | ## First comment | ## Picture idea
+# 🧲 Sales pipeline | Deals from first hello to yes, with what they are worth.
++ Stage!: New, Talking, Offer sent, Won, Lost; Company; Worth number; Chance percent; Likely = round({Worth} * {Chance} / 100); Close by date; Next step; Next date; Owner person
+> board Stage; dash Stage / Worth; table by Next; calendar Next
+- Signs for three shops; Talking; Example Stores; 5400; 40; 40; Visit the shops; 2
+- Christmas cards; Offer sent; Sample Bank; 1200; 70; 15; Call Ms Lee; 1
+- Menu boards; Won; Little Italian place; 480; 100; -5
+~ ## Who decides | ## What they need | ## What could stop it | ## Talks | -
+# 👤 Customer portrait | One page about a typical customer, so everyone pictures the same person.
+<<
+## 👤 Who
+- Name we give them:
+- Age and work:
+- Lives:
+- A normal Tuesday:
+||
+## 💭 In their words
+> 
+> 
+>>
+## What they want to get done
+-
+## What annoys them
+-
+## Where they look for answers
+-
+## What makes them say yes
+-
+## What makes them walk away
+-
+Based on talks with  people, last checked on
+# 🔍 Competitor watch | Who else does it, what they charge and what they do better.
++ Price number; Good at; Weak at; Aimed at; Feels: Cheap, Friendly, Serious, Fancy; Looked at on date; Page url; Pictures files
+> table; board Feels; bar Price; Look again: table by Looked at on
+- Example Candles; 12; Lovely boxes; Slow post; Gifts; Fancy; -30
+- Sample Wax Co; 7; Price; All look the same; Big orders; Cheap; -80
+# 🗣️ Brand guide | Logo, colours, letters and tone, so everything looks like you.
+## What we are
+In five words:
+## Logo
+- Leave space around it as wide as the first letter
+- Never stretch it, never tilt it
+## Colours
+| Name | Code | For |
+| --- | --- | --- |
+| Main |  | Buttons, headings |
+| Quiet |  | Backgrounds |
+| Loud |  | One thing on a page |
+## Letters
+- Headings:
+- Text:
+<<
+## We sound
+- Warm
+- Clear
+-
+||
+## Never
+- Shouty
+- Full of jargon
+-
+>>
+# ✉️ Email campaign | Subject lines, texts, sending times and what people opened.
++ Subject; To: Everyone, New, Buyers, Asleep; Send at time; Status!: Writing, Tested, Sent; Sent to number; Opened percent; Clicked percent
+> table last Send at; line Send at / Opened; board Status; avg To / Clicked
+- Welcome, first letter; Hello, and a small gift; New; -20 09:00; Sent; 84; 61; 18
+- Spring news; Three new scents; Everyone; 5 09:00; Writing
+- We miss you; Still there?; Asleep; -9 16:00; Sent; 210; 22; 4
+~ ## Subject, three tries | 1.  | ## Text | ## One button | ## Checked on a phone | - [ ]
+# 🔎 Search words | Words people type, the page that should answer them and where you stand.
++ Searches a month number; Hard stars; Page url; Place now number; Wants to: Learn, Compare, Buy; Status!: To write, Written, Improve
+> table last Searches a month; board Status; board Wants to; bar Searches a month
+- how to clean candle wax; 2400; 2; ; 14; Learn; Improve
+- beeswax candles near me; 390; 3; ; 4; Buy; Written
+- soy or beeswax; 720; 2; ; ; Compare; To write
+# 🎯 Landing page plan | Write the words before you draw the page.
+## Who comes here, and from where?
+## The one thing they should do
+## Top of the page
+- Headline:
+- One line below:
+- Button:
+## What they get
+1.
+2.
+3.
+## Why they should believe us
+> 
+## Questions they will have
+?? How much is it? ::
+?? Can I send it back? ::
+?? How long does it take? ::
+## Bottom of the page
+Button again, with a reason to do it today.
+# 🧪 Split tests | Two versions, one winner, and what you learned.
++ Where: Page, Email, Advert; Version A; Version B; Status!: Planned, Running, Done; A percent; B percent; Better by = {B} - {A}; Started date; Learned
+> table; board Status; board Where
+- Colour of the button; Page; Green; Orange; Done; 3.1; 3.2; -40; Hardly matters
+- Price in the headline; Page; Without; With; Running; 2.8; 3.9; -8
+# 💸 Advert tracker | What you spend on adverts and what comes back.
++ On: Search, Social, Paper, Radio; Spent number; Clicks number; Orders number; Per order = if({Orders} > 0, round({Spent} / {Orders}, 2), "–"); Month date; Picture files
+> table last Month; bar On / Spent; dash On / Orders
+- Spring candles, search; Search; 120; 340; 11; -10
+- Spring candles, social; Social; 150; 610; 7; -10
+- Local paper; Paper; 90; 0; 3; -20
+# 🤳 People to work with | Creators and partners who fit, what you agreed and what it brought.
++ Where url; Followers number; Fits us stars; Status!: Found, Asked, Agreed, Posted; Gets; Posts on date; Email email; Brought number
+> board Status; table last Fits us; bar Followers; calendar Posts on
+- Example baker; ; 8200; 5; Agreed; Two boxes; 9
+- Sample home blog; ; 21000; 3; Asked
+# 📰 Press list | Journalists, what they write about and when you last wrote to them.
++ Paper; Writes about+: Food, Business, Local, Design; Email email; Last wrote on date; Answered check; Notes
+> table by Last wrote on; board Writes about; board Paper
+- Example reporter; Town Gazette; Local+Business; news@example.com; -60; y; Likes a photo
+- Another reporter; Sample Weekly; Design; ; -20; n
+# 🗞️ Press release | News in the order journalists read it.
+**For release on:**
+## Headline: what happened, in under ten words
+**Town, date.** Who did what, when, where and why, in two sentences.
+The most important detail comes next. Then the second most important.
+> “A quote that sounds like a person said it.”
+> Name, job
+More background for those who want it.
+## About us
+Three sentences that never change.
+## For questions
+Name, email and phone:
+Pictures to download:
+# 🎪 Trade fair planner | Stand, samples, meetings and every card you brought home.
+@ 📇 People we met
++ Company; Wants; Warm: Hot, Warm, Cold; Email email; Write back by date; Written check
+> board Warm; To write to: table by Write back by where Written = no; form
+- Example buyer; Example Stores; Price list; Hot; buyer@example.com; 2
+- Friendly man with a hat; ; A chat; Cold
+
+## Before
+[] Stand booked
+[] Samples packed
+[] Price list printed
+[] Trousers with pockets
+## At the stand
+- Ask first, talk second
+- Write on the back of every card
+## Was it worth it?
+| Cost | People met | Orders since |
+| --- | --- | --- |
+|  |  |  |
+# 🙋 Customer interviews | What real people said, in their words, and what keeps coming back.
++ Talked on date; Kind of customer: New, Loyal, Left us; Biggest problem; Quote; Topic+: Price, Post, Quality, Choice; Recording files
+> table last Talked on; board Topic; board Kind of customer
+- Example customer; -4; Loyal; Choosing a present; I never know which scent she likes.; Choice
+- Another customer; -6; Left us; Late parcels; It came after the birthday.; Post
+~ ## How did you find us? | ## Tell me about the last time | ## What nearly stopped you? | ## What would you miss?
+# 🧾 Survey planner | Good questions, in the right order, and what the answers will change.
+## What will we do differently, whatever the answer?
+## Who do we ask, and how many?
+## Questions
+1. An easy one:
+2. The important one:
+3. The one with a number, 1 to 5:
+4. Why did you give that number?
+5. Anything else?
+## Before sending
+[] Try it on two people
+[] Under three minutes?
+[] No question that asks two things
+## Answers in short
+-
+# 🛎️ After the sale | Say thank you, check it works, ask for a review.
++ Bought; Bought on date; Thanked check; Asked how it is check; Review asked check; Buys again: Yes, Maybe, No; Next contact date
+> table by Next contact; To thank: table where Thanked = no; board Buys again
+- Example buyer; Candle box; -6; y; n; n; Yes; 1
+- Another buyer; Tea towels; -1; n; n; n; ; 0
+# 🔗 Useful links for marketing | Tools, examples and articles, sorted and with a note why.
++ Kind: Tool, Example, Article, Picture source; Link url; Why it is good; Costs: Free, A little, A lot; Stars stars
+> board Kind; gallery; table last Stars
+- A page with one button and nothing else; Example; ; Nothing to be confused by; Free; 5
+- Free photos; Picture source; ; No names needed; Free; 4
+# 📅 Marketing year | Seasons, holidays and sales, planned a year ahead.
++ When dates; Kind: Season, Holiday, Sale, Launch, Quiet time; Start work on date; Idea; Budget number
+> timeline When; calendar When; Start soon: table by Start work on; bar Budget
+- Mother's Day; 70..77; Holiday; 40; Candle with a card; 300
+- Summer break; 150..180; Quiet time; ; Photos for autumn
+- Christmas; 300..335; Season; 210; Three gift boxes; 900
+# 🥇 Sales targets | Goal, sold so far and what is missing, by person or product.
++ For: Candles, Textiles, Workshops; Goal number; Sold number; Reached bar = round({Sold} / {Goal} * 100); To go = max(0, {Goal} - {Sold}); Ends date
+> table; bar For / Sold; bar For / Goal
+- Candles this quarter; Candles; 6000; 4100; 40
+- Tea towels this quarter; Textiles; 2000; 900; 40
+- Workshops this quarter; Workshops; 1500; 1530; 40
+# 💡 Slogan workshop | Fifty bad lines, five good ones, one winner.
++ Feels: Funny, Warm, Clever, Plain; Votes number; True check; Used on
+> table last Votes; board Feels; form
+- Light, slowly made; Warm; 6; y; Labels
+- Wick-ed good; Funny; 3; y
+- The candle that listens; Clever; 1; n
+# 🧭 Customer journey | What people do, think and feel, from first hearing of you to coming back.
+| | Hears of us | Looks | Buys | Uses it | Comes back |
+| --- | --- | --- | --- | --- | --- |
+| Does |  |  |  |  |  |
+| Thinks |  |  |  |  |  |
+| Feels |  |  |  |  |  |
+| Gets stuck on |  |  |  |  |  |
+| We could |  |  |  |  |  |
+## Fix first
+[]
+[]
+## Do more of
+-
+# ☎️ Call script | How to start, what to ask and what to say when they say no.
+!! 😊 Smile. They can hear it.
+## Hello
+“Hi, this is  from  . Did I catch you at a bad moment?”
+## Ask before you tell
+- How do you do it now?
+- What is annoying about that?
+- What would it be worth to fix?
+## When they say
+?? “Too expensive” :: “Compared to what?” Then listen.
+?? “Send me an email” :: “Gladly. What should be in it for you to read it?”
+?? “Not now” :: “When should I call again?” Write it down and do it.
+?? “We have someone” :: “Good. What do you like about them?”
+## End
+One clear next step, with a day.
+# 🎁 Loyalty and referrals | Who sends you friends, and how you say thank you.
++ Sent us; Joined on date; Sent number; Thank-you: Card, Discount, Gift, Call; Thanked on date; Birthday date
+> table last Sent; board Thank-you; calendar Birthday
+- Example customer; Two friends; -200; 2; Gift; -10
+- Another customer; Her sister; -90; 1; Card

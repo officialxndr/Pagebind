@@ -1,0 +1,232 @@
+Art, photo, music and video
+# 🎨 Mood board | Pictures, colours and words that belong together.
++ Kind: Picture, Colour, Texture, Words; Colour code text; From url; Picture files; Keep check
+> gallery; board Kind; Chosen: table where Keep = yes
+- 🌊 Sea glass; Colour; #7FB7A8
+- 🧶 Rough wool; Texture
+- 🗯️ “Quiet, but not shy”; Words
+# 📸 Photo shoot planner | Place, light, people and the shots you must not miss.
+| | |
+| --- | --- |
+| For |  |
+| Date and light |  |
+| Place |  |
+| If it rains |  |
+@ 🎯 Shots
++ Must have check; Lens; Light: Sun, Shade, Window, Flash; Taken check; Example files
+> table; gallery; To take: table where Taken = no
+- Everyone together, laughing; y; 35 mm; Shade
+- Hands with the ring; y; 85 mm; Window
+- The empty street before anyone comes; n; 24 mm; Sun
+
+## Bag
+[] Batteries charged
+[] Cards empty
+[] Reflector
+[] Water and a snack
+# 🎞️ Film roll log | Which film, which camera and what is on every frame.
++ Camera; Film; Speed plain; Loaded on date; State!: In the camera, To develop, Scanned; Frames; Scans files; Notes
+> board State; table last Loaded on; gallery
+- Roll 14; Old rangefinder; Black and white; 400; -12; In the camera; 22 of 36; ; Harbour, the dog
+- Roll 13; Old rangefinder; Colour; 200; -60; Scanned; 36; ; Summer
+# 🎬 Video production | Videos from idea to online, with scripts, shoots and thumbnails.
++ Stage!: Idea, Script, Filming, Editing, Published; Length, minutes number; Film on date; Publish on date; Thumbnail files; Link url
+> board Stage; calendar Publish on; gallery; table
+- I fixed a radio from 1960; Editing; 12; -4; 3
+- Five knots you will use; Script; 6; 5; 14
+- A day at the bee hives; Idea; 15
+~ ## First ten seconds | ## Points | 1.  | ## Shots I need | - [ ] | ## Title and description
+# 🎥 Shot list | Every shot of a film day in the order you will film it.
++ Order number; Scene; Size: Wide, Medium, Close, Detail; Move: Still, Pan, Follow, Handheld; Sound: Yes, No, Voice later; Seconds number; Got it check; Sketch files
+> table by Order; board Scene; To film: table by Order where Got it = no; bar Scene / Seconds
+- Street, no people; 1; 1; Wide; Still; No; 8
+- She opens the letter; 2; 1; Close; Handheld; Yes; 6
+- Her face; 3; 1; Close; Still; Yes; 10
+# 🖼️ Storyboard | Your film as small pictures, one card each.
++ Number number; What we see; What we hear; Seconds number; Drawing files
+> gallery; table by Number
+- 🏙️ The city wakes; 1; Roofs, first light; A tram, far away; 5
+- ☕ Two cups; 2; A table, steam; Spoon on china; 4
+- 🚪 A door shuts; 3; An empty chair; Footsteps; 3
+# 🎙️ Podcast planner | Guests, questions, recording days and episodes that are out.
++ Stage!: Idea, Booked, Recorded, Edited, Out; Guest; Record on time; Out on date; Minutes number; Sound file files; Listens number
+> board Stage; calendar Out on; table last Out on; bar Listens
+- 7. The woman who maps smells; Booked; Dr Example; 6 10:00; 20
+- 6. Bread at four in the morning; Out; Sam the baker; ; -8; 42; ; 310
+- 5. Learning to whistle; Out; Jo; ; -22; 35; ; 280
+~ ## Who is this? | ## Questions | 1.  | ## Notes with times | - 00:00 | ## Text for the episode page
+# 🎵 Song ideas | Lines, chords and hummed tunes, from scrap to finished song.
++ State!: Scrap, Verse, Whole song, Recorded; Key; Speed number; Mood: Sad, Happy, Angry, Dreamy; Recording files; Started date
+> board State; gallery; board Mood
+- 🚋 Last tram home; Verse; A minor; 84; Dreamy; ; -14
+- 🧂 Salt on the window; Scrap; ; ; Sad; ; -3
+~ ## Words | Verse |  | Chorus |  | ## Chords | Am, F, C, G
+# 💿 Album planner | Songs, order, artwork and everything around a release.
+@ 🎶 Songs
++ Order number; Length, minutes number; Stage!: Writing, Recording, Mixing, Finished; Who plays; Files files
+> table by Order; board Stage; bar Length, minutes
+- Last tram home; 1; 3.5; Mixing; Ana, Ben
+- Salt on the window; 2; 4.2; Recording; Ana
+- Paper boats; 3; 2.8; Writing
+
+## Before it is out
+[] Names and shares written down
+[] Artwork, square and large
+[] Words of every song
+[] One song to share first
+[] Release day in the calendar
+## Thank you to
+-
+# 🎤 Gig list | Concerts you play: where, when, what they pay and the set.
++ When time; Place place; Fee number; Status!: Asked, Confirmed, Played; Contact phone; Get in at; Paid check
+> table by When; calendar When; map Place; board Status
+- Harbour bar; 13 20:00; ; 200; Confirmed; ; 18:00
+- Garden party; 40 16:00; ; 350; Asked
+- Library night; -20 19:00; ; 120; Played; ; 17:30; y
+~ ## Set | 1.  | ## Bring | - [ ] | ## Who is on the door
+# 🎼 Repertoire | Pieces you can play, are learning or have half forgotten.
++ How well!: Learning, Nearly, Can play, Getting rusty; By; Instrument: Piano, Guitar, Voice, Other; Minutes number; Played on date; Sheet music files
+> board How well; Getting dusty: table by Played on; board Instrument
+- Prelude in C; Can play; Bach; Piano; 2.5; -6
+- Sonatina; Learning; Clementi; Piano; 5; -1
+- The one from the wedding; Getting rusty; Trad.; Guitar; 3; -90
+# 🎸 Band practice | What to rehearse, who is coming and what still falls apart.
+**When:**  **Where:**  **Who has the key:**
+@ 🎶 Set list
++ Order number; Key; State!: New, Shaky, Tight; Minutes number; Goes wrong at
+> table by Order; board State
+- Opener; 1; G; Tight; 3
+- The fast one; 2; E; Shaky; 4; The bridge
+- New song; 3; Am; New; 4
+
+## Today
+[] Tune
+[] The bridge, slowly, ten times
+[] Run the whole set
+## Not music
+[] Who drives on Saturday?
+[] Posters
+# 🖌️ Artwork catalogue | Every piece you made: size, material, price and where it is now.
++ Made in plain; Material: Oil, Watercolour, Ink, Print, Clay; Size; Price number; Where it is!: Studio, On show, Sold, Given away; Photo files; Buyer
+> gallery; board Where it is; board Material; bar Price
+- 🌾 Field, late; 2026; Oil; 40 × 60 cm; 380; On show
+- 🪑 Blue chair; 2025; Watercolour; 20 × 30 cm; 120; Sold; ; Ms Sample
+- 🐚 Shell study; 2026; Ink; 15 × 15 cm; 60; Studio
+# 🏛️ Exhibition planner | From empty room to opening night. [blocks]
+@ 📋 Tasks
++ Status!: To do, Doing, Done; For: Room, Works, Guests, Papers; Who; Due date
+> board Status; board For; table by Due
+- Measure the walls; Done; Room; Me; -5
+- Write the labels; Doing; Works; Me; 6
+- Send invitations; To do; Guests; Jo; 10
+- Insure the works; To do; Papers; Me; 8
+
+## Opening night
+| Time | What |
+| --- | --- |
+| 17:00 | Drinks cold, music on |
+| 18:00 | Doors |
+| 18:45 | Short speech, really short |
+## Hanging plan
+- Wall one:
+- Wall two:
+- By the door:
+# ✏️ Drawing challenge | One small drawing a day, with a prompt for each.
++ Day number; Drawn check; With: Pencil, Ink, Paint, Tablet; Liked it stars; Drawing files
+> gallery; Still to draw: table by Day where Drawn = no; table by Day
+- 🥄 A spoon; 1; y; Pencil; 3
+- 🌳 A tree without leaves; 2; y; Ink; 4
+- 👟 Your oldest shoes; 3
+- 🪟 The view from here; 4
+- ✋ Your other hand; 5
+- 🐈 Something asleep; 6
+- 🚲 Something with wheels; 7
+# 🌈 Colour palettes | Colours with their codes, for paint, print or screens.
++ Colours; Mood: Calm, Bold, Warm, Cold; Used for; Picture files
+> gallery; board Mood; table
+- 🌅 Late beach; #F4C095, #D9684A, #2F5D8A; Warm; Holiday cards
+- 🌲 Wet forest; #24402F, #5F7F4E, #E4EAD2; Calm; Living room
+- 🍬 Sweet shop; #F25F8B, #FFD166, #06AED5; Bold; Party
+# 🧵 Commission tracker | Work people ordered: what, for how much and by when.
++ Client; Status!: Asked, Agreed, Making, Delivered; Price number; Deposit paid check; Due date; Contact email; Pictures files
+> board Status; table by Due; calendar Due; dash Client / Price
+- Portrait of a dog; Ms Sample; Making; 180; y; 12
+- Wedding sign; Ana and Leo; Agreed; 90; n; 30
+~ ## They asked for | ## Size, colours, wording | ## We agreed | ## They said about the sketch
+# 📷 Camera kit | Bodies, lenses, serial numbers and what is out on loan.
++ Kind: Body, Lens, Light, Bag, Other; Serial; Bought date; Price number; Lent to; Photo files
+> table; board Kind; bar Kind / Price
+- 35 mm lens; Lens; ; -400; 420
+- Small flash; Light; ; -200; 130; Sam
+# 🗂️ Photo project | One theme over months: ideas, pictures and what the series still needs.
+## What it is about
+## Rules I set myself
+- One lens
+- Only before nine in the morning
+-
+@ 🖼️ Pictures
++ State!: Idea, Taken, Chosen; Where place; Taken on date; Picture files
+> gallery; board State; map Where
+- 🧤 Market hands; Idea
+- 🛶 First rower; Taken; ; -6
+- 🪟 Lit window; Chosen; ; -18
+
+## Still missing
+-
+## In which order?
+1.
+# 🕹️ Animation planner | Scenes, frames and voices for something drawn that moves.
++ Order number; Seconds number; Frames = {Seconds} * 12; Stage!: Rough, Clean, Colour, Finished; Sound; File files
+> table by Order; board Stage; bar Seconds
+- Snail looks up; 1; 3; Colour; Birds
+- Rain begins; 2; 4; Clean; First drops
+- Snail smiles; 3; 2; Rough; Tiny bell
+# 💃 Choreography notes | Counts, steps and places on the floor.
+**Music:**  **Length:**  **Dancers:**
+| Counts | Steps | Arms | Where |
+| --- | --- | --- | --- |
+| 1 to 8 |  |  | Back left |
+| 9 to 16 |  |  |  |
+| 17 to 24 |  |  | Middle |
+| 25 to 32 |  |  |  |
+## Hard bits
+-
+## Costumes
+-
+## Next practice
+[] Slowly, without music
+[] With counting
+[] Full speed
+# 🎭 Audition tracker | Parts you went for, what you showed and what came of it.
++ When time; For; Status!: Applied, Audition, Called back, Got it, Not this time; I showed; Where place; Call them back on date; Notes
+> board Status; calendar When; table last When
+- The baker's wife; 7 11:30; Town theatre; Audition; Funny piece, one song
+- Voice for an advert; -15 09:00; Example Studio; Not this time; ; ; ; Liked my low voice
+# 📐 Interior sketches | A page for each room idea with measurements, light and samples.
++ Room; Style; Main colour; Cost number; Sketch files; Decided check
+> gallery; board Room; table
+- 🪟 Reading corner; Bedroom; Quiet; Green; 240
+- 🍳 Open shelves; Kitchen; Simple; White; 180; ; y
+# 🎧 Playlists | Songs for running, cooking, crying and long drives.
++ By; For+: Running, Cooking, Rain, Driving, Party; Stars stars; Heard from; Link url
+> board For; table last Stars
+- Example song; Example Band; Running+Party; 4; Ben
+- A slower example; Sample Singer; Rain; 5; The radio
+# 🛎️ Creative brief | What the client wants, what they really need and how it will be judged.
+## The job in one sentence
+## Who is it for?
+## What should they think, feel or do?
+<<
+## Must have
+-
+||
+## Must not have
+-
+>>
+## Things they like, and why
+-
+## Handing over
+| What | Size or format | By |
+| --- | --- | --- |
+|  |  |  |
+## Money and rounds of changes

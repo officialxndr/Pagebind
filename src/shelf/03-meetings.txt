@@ -1,0 +1,261 @@
+Meetings and teams
+# 🗣️ One-to-one | A shared page for regular talks between two people.
+!! 🔁 Add things here during the week, so nothing is forgotten.
+## How are you, really?
+<<
+## I want to talk about
+-
+||
+## You want to talk about
+-
+>>
+## Going well
+-
+## Getting in the way
+-
+## We agreed
+[]
+# ☕ Daily stand-up | What you did, what is next and what is in your way.
++ Day date; Who person; Yesterday; Today; In the way
+> Today first: table last Day; board Who; form
+- Example update; 0; ; Finished the draft; Asking for comments; Need the logo
+# 🔙 Retrospective | Look back as a team and pick one or two things to change.
+!! 🌱 We talk about the work, not about who is to blame.
+<<
+## 😀 Keep
+-
+||
+## 😕 Stop
+-
+||
+## 💡 Try
+-
+>>
+## We will change
+[]
+[]
+## Did last time's changes help?
+# 🎬 Kick-off meeting | Start a project with everyone in the same place.
+## Who is here
+## Why this project, why now
+## What finished looks like
+-
+## What we know, and what we are guessing
+| We know | We are guessing |
+| --- | --- |
+|  |  |
+## How we will work
+- We meet every:
+- Quick questions go to:
+- Decisions are written down in:
+## First steps
+[]
+# 🧑‍⚖️ Board meeting minutes | Formal minutes with who came, what was proposed and how it went.
+| | |
+| --- | --- |
+| Date and place |  |
+| In the chair |  |
+| Taking minutes |  |
+| Present |  |
+| Sent apologies |  |
+## 1. Minutes of the last meeting
+## 2. Money
+## 3. Proposals
+| Proposal | Put forward by | For | Against |
+| --- | --- | --- | --- |
+|  |  |  |  |
+## 4. Any other business
+## Next meeting
+# 📣 All-hands agenda | News, numbers, thanks and questions for the whole team.
+1. Welcome, 2 minutes
+2. What changed since last time, 10 minutes
+3. Our numbers, 5 minutes
+4. A team shows its work, 10 minutes
+5. Thank-yous, 5 minutes
+6. Questions, 15 minutes
+## Questions sent in before
+-
+## Thank-yous
+-
+# 🧠 Brainstorm | Gather many ideas quickly, then vote for the best.
++ Votes number; Group: Quick, Bold, Silly but maybe; Next step; Kept check
+> board Group; Most votes: table last Votes; form
+- Let customers name it; 5; Quick; Ask ten people; y
+- A museum of failed ideas; 3; Bold
+- Free cake on Fridays; 7; Silly but maybe
+# 📅 Meeting agenda | A clear agenda with times, so meetings end when they should.
+!! 🎯 By the end of this meeting we will have:
+| Minutes | What | Who | What we need |
+| --- | --- | --- | --- |
+| 5 |  |  | Share news |
+| 15 |  |  | Decide |
+| 10 |  |  | Ideas |
+## Read before
+-
+## Notes
+## Next steps
+[]
+# 🤝 Client meeting notes | What they said, what you promised and by when.
++ Met on date; Client; Kind: First call, Check-in, Review; Follow up date
+> table last Met on; calendar Follow up; board Kind
+- Example client, first call; -1; Example Ltd; First call; 3
+~ ## What they need | - | ## What worries them | - | ## What we promised | - [ ] | ## In their own words | >
+# 🏖️ Time off | Who is away and when, on a shared timeline.
++ Who person; When dates; Kind: Holiday, Sick, Training, Family; State!: Asked, Agreed
+> timeline When; calendar When; board State; form
+- Example: a week off; ; 12..18; Holiday; Asked
+- Example: course; ; 4..5; Training; Agreed
+# 📖 Team directory | Names, roles, birthdays and how to reach people.
++ Role; Team: Design, Office, Sales, Support; Email email; Phone phone; Birthday date; Started date; Photo files
+> gallery; table; board Team
+- 🧑‍🎨 Example designer; Designer; Design; design@example.com
+- 🧑‍💼 Example manager; Office manager; Office; office@example.com
+# 👋 First day at work | A warm, tidy first week for someone new.
+!! 👋 Welcome! Nobody expects you to know everything this week.
+## Before you arrive
+[] Laptop and accounts ready
+[] Desk, chair and keys
+[] Lunch planned for day one
+## Day one
+[] Meet the team
+[] Tour of the building
+[] Try all your accounts
+## First week
+[] Coffee with three people
+[] Finish one small task
+[] Write down everything that was confusing
+## First month
+[] Own something small from start to end
+[] Talk about how it is going
+# 🚪 Leaving checklist | When someone leaves: handover, keys, accounts and a proper goodbye.
+## Last weeks
+[] Agree the last day
+[] Write handover notes
+[] Tell customers and partners
+## Last day
+[] Laptop, keys and card returned
+[] Accounts closed
+[] Pay and holiday settled
+[] Contact details for later
+## Goodbye
+[] Card signed
+[] Something with cake
+# 🧑‍💻 Hiring board | Candidates from application to first day.
++ Stage!: Applied, First call, Interview, Offer, Hired, Not this time; Role: Designer, Developer, Support; Applied on date; Next talk time; Email email; CV files; Impression stars
+> board Stage; board Role; calendar Next talk
+- Example candidate; Interview; Designer; -9; 2 14:00; hello@example.com; ; 4
+- Another candidate; Applied; Support; -1
+~ ## First impression | ## Questions we asked | 1.  | ## Strengths | - | ## Worries | -
+# 🎤 Interview questions | Ask everyone the same things, so you can compare fairly.
++ About: Skills, Working together, Motivation, Situation; Level: Any, Junior, Senior; A good answer shows
+> board About; table
+- Tell me about something you finished.; Skills; Any; They know their own part in it
+- When did you change your mind?; Working together; Any; They listen
+- What do you want to learn here?; Motivation; Junior
+- A customer is angry. What now?; Situation; Senior; Calm first, then a fix
+# 📝 Job advert | Write an advert that says what the job really is.
+## The job in two sentences
+## You will
+-
+-
+## You need
+-
+## Nice, but not needed
+-
+## You get
+- Pay:
+- Hours:
+- Holidays:
+## How to apply
+Send us:
+We answer everyone within two weeks.
+# 🌟 Yearly appraisal | A fair talk about the past year and the next one.
+## Looking back
+What are you proud of?
+What was harder than it should have been?
+## Feedback
+| | You say | We say |
+| --- | --- | --- |
+| Quality of work |  |  |
+| Working with others |  |  |
+| Taking the lead |  |  |
+## Looking ahead
+What do you want to learn?
+What should change?
+## We agreed
+[]
+# 💬 Feedback notes | Kind and clear feedback: what you saw, what it did, what next.
+## What I saw
+Be exact. When was it, and what happened?
+## What it led to
+## What I would like to see
+## What I may have missed
+Ask, then listen.
+## We agreed
+[]
+# 🙌 Kudos wall | Say thank you where everyone can see it.
++ To; From; For: Helping out, Great idea, Hard work, Good mood; Day date
+> gallery; table last Day; form
+- 🍰 Best birthday cake yet; Lee; Ana; Good mood; -2
+- 🛟 Saved the demo; Ben; Cleo; Helping out; -5
+# 🎓 Training tracker | Courses people take, when they run out and who still needs one.
++ Who person; Status!: Planned, Under way, Passed; Kind: Safety, Skills, First aid; Done on date; Runs out date; Certificate files
+> board Status; Running out: table by Runs out; board Kind
+- First aid, day course; ; Passed; First aid; -300; 65
+- Fire safety; ; Planned; Safety
+# 🧾 Team agreement | How you want to work together, written by all of you.
+## We are here to
+## We promise each other
+- We say when we are late
+- We ask before we guess
+-
+## Meetings
+## Messages
+Answers within:
+Quiet hours:
+## When we disagree
+1. Talk to each other first
+2. Then ask someone else to listen
+## We look at this again on
+# 🕐 Shift rota | Who works when, on a calendar and by person.
++ Who person; When time; Hours number; Place: Front desk, Kitchen, Bar; Swap wanted check
+> calendar When; board Place; Swaps: table where Swap wanted = yes
+- Morning shift; ; 1 08:00; 6; Front desk
+- Late shift; ; 1 15:00; 7; Bar
+- Saturday prep; ; 3 09:00; 5; Kitchen
+# 🗳️ Proposal for the team | Put an idea in writing, gather comments and decide by a date.
+!! 🗳️ Comments until:  Decision by:
+## The idea in one paragraph
+## The problem it solves
+## How it would work
+## What it costs
+## Other ways we thought about
+-
+## Worries so far
+-
+## Decision
+# 🧑‍🏫 Workshop plan | Run a good session: aims, timings, materials and energy.
+| | |
+| --- | --- |
+| People |  |
+| Length |  |
+| Room |  |
+## People will leave knowing
+-
+## The plan
+| Minutes | What happens | You need |
+| --- | --- | --- |
+| 10 | Hello and warm-up | Name badges |
+| 30 | First exercise | Paper, pens |
+| 15 | Break | Coffee |
+| 40 | Main part |  |
+| 10 | What we take home | Sticky notes |
+## Pack
+[] Pens that work
+[] Tape
+[] Sign-in sheet
+# 🔥 Team mood check | How everyone feels each week, in ten seconds.
++ Week date; Mood stars; Workload: Too little, Just right, Too much; One word
+> form; table last Week; line Week / Mood; share Workload
+- Example answer; 0; 4; Just right; Busy
+- Example from last week; -7; 3; Too much; Tired

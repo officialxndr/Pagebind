@@ -1,0 +1,207 @@
+Fitness and sport
+# 🏋️ Gym log | Sets, weight and how heavy it felt.
++ Day date; Muscles: Legs, Back, Chest, Shoulders, Arms, Core; Sets number; Times number; Weight number; Lifted = {Sets} * {Times} * {Weight}; Felt: Easy, Right, Heavy
+> table last Day; line Day / Weight; bar Muscles / Sets; calendar Day
+- Squat; -1; Legs; 3; 8; 60; Right
+- Row; -1; Back; 3; 10; 40; Easy
+- Bench press; -3; Chest; 3; 8; 45; Heavy
+# 🏃 Running log | Distance, time and pace, worked out for you.
++ Day date; Km number; Minutes number; Minutes for each km = round({Minutes} / {Km}, 2); Kind: Easy, Long, Fast, Race; Felt stars; Route place
+> table last Day; line Day / Km; calendar Day; bar Kind / Km
+- Round the lake; -1; 5.2; 31; Easy; 4
+- Sunday long one; -4; 10.5; 66; Long; 3
+- Intervals; -6; 4; 21; Fast; 4
+# 🥇 Couch to 5 km | Nine weeks from the sofa to half an hour of running.
+@ 👟 Runs
++ Week: 1, 2, 3, 4, 5, 6, 7, 8, 9; Done check; Day date; Felt stars
+> board Week; To run: table where Done = no
+- Run 1 min, walk 90 sec, 8 times; 1; y; -5; 3
+- Run 90 sec, walk 2 min, 6 times; 2
+- Run 90 sec and 3 min, twice; 3
+- Run 3 and 5 min, twice; 4
+- Run 5 min, 3 times, then 20 min; 5
+- Run 10 min, twice, then 25 min; 6
+- Run 25 min; 7
+- Run 28 min; 8
+- Run 30 min; 9
+
+!! 👟 Three runs a week, a day of rest between. Repeat a week whenever you like.
+## Before each run
+[] Five-minute brisk walk
+[] Shoes tied, keys safe
+# 🏅 Race plan | Weeks to go, long runs and everything for the day itself.
+| | |
+| --- | --- |
+| Race |  |
+| Date |  |
+| Distance |  |
+| Hoped-for time |  |
+@ 📅 Training
++ Day date; Kind: Easy, Long, Fast, Strength, Rest; Km number; Done check
+> calendar Day; table by Day; bar Kind / Km
+- Easy run; 1; Easy; 6
+- Hill repeats; 3; Fast; 7
+- Rest; 4; Rest
+- Long run; 6; Long; 16
+
+## Night before
+[] Number pinned on
+[] Breakfast ready
+[] Alarm, and a second alarm
+## In the bag
+[] Plasters
+[] Warm layer for after
+[] Something to eat
+# 🚴 Cycling routes | Rides you love, with distance, climbs and where to stop for cake.
++ Km number; Metres up number; Starts at place; Kind: Road, Gravel, Mountain, Town; Stars stars; Cake stop; Map link url; Photo files
+> gallery; map Starts at; board Kind; table last Stars
+- River loop; 32; 180; ; Road; 5; Mill café
+- Forest tracks; 24; 420; ; Gravel; 4; None, bring your own
+# 🧗 Climbing log | Routes, grades and how you got up them.
++ Day date; Grade; Where: Hall, Outside; Kind: Boulder, Top rope, Lead; How: Try again, With a fall, First go; Tries number; Photo files
+> board How; table last Day; bar Kind / Tries
+- Blue slab; -2; 5c; Hall; Boulder; First go; 1
+- Yellow overhang; -2; 6b; Hall; Boulder; Try again; 6
+# 🏊 Swim log | Lengths, strokes and times in the pool or the sea.
++ Day date; Metres number; Minutes number; Stroke: Front crawl, Breaststroke, Backstroke, Mixed; Where; Water; Felt stars
+> table last Day; line Day / Metres; bar Stroke / Metres
+- Early lanes; -1; 1200; 32; Front crawl; Town pool; Warm; 4
+- Sea dip; -5; 300; 12; Breaststroke; Beach; Icy; 5
+# 🧘 Yoga practice | Poses, length and which ones need patience.
++ Day date; Minutes number; Kind: Gentle, Flow, Strong, Bedtime; Teacher or video url; Hard today; Felt stars
+> table last Day; board Kind; line Day / Minutes
+- Slow morning; 0; 20; Gentle; ; Left hip; 5
+- Evening flow; -2; 45; Flow; ; Balance; 4
+# 🏠 Home workout | A full-body routine with nothing but a floor.
+!! 🔥 Five minutes of moving first. Three rounds, a minute of rest between them.
+| Exercise | Beginner | Stronger |
+| --- | --- | --- |
+| Squats | 8 | 20 |
+| Push-ups | 5 on knees | 15 |
+| Lunges, each side | 6 | 12 |
+| Plank | 20 sec | 60 sec |
+| Glute bridge | 10 | 20 |
+| Star jumps | 15 | 40 |
+## This week
+[] Monday
+[] Wednesday
+[] Friday
+## Notes
+-
+# 📆 Weekly training plan | Seven days, one board, a balance of hard and easy.
++ Day: Mon, Tue, Wed, Thu, Fri, Sat, Sun; Kind: Strength, Cardio, Stretching, Rest; Minutes number; Done check
+> board Day; bar Kind / Minutes; table
+- Full body; Mon; Strength; 45
+- Easy run; Wed; Cardio; 30
+- Stretch; Thu; Stretching; 20
+- Swim; Sat; Cardio; 40
+- Rest; Sun; Rest
+# 📸 Progress photos | The same spot, the same light, once a month.
++ Taken on date; Front files; Side files; Back files; How I feel
+> gallery; table last Taken on
+- Month 1; -30; ; ; ; Nervous
+- Month 2; 0; ; ; ; Standing taller
+# 🏆 Personal bests | Your best times and lifts, and when you beat them.
++ Sport: Running, Lifting, Swimming, Cycling; Best; Before that; On date; Next goal
+> board Sport; table last On
+- 5 km; Running; 27:40; 29:05; -12; Under 26
+- Deadlift; Lifting; 90 kg; 85 kg; -30; 100 kg
+- 100 m front crawl; Swimming; 1:52; 1:58; -60; 1:45
+# ⚽ Team season | Matches, results and who plays. [forest]
++ When time; Against; At: Home, Away; We scored number; They scored number; Result = if(empty({We scored}), "", if({We scored} > {They scored}, "Won", if({We scored} == {They scored}, "Drew", "Lost"))); Ground place
+> table by When; calendar When; board At
+- Match 1; -9 15:00; Example United; Home; 3; 1
+- Match 2; -2 11:00; Sample City; Away; 0; 0
+- Match 3; 5 15:00; Test Rovers; Home
+~ ## Line-up | - | ## Notes from the match | ## Player of the day
+# 📋 Sports club members | Members, teams, fees and phone numbers in one list.
++ Team: Juniors, Women, Men, Veterans; Fee paid check; Phone phone; Email email; Joined on date; In an emergency; Photo files
+> board Team; Fee open: table where Fee paid = no; gallery
+- Example player; Women; y; ; player@example.com; -400
+- New example player; Juniors; n; ; ; -10
+# 🧢 Coaching session | A training plan with warm-up, drills, a game and what to improve.
+| | |
+| --- | --- |
+| Team |  |
+| Length | 90 minutes |
+| Today is about |  |
+## Plan
+| Minutes | What | How | You need |
+| --- | --- | --- | --- |
+| 15 | Warm-up | Pairs, light running | Balls |
+| 20 | Drill one |  | Cones |
+| 20 | Drill two |  | Bibs |
+| 25 | Small game | Two rules only | Goals |
+| 10 | Cool down | Talk about today | Water |
+## Who did something well
+-
+## Next time
+-
+# 🥾 Hiking log | Trails, heights, weather and the view from the top. [hills]
++ Walked on date; Km number; Metres up number; Hours number; Start place; Hard: Easy, Medium, Tough; Stars stars; Photo files
+> gallery; map Start; table last Walked on; board Hard
+- Ridge walk; -10; 14; 620; 5; ; Medium; 5
+- Along the river; -30; 8; 60; 2; ; Easy; 4
+~ ## The way | ## The weather | ## Best moment | ## Next time bring | - 
+# ⛳ Golf rounds | Scores, putts and which hole always gets you.
++ Day date; Course; Par number; Strokes number; Over par = {Strokes} - {Par}; Putts number; Good today
+> table last Day; line Day / Strokes; bar Course / Strokes
+- Sunday round; -3; Example Links; 72; 91; 34; Drives
+- Evening nine; -11; Example Links; 36; 47; 18; Short game
+# 🎾 Match log | Tennis, badminton, squash: who you played and what you learned.
++ Day date; Sport: Tennis, Badminton, Squash, Table tennis; Against; Score; Won it check; What worked; What did not
+> table last Day; share Won it; board Sport
+- Tuesday evening; -4; Tennis; Sam; 6-4, 3-6, 7-5; y; Deep returns; Second serve
+- Club night; -11; Badminton; Jo; 18-21, 15-21; n; ; Too slow back
+# 🥋 Belt syllabus | Techniques for the next belt and how well you know them.
++ Belt: Yellow, Orange, Green, Blue; How well: New, Shaky, Solid; Kind: Throw, Hold, Kick, Form; Asked trainer check
+> board How well; board Belt; board Kind
+- First form; Yellow; Solid; Form; y
+- Hip throw; Orange; Shaky; Throw
+- Side kick; Orange; New; Kick
+# 🤸 Stretching routine | Ten minutes for a stiff back and a day at a desk.
+!! ⏱️ Thirty seconds each. Slowly, and never into pain.
+[] Neck, side to side
+[] Shoulders, big circles
+[] Cat and cow
+[] Child's pose
+[] Hip flexors, both sides
+[] Hamstrings, both sides
+[] Twist lying down
+[] Calves against the wall
+## Feels tight today
+-
+# 👟 Shoes and kit | How far your shoes have gone and what needs replacing.
++ Kind: Shoes, Clothes, Bike part, Ball, Other; Bought date; Km so far number; Good for number; Worn bar = round({Km so far} / {Good for} * 100); Price number
+> table; board Kind; bar Km so far
+- Blue running shoes; Shoes; -200; 430; 700
+- Trail shoes; Shoes; -60; 90; 600
+# 🏝️ Swimming spots | Lakes, beaches and pools worth the trip. [sea]
++ Kind: Lake, Sea, River, Pool; Where place; Stars stars; Cold: Warm, Fresh, Icy; Good for children check; Parking; Photo files
+> gallery; map Where; board Kind
+- Forest lake; Lake; ; 5; Fresh; y; Free, 5 minutes to walk
+- Old harbour steps; Sea; ; 4; Icy; n; None
+# ⛷️ Ski days | Slopes, snow, kit and how many days this winter. [paper]
++ Day date; Where place; Snow: Powder, Good, Icy, Slush; Runs number; With; Stars stars; Photo files
+> table last Day; board Snow; map Where; gallery
+- First day of the season; -8; ; Good; 14; Ben; 4
+- Whiteout; -7; ; Powder; 6; Ben, Cleo; 3
+# 🎽 Fitness challenge with friends | A month, a goal each and a friendly scoreboard.
+!! 🏁 Runs from  to  . The loser makes dinner.
+@ 🎽 Scoreboard
++ Goal number; So far number; Done bar = round({So far} / {Goal} * 100); Counts in; Cheered on by
+> table; bar So far
+- Ana; 60; 41; km run; Ben
+- Ben; 1000; 480; push-ups; Cleo
+- Cleo; 20; 15; swims; Ana
+
+## Rules
+- Honest counting
+- Rest days are fine
+- Everyone gets cake at the end
+# 🚶 Step counter | Steps each day, and how often you reach your goal.
++ Day date; Steps number; Goal number; Reached bar = round({Steps} / {Goal} * 100); Best walk
+> table last Day; line Day / Steps; calendar Day
+- Today; 0; 5400; 8000; To the shop
+- Yesterday; -1; 9100; 8000; Along the canal
+- Day before; -2; 7600; 8000

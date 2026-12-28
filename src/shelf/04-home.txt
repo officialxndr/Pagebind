@@ -1,0 +1,279 @@
+Home
+# 🧽 Cleaning plan | Rooms and jobs, with how often and when each was last done.
++ Room: Kitchen, Bathroom, Bedrooms, Living room, Outside; Every: Day, Week, Month, Season; Last done date; Who person
+> board Every; board Room; Longest ago: table by Last done
+- Wipe worktops; Kitchen; Day; -1
+- Clean the shower; Bathroom; Week; -6
+- Wash the windows; Outside; Season; -70
+- Under the beds; Bedrooms; Month; -33
+# 🔨 Repairs and jobs | Everything around the house that needs fixing, from squeaks to leaks.
++ Status!: Noticed, Planned, Doing, Fixed; Room; How bad: Can wait, Annoying, Urgent; Cost number; Photo files; Who does it
+> board Status; board How bad; bar Room / Cost
+- Dripping tap; Planned; Kitchen; Annoying; 15; ; Me
+- Loose roof tile; Noticed; Roof; Urgent; 120; ; Roofer
+- Squeaky door; Fixed; Hall; Can wait; 3
+# 🏗️ Renovation planner | A room from bare walls to finished, with jobs, costs and choices. [blocks]
+@ 🧱 Jobs
++ Phase!: Plan, Strip out, Build, Finish, Done; Who; When dates; Quote number; Paid number
+> board Phase; timeline When; table
+- New wiring; Build; Electrician; 5..8; 900; 300
+- Plaster walls; Build; Plasterer; 9..12; 650; 0
+- Paint; Plan; Us; 16..18; 140; 0
+
+@ 🎨 Choices
++ For: Walls, Floor, Lights, Taps; Price number; Shop; Link url; Photo files; Picked check
+> gallery; board For
+- Oak boards; Floor; 1100; Floor shop; ; ; y
+- Warm white; Walls; 45; Paint shop
+
+## Measurements
+| Wall | Width | Height |
+| --- | --- | --- |
+|  |  |  |
+# 📦 Moving house | Eight weeks of moving, box by box. [hills]
+@ 📋 To do before the move
++ When: 8 weeks before, 4 weeks before, 1 week before, Moving day, After; Done check; Who person
+> board When; Still to do: table where Done = no
+- Book the van; 8 weeks before
+- Tell the bank and the doctor; 4 weeks before
+- Redirect post; 4 weeks before
+- Empty the freezer; 1 week before
+- Read the meters; Moving day
+- Meet the neighbours; After
+
+@ 📦 Boxes
++ Goes to: Kitchen, Bedroom, Living room, Loft; Inside; Fragile check; Unpacked check
+> board Goes to; table
+- Box 1; Kitchen; Plates and glasses; y
+- Box 2; Bedroom; Winter clothes
+# 🏠 House hunting | Compare places you have seen, with prices, photos and a score.
++ Stage!: To see, Seen, Offer made, Not for us; Price number; Bedrooms number; Where place; Feeling stars; Advert url; Photo files; Viewing time
+> gallery; board Stage; map Where; calendar Viewing
+- Flat by the park; Seen; 245000; 2; ; 4; ; ; -3 17:30
+- Terrace with a garden; To see; 289000; 3; ; ; ; ; 2 10:00
+~ ## First impression | ## Good | - | ## Not so good | - | ## Ask about | - [ ] Heating and bills | - [ ] Noise | - [ ] Why they are moving
+# 🔑 Viewing checklist | What to look at when you see a flat or a house.
+## Outside
+[] Roof and gutters
+[] Parking
+[] Noise, at different times of day
+## Inside
+[] Water pressure
+[] Damp, cracks and smells
+[] Phone signal in every room
+[] Sockets where you need them
+[] Which way do the windows face?
+## Ask
+[] What do bills cost?
+[] What stays and what goes?
+[] How long has it been for sale?
+## How it felt
+# 🛋️ Room makeover | A mood board, a shopping list and a budget for one room.
+!! 🎨 The feeling I am after:
+@ 🛋️ Things for the room
++ Status!: Idea, Decided, Bought; Kind: Furniture, Light, Textile, Plant, Paint; Price number; Shop url; Photo files
+> gallery; board Status; dash Kind / Price
+- Reading lamp; Idea; Light; 60
+- Wool rug; Decided; Textile; 180
+- Tall fern; Bought; Plant; 25
+
+## Sizes to remember
+- Wall behind the sofa:
+- Window:
+# 🧰 House manual | How your home works: valves, filters, bins and who to call.
+<<
+## 🚰 Water, power and heating
+- Water shuts off at:
+- Fuse box:
+- Boiler make and number:
+## 🗑️ Bins
+| Bin | Day |
+| --- | --- |
+| Rubbish |  |
+| Paper |  |
+| Glass |  |
+||
+## 📞 Who to call
+| For | Name | Phone |
+| --- | --- | --- |
+| Plumber |  |  |
+| Electrician |  |  |
+| Heating |  |  |
+## 📶 Internet
+- Network:
+- Box is in:
+>>
+## Little tricks
+?? The back door sticks :: Lift the handle, then push.
+?? No hot water :: Check the pressure on the boiler first.
+# 🧯 Safety check | Smoke alarms, locks and escape routes, checked twice a year.
+[] Smoke alarms tested
+[] Carbon monoxide alarm tested
+[] Fire extinguisher in date
+[] Escape route clear
+[] Everyone knows where to meet
+[] First aid box complete
+[] Window and door locks work
+[] Torch has batteries
+Checked on:
+Next check:
+# 🗓️ House maintenance | Yearly jobs that keep a home in shape, by season.
++ Season: Spring, Summer, Autumn, Winter; Last done date; Next date; Done by; Cost number
+> board Season; calendar Next; table by Next
+- Service the boiler; Autumn; -300; 65; Heating company; 90
+- Clear the gutters; Autumn; -290; 75; Me; 0
+- Oil the garden table; Spring; -200; 165; Me; 12
+- Change the water filter; Summer; -60; 120; Me; 25
+# 🧺 Laundry guide | What goes with what, at which heat, for everyone at home.
+| Pile | Heat | Spin | Notes |
+| --- | --- | --- | --- |
+| Whites | 60 | Fast | Towels too |
+| Colours | 40 | Normal | Inside out |
+| Delicates | 30 | Slow | In a net bag |
+| Wool | Cold | Slow | Dry it flat |
+| Sports | 30 | Normal | No softener |
+## Stains
+?? Red wine :: Dab, do not rub. Cold water, then washing-up liquid.
+?? Grass :: Soak in a little vinegar and water before washing.
+?? Grease :: Washing-up liquid straight on the spot, then wash warm.
+# 🚗 Car log | Fuel, services, repairs and what it all costs.
++ Day date; Kind: Fuel, Service, Repair, Tax and insurance; Miles plain; Cost number; Receipt files
+> table last Day; dash Kind / Cost; line Day / Miles
+- Full tank; -3; Fuel; 48210; 62
+- Yearly service; -40; Service; 47300; 210
+- New front tyres; -90; Repair; 45900; 170
+- Insurance; -120; Tax and insurance; 45100; 340
+# 🚲 Bike care | Checks before a ride, and a log of parts and repairs.
+## Before every ride
+[] Tyres
+[] Brakes
+[] Chain
+[] Lights
+@ 🔧 Work done
++ Day date; Part: Chain, Tyres, Brakes, Gears, Lights; Distance number; Cost number
+> table last Day; bar Part / Cost
+- New chain; -30; Chain; 2400; 28
+- Brake pads; -80; Brakes; 1900; 16
+# 🤝 Lent and borrowed | Who has your drill, and whose book is on your shelf.
++ Way: Lent out, Borrowed; Who; Since date; Back by date; Returned check; Photo files
+> Not back yet: table by Back by where Returned = no; board Way
+- Drill; Lent out; Next door; -20; 5
+- Tent; Borrowed; Sam; -4; 10
+- Cookbook; Lent out; Jo; -60; -30; y
+# 🔌 Appliances and manuals | Model numbers, manuals and warranties for everything with a plug.
++ Room: Kitchen, Bathroom, Living room, Utility; Make; Model; Bought date; Years covered number; Covered until = dateAdd({Bought}, {Years covered}, "years"); Manual files; Help phone
+> table; board Room
+- Fridge; Kitchen; Example make; FX-200; -500; 3
+- Boiler; Utility; Example make; B-24; -900; 5
+# 🧾 Bills and contracts | What you pay for, how much, and when you can leave.
++ Kind: Energy, Internet, Phone, Insurance, Rent; Each month number; Pays on; Ends date; Notice; Customer number text; Papers files
+> table by Ends; dash Kind / Each month; calendar Ends
+- Broadband; Internet; 32; 1st; 45; 30 days
+- Electricity; Energy; 74; 15th; 120; 14 days
+- Home insurance; Insurance; 18; 3rd; 200; Before renewal
+# 🧑‍🤝‍🧑 Flatmates | Rent, chores and rules for a shared home.
+@ 💸 Shared costs
++ Paid by; Amount number; Kind: Food, Bills, House; Day date; Settled check
+> table last Day; bar Paid by / Amount; To settle: table where Settled = no
+- Washing-up liquid and bags; Ana; 9; House; -2
+- Internet; Ben; 30; Bills; -8
+- Pizza night; Cleo; 36; Food; -5; y
+
+## Whose turn is it?
+| Week | Kitchen | Bathroom | Bins |
+| --- | --- | --- | --- |
+| 1 | Ana | Ben | Cleo |
+| 2 | Cleo | Ana | Ben |
+| 3 | Ben | Cleo | Ana |
+## House rules
+- Quiet after 11 on weeknights
+- Ask before having guests for more than two nights
+-
+# 🛏️ Guest room welcome | A page for visitors: Wi-Fi, towels, breakfast and nice places nearby. [sea]
+!! 👋 Welcome! Make yourself at home.
+<<
+## Good to know
+- Wi-Fi:
+- Towels are in:
+- Heating:
+- Spare key:
+||
+## Breakfast
+Help yourself to
+- Bread and jam
+- Tea and coffee
+- Fruit
+>>
+## Close by
+- For coffee:
+- For a walk:
+- For dinner:
+## If you need us
+# 🗝️ Holiday house-sitter notes | Everything a neighbour needs to know while you are away.
+Away from:   Back on:
+## Every day
+[] Post in, away from the window
+[] Feed the cat, once in the morning and once in the evening
+## Twice a week
+[] Water the plants in the living room
+[] Put a different light on
+## On bin day
+[]
+## Where things are
+- Cat food:
+- Watering can:
+- Alarm code: tell them in person, do not write it here
+## If something happens
+| Who | Phone |
+| --- | --- |
+| Us |  |
+| Vet |  |
+| Plumber |  |
+# 🧹 Decluttering | Room by room: keep, give away, sell or throw out.
++ Room: Wardrobe, Kitchen, Loft, Garage, Papers; Goes: Keep, Give away, Sell, Bin; Asking price number; Gone check; Photo files
+> board Goes; Still here: table where Gone = no; board Room
+- Old tent; Garage; Sell; 25
+- Winter coat, too small; Wardrobe; Give away
+- Broken toaster; Kitchen; Bin; ; y
+# 💡 Energy use | Meter readings each month, so you can see what changed.
++ Read on date; Meter: Electricity, Gas, Water; Used number; Cost number; Notes
+> table last Read on; line Read on / Used; dash Meter / Cost
+- Electricity, this month; -2; Electricity; 210; 63; Heater in the study
+- Electricity, last month; -32; Electricity; 180; 54
+- Gas, this month; -2; Gas; 340; 41
+- Water, this month; -2; Water; 9; 27
+# 🛒 Shopping list | A list that is quick in the shop: by aisle, with what is already in the basket.
++ Got it check; Aisle: Fruit and veg, Bakery, Chilled, Cupboard, Frozen, Household; How much
+> To buy: board Aisle; List: table where Got it = no
+- 🍌 Bananas; n; Fruit and veg; 6
+- 🍞 Bread; n; Bakery; 1
+- 🧀 Cheese; n; Chilled; 200 g
+- 🧻 Toilet paper; n; Household; 1 pack
+# 🌡️ Smart home map | Every sensor, lamp and switch: where it is, what it does and its battery.
++ Room: Hall, Kitchen, Living room, Bedroom, Outside; Kind: Light, Sensor, Switch, Camera, Speaker; Name in the app; Battery changed date; Works with
+> board Room; board Kind; Batteries: table by Battery changed
+- Hall motion sensor; Hall; Sensor; hall_motion; -140; Zigbee
+- Desk lamp; Living room; Light; desk_lamp; ; Wi-Fi
+- Front door bell; Outside; Camera; front_bell; -20; Wi-Fi
+# 🧳 Storage unit | What is in which box, shelf or storage room, so you never dig again.
++ Where: Loft, Cellar, Garage, Storage room; Box number text; Season: Christmas, Summer, Winter, Any; Photo files; Put there date
+> gallery; board Where; board Season
+- Christmas lights; Loft; 4; Christmas; ; -340
+- Camping things; Garage; 7; Summer; ; -120
+- Skis; Cellar; ; Winter; ; -280
+# 🛏️ New home first week | What to sort out in the first days in a new place.
+## Day one
+[] Beds made
+[] Kettle, mugs and tea
+[] Read the meters and take a photo
+[] Find the water shut-off
+## This week
+[] New locks, or at least new keys
+[] Tell everyone the new address
+[] Test the smoke alarms
+[] Learn when the bins go out
+[] Say hello next door
+## This month
+[] Register with a doctor
+[] Curtains
+[] Hang the first picture

@@ -89,7 +89,7 @@ Give every space its own colour and icon. Choose what the app opens with, when t
 
 ![Ready-made templates](docs/images/templates.png)
 
-- **Fourteen templates**, from a project tracker to a meal planner. Save your own and share them on your server
+- **More than 500 templates** in twenty categories, from a project tracker to a bee hive diary, with a picture of each, a search and a preview to click around in. Save your own and share them on your server
 - **Bring your notes along:** import Notion exports (HTML keeps the most), Obsidian vaults, Markdown, Word, HTML and CSV
 - **Leave whenever you like:** export as Markdown, CSV or a zip
 

@@ -1,0 +1,274 @@
+Work projects
+# 🛠️ Simple project board | Tasks on a board with owners and dates. Nothing more.
++ Status!: Backlog, Next, Doing, Checking, Done; Owner person; Due date; Size: Small, Medium, Large
+> board Status; table by Due; timeline Due
+- Collect what we know; Done; ; -4; Small
+- Sketch two ideas; Doing; ; 2; Medium
+- Ask three people; Next; ; 5; Small
+- Build the first version; Backlog; ; 14; Large
+# 📜 Project brief | Everyone agrees on the same thing before work starts.
+| | |
+| --- | --- |
+| Client or team |  |
+| Lead |  |
+| Budget |  |
+| Finish by |  |
+## Why we are doing this
+## Who it is for
+## What we will hand over
+[]
+[]
+## What we will not do
+-
+## Who says yes at the end
+-
+# 🚀 Launch checklist | Everything between “it is ready” and “it is out”. [blocks]
+@ 🚀 Launch tasks
++ Status!: To do, Doing, Done; Team: Product, Marketing, Support, Legal; Owner person; Due date
+> board Team; By date: table by Due; board Status
+- Final test on three devices; Doing; Product; ; 2
+- Write the announcement; To do; Marketing; ; 4
+- Update the help pages; To do; Support; ; 5
+- Check the small print; Done; Legal; ; -1
+
+## On the day
+[] One person decides if we go
+[] Publish
+[] Post the news
+[] Watch the inbox for an hour
+## If it goes wrong
+Who we call:
+How we undo it:
+# 🧱 Work breakdown | Phases and the work inside them, with progress added up.
+@ 🧱 Phases
++ When dates; Lead person
+> timeline When; table
+- Prepare; -7..3
+- Build; 4..24
+- Hand over; 25..32
+
+@ 🔨 Work
++ Phase >% Phases; Status!: To do, Doing, Done; Hours number; Who person
+> board Status; table
+- Agree the budget; Prepare; Done; 3
+- Order materials; Prepare; Doing; 2
+- Put up the frame; Build; To do; 16
+- Write the manual; Hand over; To do; 6
+# ⚠️ Risk register | What could go wrong, how likely it is and what you will do about it.
++ State!: Watching, Acting, Closed; Chance stars; Harm stars; Score = {Chance} * {Harm}; Owner person; Plan; Look again date
+> table; board State; bar Score
+- Supplier is late; Acting; 4; 3; ; Order two weeks early; 7
+- Key person off sick; Watching; 2; 4; ; Two people know each part; 14
+- Bad weather on the day; Watching; 3; 2; ; Hire a tent; 14
+# 📊 Status report | One update a week that people will really read.
+!! 🟢 On track. Change the dot to 🟡 or 🔴 when it is not.
+## In one sentence
+<<
+## Done this week
+-
+||
+## Next week
+-
+>>
+## Blocked, or worried about
+-
+## Numbers
+| What | Last week | This week |
+| --- | --- | --- |
+|  |  |  |
+## Decisions needed
+[]
+# 👥 Who does what | For every task: who does it, who decides, who is asked and who is told.
++ Does it; Decides; Is asked; Is told; Phase: Plan, Make, Share
+> table; board Phase
+- Choose the topic; Priya; Tom; Team; Everyone; Plan
+- Write the text; Tom; Priya; Lee; Team; Make
+- Send it out; Lee; Priya; ; Everyone; Share
+# 🔄 Change requests | Every “could we also…” in one place, with its cost and an answer.
++ Status!: Asked, Being looked at, Agreed, Turned down; Asked by; Asked on date; Extra days number; Extra cost number; Why
+> board Status; table last Asked on; form
+- Add a second language; Being looked at; Client; -2; 6; 900; New market in spring
+- Darker logo; Agreed; Client; -9; 0.5; 0
+# 🧾 Handover notes | Leave a job, a shift or a project so the next person can carry on.
+## What this is
+## Where things are
+| What | Where | Who can let you in |
+| --- | --- | --- |
+|  |  |  |
+## Still open
+[]
+[]
+## Happens every week
+-
+## Things I wish I had known
+-
+## People to ask
+-
+# 🔚 Project closing | Finish properly: hand over, thank people and learn from it.
+[] Everything handed over
+[] Last invoice sent
+[] Files put away
+[] Access removed
+[] People thanked
+## What we set out to do, and what we did
+## What went well
+-
+## What we would do differently
+-
+## Loose ends
+| What | Who | By |
+| --- | --- | --- |
+|  |  |  |
+# 🪜 Milestones | The few dates that really matter, on a timeline.
++ When date; State!: Ahead, Close, Reached; Owner person; How we will know
+> timeline When; table by When; board State
+- Plan agreed; -6; Reached; ; Signed by both sides
+- First version shown; 10; Close; ; Five people have tried it
+- Open to everyone; 38; Ahead; ; Page is live
+# 🧪 Experiment log | A guess, a test, a result and what to do next.
++ State!: Idea, Running, Finished; Result: Worked, Did not, Unclear; Started date; Ends date; Sure of it stars
+> board State; table last Started; share Result
+- Shorter sign-up form; Running; ; -4; 10; 3
+- Send on Sundays; Finished; Did not; -30; -16; 4
+~ ## We think that… | ## We will test it by… | ## It worked if… | ## What happened | ## So next we…
+# 🧰 Resource plan | Who is working on what, and whether anyone has too much.
++ Person; Project: Website, Report, Events; When dates; Days a week number
+> timeline When; bar Person / Days a week; board Project
+- Design the pages; Ana; Website; 0..18; 3
+- Build the pages; Ben; Website; 10..35; 4
+- Edit the report; Ana; Report; 5..15; 2
+- Book speakers; Cleo; Events; 0..25; 2
+# 📋 Standard procedure | How to do a job the same way every time, with why.
+| | |
+| --- | --- |
+| Owner |  |
+| Checked on |  |
+| Takes about |  |
+## When to use this
+## You will need
+-
+## Steps
+1. First,
+2. Then,
+3. Last,
+!! ⚠️ Stop and ask someone if…
+## If something goes wrong
+?? It will not start :: Check the plug, then the switch.
+?? The numbers do not match :: Do not send. Ask the owner.
+# 📚 Team wiki | A front page for how your team works. [paper]
+!! 👋 New here? Start with “How we work”, then say hello.
+<<
+## 🧭 How we work
+- Our hours
+- How we decide
+- How we ask for help
+## 🧑‍🤝‍🧑 Who is who
+-
+||
+## 🔧 Tools
+| Tool | For | Ask |
+| --- | --- | --- |
+|  |  |  |
+## 🆘 When something breaks
+-
+>>
+@ 📄 Pages
++ Topic: People, Tools, Rules, How-to; Owner person; Checked on date
+> list; board Topic; Oldest first: table by Checked on
+- How to book time off; People; ; -30
+- Expenses, step by step; How-to; ; -90
+# ❓ Questions and answers | The questions people keep asking, answered once.
++ Topic: Getting started, Money, Account, Other; Answered check; Checked on date
+> board Topic; To answer: table where Answered = no; form
+- How do I change my password?; Account; y; -10
+- Can I pay by invoice?; Money; n
+~ ## Short answer | ## Longer answer | ## See also | -
+# 🧑‍💼 One-page strategy | Where you are, where you are going and the few things that get you there.
+## Where we are
+## Where we want to be in three years
+## What we believe
+-
+<<
+## We will
+1.
+2.
+3.
+||
+## We will not
+1.
+2.
+3.
+>>
+## First moves
+| What | Who | By |
+| --- | --- | --- |
+|  |  |  |
+# 🧊 Strengths and weaknesses | Strengths, weaknesses, openings and threats in four boxes.
+<<
+## 💪 Strengths
+-
+## 🌤️ Openings
+-
+||
+## 🧱 Weaknesses
+-
+## ⛈️ Threats
+-
+>>
+## So what?
+Use a strength on an opening:
+Fix a weakness before a threat:
+# 📦 Order tracker | What was ordered, from whom, and whether it came.
++ Status!: To order, Ordered, Arrived, Sent back; Supplier; Ordered on date; Expected date; Cost number; Receipt files
+> board Status; On the way: table by Expected where Status = Ordered; bar Supplier / Cost
+- Printer paper; Ordered; Paper & Co; -3; 2; 38
+- Desk lamp; Arrived; Lightworks; -14; -8; 54
+- Standing desk; To order; ; ; ; 320
+# 🔑 Who has access | Tools and accounts, who can get in, and when it was last checked.
+!! 🔒 Never write passwords here. Keep those in a password manager.
+@ 🔑 Access
++ Tool: Email, Files, Accounts, Website; Level: Can look, Can change, In charge; Given on date; Checked on date
+> board Tool; table by Checked on
+- Ana, files; Files; In charge; -200; -20
+- Ben, website; Website; Can change; -60; -60
+# 🏢 Office supplies | What is in the cupboard and what is running out.
++ Left number; Order at number; Enough = if({Left} > {Order at}, "Yes", "Order more"); Where: Cupboard, Kitchen, Post room; Supplier
+> table; board Where; bar Where / Left
+- Pens; 40; 20; Cupboard; Paper & Co
+- Coffee, bags; 2; 4; Kitchen; Bean Bros
+- Large envelopes; 15; 25; Post room; Paper & Co
+# 🧭 Working out loud | A running log of a project: short notes, newest last.
+!! ✏️ Add a line whenever something changes. Future you will be glad.
+## This week
+### Monday
+-
+### Tuesday
+-
+### Wednesday
+-
+### Thursday
+-
+### Friday
+-
+## Links worth keeping
+-
+# 🧑‍⚖️ Supplier comparison | Quotes side by side, with price, time and how sure you feel.
++ State!: Asked, Quote in, Chosen; Price number; Days number; Feels right stars; Contact email; Quote files
+> table; bar Price; board State
+- Northside Print; Quote in; 640; 10; 4
+- Quick Ink; Quote in; 520; 6; 3
+- Old Mill Press; Asked
+# 📈 Key numbers | The handful of numbers you watch, written down each week.
++ Week date; Number: Visitors, Sales, Replies; Value number; Goal number; Reached bar = round({Value} / {Goal} * 100)
+> table last Week; line Week / Value; board Number
+- Visitors, this week; 0; Visitors; 840; 1000
+- Sales, this week; 0; Sales; 31; 30
+- Visitors, last week; -7; Visitors; 790; 1000
+- Sales, last week; -7; Sales; 24; 30
+# 🛣️ Now, next, later | A plan without made-up dates.
++ When: Now, Next, Later, Not doing; Theme: Faster, Easier, New; Why
+> board When; board Theme
+- Quicker search; Now; Faster; Most asked for
+- Better first day; Next; Easier; People give up at step two
+- Phone app; Later; New
+- Fancy animations; Not doing; New; Nobody asked

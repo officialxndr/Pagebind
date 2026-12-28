@@ -1,0 +1,294 @@
+Software and design
+# 🐛 Bug tracker | Reports, how bad they are and who is on it.
++ Status!: New, Confirmed, Fixing, Fixed, Will not fix; How bad: Crash, Major, Minor, Cosmetic; Where: Web, iOS, Android, Server; Version text; Found on date; Who person; Screenshot files
+> board Status; board How bad; Crashes first: table where How bad = Crash; form
+- Save button does nothing offline; Confirmed; Major; Web; 2.4.0; -2
+- Crash when the name is empty; Fixing; Crash; Android; 2.4.0; -1
+- Icon is one pixel off; New; Cosmetic; Web; 2.3.1; -9
+~ ## Steps | 1.  | ## What should happen | ## What happens | ## Device and version
+# 🏃 Sprint board | Two weeks of work with points, a goal and a board.
+!! 🎯 Goal of this sprint:
+@ 🏃 Stories
++ Status!: To do, In progress, Review, Done; Points number; Kind: Feature, Bug, Chore; Who person; Link url
+> board Status; bar Status / Points; table
+- Sign in with a passkey; In progress; 5; Feature
+- Slow list on old phones; To do; 3; Bug
+- Update the packages; Done; 1; Chore
+
+## Not in this sprint
+-
+## Demo
+Who shows what:
+# 🗺️ Product roadmap | What is coming, roughly when, and for whom.
++ When dates; Status!: Exploring, Building, Shipped; Area: Editor, Mobile, Server, Money; For; Sure stars
+> timeline When; board Area; board Status; table by When
+- Offline mode; 0..40; Building; Mobile; People on trains; 4
+- Team billing; 30..60; Exploring; Money; Companies; 3
+- Faster search; -30..-3; Shipped; Server; Everyone; 5
+# 💡 Feature requests | What people ask for, how many want it and what you decided.
++ Votes number; Effort: Small, Medium, Large; Decision!: New, Thinking, Planned, Built, No; Asked by; First asked date; Why
+> table last Votes; board Decision; board Effort; form
+- Dark mode; 42; Medium; Built; Everyone; -200
+- Export as PDF; 27; Medium; Planned; Offices; -90; Printing for meetings
+- Sound when done; 3; Small; No; One very happy person; -20
+# 📐 Technical design | Think it through on paper: problem, options, plan and risks.
+| | |
+| --- | --- |
+| Written by |  |
+| Status | Draft |
+| Comments until |  |
+## Problem
+## Goals
+-
+## Not goals
+-
+## How it works today
+## Plan
+## Other ways, and why not
+?? Option A ::
+?? Option B ::
+## What could break
+- Security:
+- Speed:
+- Old data:
+## Rolling out, and rolling back
+1.
+## Open questions
+[]
+# 📜 Architecture decisions | Short records of big technical choices, never deleted.
++ State!: Suggested, Accepted, Replaced; Day date; Area: Data, Interface, Build, Security; By person; Replaced by
+> table last Day; board State; board Area
+- 1. Keep data in one file; Accepted; -120; Data
+- 2. No framework on the server; Accepted; -90; Build
+- 3. Sessions in cookies; Suggested; -3; Security
+~ ## Why we had to decide | ## What we decided | ## What gets easier | - | ## What gets harder | -
+# 🔌 API reference | Every endpoint: method, path, who may call it and an example.
++ Method: GET, POST, PUT, DELETE; Path; Needs: Nobody, Signed in, Admin; State!: Planned, Working, Old; Since text
+> table; board Method; board Needs
+- List all notes; GET; /api/notes; Signed in; Working; 1.0
+- Make a note; POST; /api/notes; Signed in; Working; 1.0
+- Remove a person; DELETE; /api/people/{id}; Admin; Planned
+~ ## What it does | ## Send | `{ "title": "Hello" }` | ## You get back | `{ "id": "n1" }` | ## When it fails | - 401: not signed in
+# 🚨 Incident report | What broke, when, who noticed and how it never happens again.
+| | |
+| --- | --- |
+| Started |  |
+| Noticed |  |
+| Fixed |  |
+| People affected |  |
+| How bad |  |
+## In two sentences
+## What happened, minute by minute
+| Time | What |
+| --- | --- |
+|  |  |
+|  |  |
+## Why it happened
+Not who. Why was it possible?
+## What went well
+-
+## What was luck
+-
+## So it does not happen again
+[]
+[]
+# 🚢 Release checklist | Test, tag, publish, tell people, and breathe.
+**Version:**  **Date:**
+## Before
+[] All tests pass
+[] Tried on a real phone
+[] Old data still opens
+[] Notes for this version written
+[] Backup made
+## Publish
+[] Version number changed
+[] Tagged
+[] Built and uploaded
+[] Installed from the real download
+## After
+[] Watch errors for an hour
+[] Tell people
+[] Thank those who reported bugs
+## What is new
+- **New:**
+- **Better:**
+- **Fixed:**
+# 🧪 Test plan | What to try by hand before every release, and what happened.
++ Part: Sign in, Editing, Sharing, Payment; Steps; Should happen; Result!: Not tried, Failed, Passed; Tried on date; Device
+> board Result; board Part; table
+- Wrong password; Sign in; Type a wrong one; A kind message; Passed; -1; Phone
+- Two people, one line; Editing; Type at the same moment; Both texts stay; Not tried
+- Link without account; Sharing; Open in a private window; Page can be read; Failed; -1; Laptop
+# 🧑‍💻 Developer onboarding | From a new laptop to a first change in two days.
+## Get access
+[] Code
+[] Chat
+[] Password manager
+[] Error reports
+## Set up
+```bash
+git clone <address>
+npm install
+npm run dev
+```
+## Find your way
+| Folder | What is in it |
+| --- | --- |
+| src | The app |
+| server | The server |
+| tests | Read these first |
+## Your first change
+[] Fix a typo, all the way to release
+[] Ask one “why is it like this?” question
+[] Write down what this page forgot
+## People
+- Knows everything about data:
+- Knows everything about releases:
+# 🧰 Snippets | Bits of code you look up again and again.
++ Language: Shell, SQL, JavaScript, CSS, Python; For; Used often check; From url
+> list; board Language; Often: table where Used often = yes
+- Find big files; Shell; Clean-up; y
+- Last row of each group; SQL; Reports
+- Centre anything; CSS; Layout; y
+~ ```text | paste it here | ``` | ## Watch out for
+# 🖥️ Server list | Machines, what runs on them, and when they were last updated.
+!! 🔒 No passwords or keys here.
+@ 🖥️ Servers
++ Does; Where: At home, Rented, Office; System; Address; Updated on date; Backup check; Each month number
+> table by Updated on; board Where; No backup: table where Backup = no
+- small-one; Website; Rented; Debian; web.example.com; -12; y; 5
+- closet; Photos and backups; At home; Debian; ; -70; n; 0
+
+## If one is down
+1. Look at its lights, or its status page
+2. Look at what changed last
+3. Call:
+# 🌐 Domains and certificates | Names, where they are registered and when they run out.
++ Registered at; Runs out date; Renews itself check; Each year number; Points to; For
+> table by Runs out; calendar Runs out; By hand: table by Runs out where Renews itself = no
+- example.com; Example Registrar; 75; y; 12; small-one; Main site
+- example.org; Sample Names; 30; n; 14; ; Old project
+# 📦 Dependencies review | Libraries you rely on, how healthy they are and what to do.
++ For; Version text; Newest text; Licence; Health: Good, Slow, Abandoned; Decision: Keep, Update, Replace; Checked on date
+> table by Checked on; board Decision; board Health
+- date-example; Dates; 2.1.0; 3.0.2; MIT; Good; Update; -10
+- left-sample; One function; 0.4.0; 0.4.0; MIT; Abandoned; Replace; -10
+# 🎨 Design system | Colours, letters, buttons and when to use each.
+## Colours
+| Name | Light | Dark | For |
+| --- | --- | --- | --- |
+| Ink |  |  | Text |
+| Paper |  |  | Background |
+| Accent |  |  | One thing to press |
+| Danger |  |  | Deleting |
+## Sizes
+4, 8, 12, 16, 24, 32, 48
+@ 🧩 Parts
++ State!: Drawing, Built, Documented; Kind: Button, Field, Dialog, Menu, Card; Use it for; Never for; Picture files
+> gallery; board State; board Kind
+- Main button; Documented; Button; The one thing to do here; Two on one page
+- Small dialog; Built; Dialog; A question with two answers; Long forms
+- Toast; Drawing; Card; It worked; Errors that need an answer
+# 🔍 Design review | Get useful comments on a design, not “I would make it blue”.
+**Shown by:**  **Stage:** early / middle / nearly done
+## The problem we are solving
+## Please look at
+-
+## Please do not look at yet
+-
+## Pictures
+<<
+### Version one
+||
+### Version two
+>>
+## Comments
+| Who | What | How important |
+| --- | --- | --- |
+|  |  |  |
+## We will change
+[]
+# 🧑‍🔬 Usability test | Watch five people use it, and write down where they get stuck.
+@ 👀 What we saw
++ Task: Sign up, Find, Pay, Share; Person text; Managed: Alone, With help, Not at all; Seconds number; They said; Video files
+> board Managed; board Task; avg Task / Seconds; table
+- Could not find “share”; Share; Person 1; With help; 95; Is it the little arrow?
+- Signed up at once; Sign up; Person 1; Alone; 40; Oh, that was it?
+
+## Say to everyone
+- We test the page, not you
+- Think out loud, please
+- I will not help at first. That is on purpose.
+## Three things to fix first
+1.
+2.
+3.
+# 🧭 Site map | Every page of a website, what it is for and who writes it.
++ Part: Start, Shop, About, Help; State!: Missing, Draft, Live; Main job; Writer person; Address; Checked on date
+> board Part; board State; table
+- Home; Start; Live; Say what we do; ; /
+- All products; Shop; Live; Help people choose; ; /shop
+- Our story; About; Draft; Trust; ; /about
+- Sending things back; Help; Missing; Fewer emails
+# 🧮 Side project log | Small projects, what they taught you and why they stopped.
++ State!: Idea, Building, Alive, Resting; Made with; Started date; Hours number; Fun stars; Link url; Taught me
+> board State; gallery; bar Hours; table last Started
+- 🌦️ Weather lamp; Building; Small board, lamp; -20; 14; 5
+- 📚 Shelf scanner; Resting; Web; -200; 30; 3; ; Barcodes are easy, book data is not
+- 🐱 Cat door counter; Alive; Sensor; -90; 9; 5; ; One in ten is the neighbour's cat
+# 🤖 Prompt library | Prompts that worked, what they are for and with which model.
++ For: Writing, Code, Summaries, Ideas, Pictures; Model; Works stars; Changed on date; Watch out for
+> board For; table last Works; list
+- Make this text half as long; Writing; Any; 5; -8; Check the numbers after
+- Explain this error to me; Code; Any; 4; -20
+- Ten questions about this topic; Ideas; Any; 4; -3
+~ ## Prompt |  | ## Example in | ## Example out
+# 🔐 Security checklist | The basics that stop most trouble, for a small app or site.
+## People
+[] Second step to sign in, for everyone
+[] Password manager
+[] Accounts of people who left are closed
+## App
+[] Everything over https
+[] Every request checks who is asking
+[] Nothing secret in the code
+[] What people type is never run or trusted
+[] Limits on trying passwords
+## Data
+[] Backups every day
+[] A backup was really restored on:
+[] We only keep what we need
+## If it happens anyway
+- Who decides:
+- Who we tell, and how fast:
+# 📈 App numbers | People, crashes and ratings after every version.
++ Version text; Out on date; People a day number; Crashes percent; Rating number; Reviews number; Notes
+> table last Out on; line Out on / People a day; line Out on / Crashes; line Out on / Rating
+- Spring version; 2.4.0; -10; 1240; 0.4; 4.6; 88; New search
+- Winter version; 2.3.0; -70; 980; 0.9; 4.3; 61
+- Autumn version; 2.2.0; -140; 870; 0.7; 4.4; 47
+# 🕹️ Game design document | Rules, feeling, levels and what makes it fun. [blocks]
+## In one sentence
+You are a  who must  but  .
+## The feeling
+## What you do, every ten seconds
+1.
+2.
+3.
+@ 🎮 Parts to make
++ Kind: Level, Enemy, Item, Sound, Art; State!: Idea, Rough, Fun, Polished; Hard stars; Picture files; Notes
+> board State; board Kind; table by Hard
+- The flooded library; Level; Rough; 2; ; Books float, books are bridges
+- Paper crab; Enemy; Idea; 3
+- Lantern; Item; Fun; 1; ; Never quite bright enough
+
+## Winning and losing
+## If we only make one thing, it is
+# ♿ Accessibility check | Can everyone use it? Keyboard, screen readers, colour and size.
++ Part: Keyboard, Screen reader, Colour, Text, Movement; Works!: To check, Broken, Works; Where; Checked on date; How to fix
+> board Works; board Part; table
+- Everything can be reached with Tab; Keyboard; Works; Everywhere; -4
+- Every picture has words; Screen reader; Broken; Gallery; -4; Ask for a description when uploading
+- Text is dark enough; Colour; To check
+- Still fine at 200%; Text; To check
+- Nothing flashes or can be turned off; Movement; Works; Start page; -4

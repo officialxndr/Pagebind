@@ -1,0 +1,294 @@
+Writing and journaling
+# 📔 Daily journal | A page a day with a mood, a photo and three prompts.
++ Day date; Mood stars; About+: Work, Family, Friends, Me, World; Photo files
+> list; calendar Day; gallery; line Day / Mood
+- An ordinary Tuesday; 0; 4; Family+Me
+- The day the car broke down; -1; 2; Work
+~ ## What happened | ## What I felt | ## What I want to remember
+# ✨ Five-minute journal | Three lines in the morning, two at night.
+<<
+## ☀️ Morning
+I am grateful for
+1.
+2.
+3.
+Today would be great if
+-
+||
+## 🌙 Evening
+Good things that happened
+1.
+2.
+3.
+Tomorrow I will do differently
+-
+>>
+# 📖 Novel planner | Chapters, characters, places and words written. [paper]
+@ 📖 Chapters
++ Stage!: Idea, Outline, Draft, Rewriting, Done; Words number; Told by; Day in the story
+> table; board Stage; bar Words
+- 1. The letter; Rewriting; 2800; Ida; Monday
+- 2. A locked shed; Draft; 1900; Ida; Tuesday
+- 3. What Tomas knew; Outline; 0; Tomas; Tuesday night
+
+@ 🧑 Characters
++ Wants; Is afraid of; Secret; Picture files
+> gallery; table
+- 👩 Ida; To know who wrote the letter; Being laughed at; She read it before
+- 👨 Tomas; To be left alone; The shed
+
+@ 🗺️ Places
++ Smells of; Looks like; Picture files
+> gallery; table
+- 🏚️ The shed; Wet wood and paint; One window, painted shut
+
+## In one sentence
+## How it ends
+# 🧑 Character sheet | Get to know someone who does not exist.
+| | |
+| --- | --- |
+| Name |  |
+| Age |  |
+| Job |  |
+| Lives in |  |
+## On the outside
+How they walk, talk and dress:
+## On the inside
+- Wants:
+- Needs, but does not know it:
+- Afraid of:
+- Proud of:
+- Lies about:
+## Before the story
+## In a fight, they
+## In their pockets
+-
+## A line only they would say
+> 
+# 🎬 Story in three acts | The bones of a story: beginning, trouble and an end.
+## Act one
+?? Ordinary life :: Who is it about, and what is missing?
+?? Something happens :: What knocks the door down?
+?? No way back :: What do they decide?
+## Act two
+?? New rules :: What do they have to learn?
+?? The middle :: What looks like winning, or losing?
+?? It gets worse :: Who lets them down?
+?? The lowest point :: What do they think is lost for good?
+## Act three
+?? One last try :: What do they finally understand?
+?? The end :: What is different from the first page?
+# ✍️ Blog planner | Posts from idea to published, with dates and pictures.
++ Status!: Idea, Writing, Ready, Published; Topic: How-to, Story, List, Opinion; Publish on date; Words number; Picture files; Link url
+> board Status; calendar Publish on; gallery; board Topic
+- Ten things I learned from my allotment; Writing; List; 5; 640
+- How to sharpen a knife; Idea; How-to
+- Why I walk to work; Published; Story; -9; 820
+~ ## For whom, and why would they care? | ## Opening line | ## Points | - | ## Last line
+# 📰 Newsletter | Issues, stories to pick from and how many people read them.
+@ 📮 Issues
++ Status!: Planned, Writing, Sent; Send on date; Opened by percent; Subject line
+> table by Send on; board Status; line Send on / Opened by
+- Issue 12; Writing; 4; ; Three small gardens
+- Issue 11; Sent; -10; 46; The slow bakery
+- Issue 10; Sent; -24; 41; What the river taught us
+
+@ 🔗 Things to include
++ Issue > Issues; Kind: Story, Link, Picture, Question; Link url
+> board Kind; table
+- Interview with the seed lady; Issue 12; Story
+- A map of quiet places; Issue 12; Link
+
+## Always at the end
+A thank-you, one question to answer, and how to stop getting it.
+# 🖋️ Poem collection | Drafts, finished poems and where you sent them.
++ State!: Scrap, Draft, Finished; Form: Free, Sonnet, Haiku, Song; Written on date; Sent to; Mood: Light, Dark, Funny, Love
+> gallery; board State; board Mood
+- 🌧️ Rain on the caravan; Finished; Haiku; -20; ; Light
+- 🧥 Your coat; Draft; Free; -4; ; Love
+~ First line |  | ## Other words I tried | -
+# 💡 Story ideas | Catch the strange little thoughts before they fly off.
++ Kind: Person, Place, What if, Overheard, Dream; Sparks stars; Used in; Caught on date
+> board Kind; Best: table last Sparks; form
+- What if everyone could hear one stranger's thoughts?; What if; 5; ; -3
+- A man who repairs only umbrellas; Person; 4; ; -9
+- “I told her, never trust a quiet goose.”; Overheard; 5; ; -1
+# ⌨️ Word count | Words a day, and how far it is to the end.
++ Day date; Words number; Minutes number; Words an hour = round({Words} / {Minutes} * 60); Went: Flowing, Fine, Like mud
+> table last Day; line Day / Words; share Went; calendar Day
+- Today; 0; 640; 50; Flowing
+- Yesterday; -1; 310; 45; Like mud
+- Two days ago; -2; 520; 60; Fine
+# 📝 Fifty thousand words in a month | A day-by-day target for a month of writing.
+!! 🏁 1,667 words a day. A bad page can be fixed. An empty one cannot.
+@ 📅 Days
++ Day date; Wrote number; By now, in all number; Should be number; Ahead by = {By now, in all} - {Should be}
+> table by Day; line Day / By now, in all
+- Day 1; -2; 1810; 1810; 1667
+- Day 2; -1; 1220; 3030; 3334
+- Day 3; 0; ; 3030; 5001
+
+## Treats
+[] 10,000:
+[] 25,000:
+[] 40,000:
+[] The end:
+## When I am stuck
+- Skip to a scene I want to write
+- Let someone walk in with bad news
+- Write badly on purpose
+# 📬 Letters to send | Who you owe a letter, a card or a proper email.
++ To; Kind: Letter, Card, Email; Status!: To write, Written, Sent; By date; About; They wrote on date
+> board Status; table by By
+- Answer to Aunt May; Aunt May; Letter; To write; 6; Her new flat; -30
+- Thank you, Sam; Sam; Card; Written; 2; The weekend
+# 🧳 Memoir | Your life in scenes, not in order. One memory at a time. [dusk]
++ Year plain; Part of life: Childhood, Growing up, Work, Love, Later; People; Where; Stage!: Memory, Written, Polished; Photo files
+> board Part of life; table by Year; gallery; board Stage
+- The red bicycle; 1988; Childhood; Dad; Our street; Written
+- My first day at the bakery; 1999; Work; Mrs Hill; ; Memory
+~ ## I see | ## I hear and smell | ## What happened | ## What I understand now
+# 🌙 Dream diary | Write it down before breakfast washes it away.
++ Night of date; Feeling: Happy, Strange, Scary, Funny; People; Places; Clear stars; Again and again check
+> list; board Feeling; calendar Night of; Keeps coming back: table where Again and again = yes
+- The school made of water; -1; Strange; My old teacher; School; 4; y
+- Flying, but only knee-high; -6; Funny; ; Kitchen; 3
+# 🙋 Journal prompts | A hundred questions are too many. Here are some good ones.
++ About: Me, Others, Past, Future, Today; Answered on date; Liked it check
+> board About; Not answered yet: table by Answered on; list
+- What did you believe at ten that you no longer believe?; Past
+- Who knows you best, and what do they know?; Others
+- What would you do with one free day and no phone?; Today
+- What are you pretending not to know?; Me
+- What should still be true in ten years?; Future
+- When did you last change your mind?; Me
+- Which smell takes you back at once?; Past
+- What do you want to be thanked for?; Others
+# 🗞️ Article outline | Angle, sources, structure and the checks before it goes out.
+| | |
+| --- | --- |
+| For |  |
+| Length |  |
+| Due |  |
+## The angle
+Not “about bees”, but:
+## Who I need to talk to
+| Who | Why | Asked |
+| --- | --- | --- |
+|  |  |  |
+## Structure
+1. A scene or a fact
+2. What it is about, by paragraph two
+3. Background
+4. The other view
+5. Back to the scene
+## Checks
+[] Names spelled right
+[] Numbers checked twice
+[] Quotes agreed
+[] Headline that is true
+# 🎙️ Interview prep | Questions in a good order, and room for the answers.
+**Who:**  **When:**  **Recorded with their permission:**
+## What I already know
+-
+## Easy ones first
+1. How did it start?
+2.
+## The heart of it
+1.
+2.
+3.
+## The hard one, near the end
+1.
+## Always last
+1. What did I forget to ask?
+2. Who else should I talk to?
+## Notes
+# 📓 Bullet log | Short lines, one page a day: things to do, things that happened, things to remember.
+!! ✏️ A box is a task, a dot is a note, a circle ○ is something that happened.
+## Today
+[] Return the library books
+- Shop shuts early on Wednesdays
+- ○ Ran into Leo by the bridge
+## Moved to another day
+[]
+## This month
+- Birthday on the 12th
+-
+## Lists
+- Films people mentioned:
+- Things to fix:
+# 💌 Letters to my future self | Write now, open later.
++ Written on date; Open on date; About: Now, Hopes, Worries, Predictions; Opened check
+> Closed: table by Open on where Opened = no; calendar Open on; board About
+- To me, in a year; 0; 365; Hopes; n
+- To me, when I turn forty; -30; 1500; Predictions; n
+~ Dear me, | ## Right now | ## I hope that by the time you read this | ## Do not forget
+# 🗣️ Speech writer | A speech people listen to, in seven short parts.
+**For:**  **Minutes:**  **Who is listening:**
+## 1. A first line that is not “hello, my name is”
+## 2. Why you, why now
+## 3. One story
+## 4. The point, in one sentence
+## 5. Another story, shorter
+## 6. What they should do or feel
+## 7. The last line. Learn it by heart
+## Practise
+[] Out loud, alone
+[] In front of someone kind
+[] In front of someone honest
+[] With a timer
+# 🏛️ World building | Maps, peoples, laws and gods for a world of your own.
+@ 🌍 Things in this world
++ Kind: Place, People, Creature, Object, Law, Event; Since; Known by: Everyone, A few, Nobody alive; Picture files
+> gallery; board Kind; board Known by
+- 🏔️ The Hollow Mountain; Place; Before the first king; Everyone
+- 🕯️ Law of the last candle; Law; The long winter; A few
+- 🦉 Letter owls; Creature; Always; Everyone
+
+## Rules that must never be broken
+1.
+2.
+## Time
+| Year | What happened |
+| --- | --- |
+|  |  |
+## What do people here
+- Eat:
+- Swear by:
+- Fear:
+# 📤 Submissions | Stories and articles you sent out, to whom, and what they said.
++ Sent to; Status!: To send, Waiting, Yes, No; Sent on date; Answer by date; Fee number; Pays number; Rules url; They said
+> board Status; Waiting for: table by Answer by where Status = Waiting; table last Sent on
+- The red bicycle; Example Review; Waiting; -20; 40; 0; 80
+- Rain on the caravan; Sample Magazine; No; -90; -40; 3; 0; ; Kind words, send more
+# 🔤 Style guide for writers | How you spell, quote and name things, so it is the same everywhere.
+## Voice
+We sound like:
+We never sound like:
+## Words
+| We write | Not |
+| --- | --- |
+| sign in | login, log in |
+| email | e-mail |
+|  |  |
+## Numbers and dates
+- One to nine in words, then 10
+- 5 March 2027
+## Punctuation
+- One space after a full stop
+- No exclamation marks in headings
+## Names of our things
+-
+# 🎞️ Screenplay | Scenes with place, time, people and what changes in each.
++ Place: Inside, Outside; Where; Time: Morning, Day, Evening, Night; Who; Pages number; What changes; Stage!: Card, Draft, Done
+> table; board Stage; bar Where / Pages; board Time
+- 1. A kitchen, too quiet; Inside; Kitchen; Morning; Ida, Radio; 2; She finds the letter; Draft
+- 2. The shed; Outside; Garden; Day; Ida, Tomas; 3; He lies; Card
+~ **INSIDE. KITCHEN. MORNING** | What we see. | IDA | What she says.
+# 🗓️ Content calendar | Everything you publish, everywhere, on one calendar.
++ Where+: Blog, Newsletter, Video, Social; Status!: Idea, Making, Ready, Out; Out on date; Who person; Files files
+> calendar Out on; board Status; board Where; table by Out on
+- Autumn recipes; Blog+Social; Making; 3
+- Behind the scenes; Video; Idea; 10
+- Monthly round-up; Newsletter; Ready; 1

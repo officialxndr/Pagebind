@@ -15,7 +15,7 @@ import { Calendars, Oops, wish } from './calendars.ts'
 import { SignInAgain } from './google.ts'
 import { ID, Store, restore, type Role, type Session } from './db.ts'
 
-const VERSION = '0.23.1'
+const VERSION = '0.24.0'
 const env = process.env
 // Settings from before the app was renamed still work.
 for (const k of Object.keys(env)) if (k.startsWith('HOMELEAF_')) env['PAGEBIND_' + k.slice(9)] ??= env[k]

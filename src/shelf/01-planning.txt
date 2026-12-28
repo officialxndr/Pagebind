@@ -1,0 +1,294 @@
+Planning
+# ✅ To-do list | One simple list, with what is due first at the top.
++ Status!: To do, Doing, Done; Due date; Area: Home, Work, Errands; Notes
+> Next up: table by Due where Status not Done; board Status; calendar Due
+- Renew library card; To do; 2; Errands
+- Reply to Sam; Doing; 0; Work; Waiting on the numbers
+- Change bed sheets; Done; -1; Home
+# 🗓️ Daily planner | One page for today: the big thing, the small things and the hours.
+!! ☀️ What would make today a good day?
+<<
+## The one big thing
+[]
+## Small things
+[]
+[]
+[]
+## Let go of today
+-
+||
+## The day
+| Time | Plan |
+| --- | --- |
+| 8:00 |  |
+| 10:00 |  |
+| 12:00 | Lunch |
+| 14:00 |  |
+| 16:00 |  |
+| 18:00 |  |
+>>
+## Before bed
+Something good that happened:
+# 🧭 Eisenhower matrix | Sort what you have to do by how urgent and how important it is.
++ Box: Do now, Plan it, Hand it over, Drop it; Due date; Who person; Done check
+> board Box; Still open: table by Due where Done = no
+- Fix the broken login; Do now; 0
+- Draft next year's plan; Plan it; 9
+- Book the meeting room; Hand it over; 1
+- Reorganise old photos; Drop it
+# 🗂️ Getting Things Done | Capture everything, then sort it into next actions, projects and someday. [paper]
+!! 📥 Write everything down in the list first. Decide what it is later.
+@ 📥 Actions
++ List!: Inbox, Next, Waiting for, Someday, Done; Where: Desk, Phone, Home, Out; Minutes number; Due date
+> board List; Next actions: table by Minutes where List = Next; Quick wins: table by Minutes where Minutes < 11
+- Call the dentist; Next; Phone; 5
+- Quote from the roofer; Waiting for; Phone; 5; 4
+- Learn to sail; Someday; Out
+- Leaflet from the hall; Inbox
+
+## Weekly review
+[] Empty the inbox
+[] Look at last week and next week in the calendar
+[] Check every project has a next action
+[] Chase what I am waiting for
+[] Read through Someday
+# 🔁 Weekly review | Ten minutes to close one week and open the next.
+## Looking back
+What got done?
+-
+What did not, and why?
+-
+What gave me energy? What took it away?
+-
+## Clearing up
+[] Inbox at zero, or near enough
+[] Notes filed
+[] Loose tasks put in a list
+## Looking ahead
+Three things that matter most next week
+1.
+2.
+3.
+Who do I need to talk to?
+-
+# 🌙 Monthly review | Look back over a month and pick a direction for the next one. [dusk]
+## The month in one sentence
+> 
+<<
+## Went well
+-
+## Could be better
+-
+||
+## Numbers worth noting
+| What | Goal | Real |
+| --- | --- | --- |
+| Money saved |  |  |
+| Workouts |  |  |
+| Books read |  |  |
+>>
+## Next month
+My main focus:
+[]
+[]
+# 🎆 Yearly review | The past year month by month, and what you want from the next. [dusk]
+## The year in pictures and words
+### January to March
+-
+### April to June
+-
+### July to September
+-
+### October to December
+-
+## Questions
+?? What am I proudest of? :: Write freely here.
+?? What did I learn the hard way? :: Write freely here.
+?? Who made this year better? :: Write freely here.
+?? What will I leave behind? :: Write freely here.
+## Next year
+A word for the year:
+[]
+[]
+[]
+# 🎯 Quarterly goals and key results | Big goals for the quarter, with results you can measure.
+@ 🎯 Goals
++ Area: Growth, Product, People; Owner person; Ends date
+> table; board Area
+- Make new users feel at home; Product; ; 80
+- Answer people faster; People; ; 80
+
+@ 📏 Key results
++ Goal >% Goals; Status!: Not started, On track, At risk, Reached; Start number; Now number; Target number; Progress bar = round(({Now} - {Start}) / ({Target} - {Start}) * 100)
+> table; board Status
+- Finish set-up in under five minutes; Make new users feel at home; On track; 12; 8; 5
+- Half of new users come back; Make new users feel at home; At risk; 30; 34; 50
+- First reply within two hours; Answer people faster; On track; 9; 4; 2
+# ⏱️ Time log | Where the hours go, by day and by kind of work.
++ Day date; Hours number; Kind: Deep work, Meetings, Admin, Breaks; Project
+> Log: table last Day; bar Kind / Hours; calendar Day
+- Writing the report; 0; 2.5; Deep work; Annual report
+- Team catch-up; 0; 0.5; Meetings
+- Email; -1; 1; Admin
+- Research; -1; 3; Deep work; Annual report
+# 🍅 Focus sessions | Plan short, focused sessions and see how many you did.
++ Day date; Planned number; Finished number; Kept bar = round({Finished} / {Planned} * 100); What got in the way
+> table last Day; line Day / Finished
+- Chapter two; 0; 6; 4; Phone calls
+- Slides; -1; 4; 4
+- Reading; -2; 5; 2; Tired
+# 📌 Decision log | What was decided, why, and when to look at it again.
++ State!: Open, Decided, Changed later; Decided on date; By person; Look again date; Why
+> table last Decided on; board State; calendar Look again
+- Move the newsletter to Thursdays; Decided; -12; ; 60; More people read it then
+- Which phone plan to pick; Open
+~ ## What is the question? | ## Options | - | ## What we chose and why | ## What would change our mind?
+# ⚖️ Pros and cons | Weigh up two options side by side before you choose.
+!! ⚖️ The question:
+<<
+## Option A
+### For
+-
+### Against
+-
+||
+## Option B
+### For
+-
+### Against
+-
+>>
+## What matters most to me here
+1.
+2.
+## What I choose
+# 🧮 Weighted choice | Score each option on what matters, and let the sum show the winner.
++ Price stars; Quality stars; Ease stars; Joy stars; Score = {Price} + {Quality} * 2 + {Ease} + {Joy} * 2; Notes
+> table; bar Score
+- Option one; 4; 3; 5; 2; Cheap and quick
+- Option two; 2; 5; 3; 4; The one I keep coming back to
+- Option three; 3; 3; 3; 3
+# 🌅 Morning routine | A calm start, in order, with how long each part takes. [hills]
+!! 🌅 Up at 6:45, out of the door by 8:15.
+[] Glass of water
+[] Stretch, 5 minutes
+[] Shower and get dressed
+[] Breakfast without the phone
+[] Look at today's plan
+[] Pack bag
+## On slow days
+Just the water, the shower and breakfast. That still counts.
+# 🌜 Evening routine | Wind down, tidy up and set out tomorrow. [dusk]
+[] Kitchen clear
+[] Clothes ready for tomorrow
+[] Three lines in the journal
+[] Phone on charge outside the bedroom
+[] Read a few pages
+## Tomorrow starts with
+-
+# 🧹 Life admin | The dull but needed things: renewals, forms and calls.
++ Status!: To do, Waiting, Done; Kind: Renewal, Form, Payment, Appointment; Due date; Cost number; Web page url; Papers files
+> By date: table by Due where Status not Done; board Kind; calendar Due
+- Renew passport; To do; Renewal; 30
+- Car tax; To do; Payment; 14; 165
+- Dentist check-up; Waiting; Appointment; 21
+# 🪣 Bucket list | Things to do at least once, big and small. [sea]
++ Status!: Dreaming, Planning, Done; Kind: Travel, Learn, Make, Taste, People; With; Photo files; Done on date
+> gallery; board Status; board Kind
+- 🌌 See the northern lights; Dreaming; Travel
+- 🎹 Play a song for friends; Planning; Learn
+- 🍝 Make pasta from scratch; Done; Make; Alex; ; -20
+# 🗃️ Second brain | Projects, areas, resources and archive, in one place. [paper]
+!! 🧠 Notes go where they will be used next, not where they came from.
+@ 🚀 Projects
++ Status!: Next, Active, Finished; Due date
+> board Status
+- Plan the garden party; Active; 25
+- New CV; Next; 40
+
+@ 📝 Notes
++ Kind: Area, Resource, Archive; Topic+: Home, Money, Health, Ideas; Project > Projects; Link url
+> board Kind; list
+- Party playlist ideas; Resource; Ideas; Plan the garden party
+- How our heating works; Area; Home
+- Old phone contract; Archive; Money
+# 📥 Inbox for ideas | Catch a thought in seconds and sort it later.
++ Sorted check; Kind: Idea, Quote, Link, Question; Link url; Caught date
+> To sort: table last Caught where Sorted = no; board Kind; form
+- A walking map of our town; n; Idea; ; 0
+- Why is the sky dark at night?; n; Question; ; -1
+# 🧩 Project plan on a page | Goal, scope, people, dates and risks, short enough to read.
+## Goal
+In one sentence:
+<<
+## In
+-
+## Out
+-
+||
+## People
+| Name | Role |
+| --- | --- |
+|  | Leads |
+|  | Helps |
+>>
+## Dates that matter
+| What | When |
+| --- | --- |
+| Start |  |
+| First version |  |
+| Finished |  |
+## What could go wrong
+-
+## How we will know it worked
+-
+# 📆 Year at a glance | Every important date of the year on one calendar.
++ When dates; Kind: Holiday, Birthday, Deadline, Trip, Event; Notes
+> calendar When; timeline When; board Kind
+- Summer trip; 40..47; Trip
+- Mum's birthday; 12..12; Birthday
+- Tax return; 26..26; Deadline
+# 🌳 Areas of life | Rate each part of your life now and then, and see what needs care.
++ How it is stars; Last looked at date; What would help; Next step
+> table; bar How it is
+- Health; 3; -3; Sleep earlier; Phone out of the bedroom
+- Friends; 4; -3; Call more; Ring Jo on Sunday
+- Work; 3; -3
+- Home; 2; -3; Clear the hall; One box a day
+- Money; 4; -3
+- Fun; 2; -3; Say yes more often
+# 🧘 Not-to-do list | The things you are choosing not to spend time on.
+!! 🚫 Saying no here is saying yes to something better.
+## Not now
+- Checking email before breakfast
+- Meetings without an agenda
+-
+## Not this year
+-
+## Not ever again
+-
+## What I get back
+# 🔎 Problem solver | From “something is wrong” to a next step, one question at a time.
+## What is happening?
+## What should be happening?
+## Why? Ask five times
+1. Why?
+2. Why?
+3. Why?
+4. Why?
+5. Why?
+## Three things to try
+| Idea | Effort | Could it work? |
+| --- | --- | --- |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+## I will start with
+[]
+# 🎲 Pick for me | When you cannot decide: a list of ideas for a free hour, by mood and time.
++ Mood: Lazy, Curious, Restless, Social; Minutes number; Costs money check; Last did it date
+> board Mood; Short ones: table by Minutes where Minutes < 31; Not for a while: table by Last did it
+- Paper aeroplane contest; Social; 20
+- Walk a street you never took; Restless; 45; n; -30
+- Watch a talk about the sea; Curious; 20
+- Nap, without guilt; Lazy; 30; n; -3

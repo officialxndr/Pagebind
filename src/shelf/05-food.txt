@@ -1,0 +1,214 @@
+Food and cooking
+# 🍞 Sourdough log | Flour, water, times and how each loaf turned out.
++ Baked on date; Flour, g number; Water, g number; Starter, g number; Water share percent = round({Water, g} / {Flour, g} * 100); Rise, hours number; Result stars; Photo files
+> table last Baked on; gallery; line Baked on / Result
+- Weekend loaf; -2; 500; 350; 100; 5; 4
+- Rye mix; -9; 500; 375; 100; 6; 3
+~ ## Steps | 1. Mix | 2. Fold every half hour | 3. Shape and rest overnight | 4. Bake at 230°C with steam, then 210°C | ## Next time |
+# 🥫 Pantry | What is in the cupboard and freezer, and what to use up first.
++ Where: Cupboard, Fridge, Freezer; How much; Use by date; Running low check
+> Use first: table by Use by; board Where; To buy: table where Running low = yes
+- Chopped tomatoes; Cupboard; 4 tins; 300
+- Yoghurt; Fridge; 1 pot; 3
+- Peas; Freezer; Half a bag; 180; y
+# 🍱 Lunch box ideas | Mix and match lunches that survive a bag.
++ Kind: Sandwich, Salad, Leftovers, Snack; Minutes number; Liked by; Can be made ahead check
+> board Kind; Made ahead: table where Can be made ahead = yes
+- Hummus and carrot wrap; Sandwich; 5; Everyone
+- Pasta salad; Salad; 15; Mia; y
+- Soup in a flask; Leftovers; 5; Me; y
+- Oat bars; Snack; 30; Everyone; y
+# 🍷 Wine notes | Bottles you tried, what they were like and if you would buy them again.
++ Kind: Red, White, Rosé, Sparkling; Country; Year plain; Price number; Stars stars; Again check; Label files; Drunk on date
+> gallery; board Kind; Buy again: table where Again = yes
+- Rioja from the corner shop; Red; Spain; 2021; 11; 4; y; ; -6
+- Dry Riesling; White; Germany; 2022; 13; 5; y; ; -20
+~ ## Smells of | ## Tastes of | ## Good with | 
+# ☕ Coffee journal | Beans, grind, time and taste, until every cup is good.
++ Roaster; Way: Espresso, Filter, French press, Moka; Beans, g number; Water, g number; Seconds number; Grind; Stars stars; Day date
+> table last Day; avg Way / Stars; board Way
+- Ethiopia, light; Hill Roast; Filter; 15; 250; 165; Medium; 5; -1
+- House blend; Hill Roast; Espresso; 18; 36; 28; Fine; 3; -2
+# 🍺 Home brew log | From recipe to bottle, with dates and measurements.
++ Stage!: Planned, Fermenting, Conditioning, Ready; Style; Brewed on date; Bottle on date; Start gravity number; End gravity number; Strength = round(({Start gravity} - {End gravity}) * 131.25, 1); Stars stars
+> board Stage; table last Brewed on; calendar Bottle on
+- Summer pale ale; Ready; Pale ale; -50; -36; 1.048; 1.011; 4
+- Winter stout; Fermenting; Stout; -6; 8; 1.06; 1.015
+# 🍽️ Restaurants to try | Places friends mention, places you loved and where they are.
++ Status!: Want to go, Been; Food; Where place; Price: Cheap, Fair, Special; Stars stars; Heard from; Order this
+> board Status; map Where; Favourites: table where Stars > 3
+- Noodle bar by the station; Want to go; Noodles; ; Cheap; ; Sam
+- Little Italian place; Been; Italian; ; Fair; 5; Jo; The pumpkin ravioli
+# 🎂 Cake planner | Plan a big cake backwards from the party.
+| | |
+| --- | --- |
+| For |  |
+| Date |  |
+| Slices |  |
+| Allergies |  |
+## The cake
+- Sponge:
+- Filling:
+- Icing:
+## Working backwards
+[] A week before: buy boxes, board and candles
+[] Two days before: bake the sponges
+[] The day before: fill and cover
+[] On the day: decorate, take a photo, hide it from the children
+## Sketch and ideas
+# 🍲 Batch cooking day | One afternoon, a full freezer.
+@ 🍲 What to cook
++ Portions number; Freezer check; Main thing: Beans, Chicken, Vegetables, Pasta; Done check
+> table; board Main thing
+- Bean chilli; 8; y; Beans
+- Tomato sauce; 10; y; Vegetables
+- Chicken soup; 6; y; Chicken
+
+## Order of work
+1. Everything that goes in the oven
+2. Long simmering
+3. Chop for the rest
+4. Cool, label, freeze
+## Shopping
+[]
+[]
+# 🧂 Family cookbook | Recipes from grandparents, aunts and neighbours, with their stories.
++ From; Course: Starter, Main, Baking, Drink, Preserve; For: Everyday, Sunday, Holidays; Photo files; Tried check
+> gallery; board From; board Course
+- 🥧 Grandma's apple pie; Grandma; Baking; Sunday
+- 🥒 Uncle's pickles; Uncle Ted; Preserve; Everyday
+~ ## The story | ## Ingredients | - [ ] | ## Method | 1.  | ## Things they never wrote down | -
+# 🥕 What is in season | Fruit and vegetables through the year, and what to make of them.
++ Season+: Spring, Summer, Autumn, Winter; Kind: Fruit, Vegetable, Herb; Good in; Keeps for
+> board Season; board Kind
+- 🍓 Strawberries; Summer; Fruit; Jam, on their own; 2 days
+- 🎃 Pumpkin; Autumn+Winter; Vegetable; Soup, risotto; Months
+- 🥬 Kale; Winter; Vegetable; Stew, crisps; 5 days
+- 🌿 Mint; Spring+Summer; Herb; Tea, peas; A week in water
+# 🌶️ Spice rack | What you have, how old it is and what it goes with.
++ Bought date; Goes with; Kind: Seeds, Ground, Leaves, Mix; Nearly out check
+> table by Bought; board Kind; To buy: table where Nearly out = yes
+- Cumin; -200; Beans, lamb, carrots; Seeds
+- Smoked paprika; -90; Eggs, potatoes; Ground; y
+- Oregano; -400; Tomatoes; Leaves
+# 🥗 Food diary | Write down meals and how you felt. No counting, just noticing.
++ When time; Meal: Breakfast, Lunch, Dinner, Snack; What I ate; Hungry stars; Afterwards: Great, Fine, Tired, Unwell
+> table last When; board Afterwards; calendar When
+- Breakfast; 0 07:30; Breakfast; Porridge and berries; 4; Great
+- Lunch; -1 12:40; Lunch; Cheese toast; 3; Tired
+# 🚫 Allergies and dislikes | What each person can and cannot eat, for hosts and cooks.
++ Must not have+: Nuts, Milk, Eggs, Gluten, Fish, Soya; Does not like; Loves; How serious: A bit, Careful, Hospital
+> table; board How serious
+- Example guest; Nuts; Olives; Anything with rice; Hospital
+- Example child; Milk; Mushrooms; Pasta; Careful
+# 🎄 Holiday feast | A big meal for many, timed so everything is hot at once.
+| Guests | Eating at |
+| --- | --- |
+|  |  |
+@ 🍗 Dishes
++ Course: Starter, Main, Side, Dessert; Who makes it; Start at; Oven; Made check
+> board Course; table by Start at
+- Roast; Main; Me; 11:00; 180°C
+- Potatoes; Side; Me; 13:00; 200°C
+- Cranberry sauce; Side; Jo; Day before
+- Trifle; Dessert; Mum; Day before
+
+## The day before
+[] Set the table
+[] Chill the drinks
+[] Peel everything
+# 🧁 Baking conversions | Cups, spoons, grams and oven temperatures on one card.
+<<
+## Cups to grams
+| Cup of | Grams |
+| --- | --- |
+| Flour | 125 |
+| Sugar | 200 |
+| Butter | 227 |
+| Oats | 90 |
+| Cocoa | 85 |
+||
+## Ovens
+| °C | °F | Gas |
+| --- | --- | --- |
+| 160 | 320 | 3 |
+| 180 | 350 | 4 |
+| 200 | 400 | 6 |
+| 220 | 425 | 7 |
+>>
+## Spoons
+- 1 tablespoon is 15 ml
+- 1 teaspoon is 5 ml
+- 3 teaspoons make a tablespoon
+## My own notes
+-
+# 🍹 Cocktail book | Drinks with and without alcohol, and what you need for them.
++ Base: Gin, Rum, Vodka, Whisky, No alcohol; Glass; Taste+: Sour, Sweet, Bitter, Fresh; Stars stars; Photo files
+> gallery; board Base
+- 🍋 Gin sour; Gin; Tumbler; Sour; 4
+- 🌿 Mint and lime fizz; No alcohol; Tall; Fresh+Sour; 5
+~ ## You need | - [ ] | ## How to | 1. 
+# 🧀 Cheese tasting | Taste a board of cheeses with friends and vote.
++ Milk: Cow, Goat, Sheep; Country; Strong stars; Stars stars; Goes with; Photo files
+> gallery; bar Stars; board Milk
+- Aged Gouda; Cow; Netherlands; 3; 5; Pear
+- Soft goat's cheese; Goat; France; 2; 4; Honey
+- Manchego; Sheep; Spain; 3; 4; Quince
+# 🫙 Preserving log | Jams, pickles and ferments: what, when and when they are ready.
++ Kind: Jam, Pickle, Ferment, Dried; Made on date; Ready on date; Jars number; Left number; Notes
+> table last Made on; calendar Ready on; bar Kind / Left
+- Plum jam; Jam; -60; -60; 8; 5
+- Kimchi; Ferment; -4; 5; 2; 2; Open the lid every day
+- Pickled onions; Pickle; -10; 18; 3; 3
+# 👩‍🍳 Learn to cook | Twenty skills from eggs to stock, ticked off one by one.
++ Level: First steps, Getting good, Showing off; Status!: To learn, Practising, Can do it; Try it with
+> board Status; board Level
+- Boil an egg just right; First steps; Can do it; Breakfast
+- Chop an onion quickly; First steps; Practising; Soup
+- Make a white sauce; Getting good; To learn; Lasagne
+- Fresh pasta; Showing off; To learn; Tagliatelle
+- Joint a chicken; Getting good; To learn; Stock
+# 🛒 Supermarket prices | See where the things you always buy are cheapest.
++ Shop: Corner shop, Big one, Market; Price number; Size; Seen on date
+> board Shop; table last Seen on; avg Shop / Price
+- Olive oil; Big one; 7.5; 1 litre; -3
+- Olive oil, market; Market; 9; 1 litre; -8
+- Eggs; Corner shop; 2.8; 10; -1
+# 🍜 Weeknight dinners | Fifteen-to-thirty-minute meals for days when nobody wants to cook.
++ Minutes number; Main thing: Pasta, Rice, Eggs, Bread, Potatoes; Tags+: No meat, One pan, Children like it; Last made date
+> board Main thing; Quickest: table by Minutes; Not for a while: table by Last made
+- Egg fried rice; 15; Rice; One pan+No meat; -12
+- Tomato and butter beans; 20; Bread; One pan+No meat; -30
+- Lemon pasta; 15; Pasta; No meat+Children like it; -5
+- Tray of sausages and potatoes; 30; Potatoes; One pan+Children like it; -9
+# 🥘 Supper club | Friends take turns to cook. Dates, themes and who brings what.
++ When time; Theme; Host; Coming number; Dish photo files; Status!: Idea, Planned, Eaten
+> calendar When; board Status; table by When
+- Italian night; 9 19:00; Italian; Sam; 6; ; Planned
+- Soup and stories; 37 19:00; Soup; Us; 8; ; Idea
+~ ## Menu | - | ## Who brings what | - [ ] | ## Allergies |
+# 🔥 Barbecue plan | Fire, food and timing for an afternoon outside.
+## Two days before
+[] Charcoal or gas
+[] Marinade meat and vegetables
+[] Check the weather
+## On the grill
+| What | Minutes | Ready at |
+| --- | --- | --- |
+| Corn | 15 | Golden |
+| Sausages | 12 | 75°C inside |
+| Peppers | 8 | Soft |
+| Fish in foil | 12 | Flaky |
+## On the table
+[] Salad
+[] Bread
+[] Sauces
+[] Plates, napkins, bin bag
+## Who is coming
+-
+# 🫖 Tea collection | Teas, how long to steep them and which to buy again.
++ Kind: Black, Green, Oolong, Herbal; Degrees number; Minutes number; Stars stars; Left: Plenty, Some, Last bag
+> board Kind; table last Stars; board Left
+- Assam; Black; 98; 4; 4; Plenty
+- Sencha; Green; 75; 2; 5; Some
+- Peppermint; Herbal; 98; 7; 4; Last bag

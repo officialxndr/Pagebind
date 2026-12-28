@@ -1,0 +1,270 @@
+Business and freelancing
+# 👥 Clients | Everyone you work for, with the next step for each.
++ Status!: Lead, Talking, Active, Past; Contact; Email email; Phone phone; Worth number; Next step; Next date; Found us through: Friend, Search, Event, Post
+> board Status; table by Next; calendar Next; bar Found us through / Worth
+- Example Ltd; Active; Ms Example; hello@example.com; ; 4200; Send the draft; 2; Friend
+- Sample & Sons; Talking; Mr Sample; ; ; 1800; Call about the price; 1; Event
+~ ## About them | ## What they need | ## Talks | - | ## Files and links | -
+# 🧾 Invoice | A tidy invoice to fill in, print and send.
+**From:**
+**To:**
+| | |
+| --- | --- |
+| Invoice number |  |
+| Date |  |
+| Please pay by |  |
+## For
+| What | How many | Price | Together |
+| --- | --- | --- | --- |
+|  |  |  |  |
+|  |  |  |  |
+| **To pay** |  |  |  |
+## Pay to
+- Name:
+- Account:
+- Reference:
+Thank you for working with me.
+# 💬 Quotes and proposals | What you offered, for how much, and whether they said yes.
++ Client; Status!: Writing, Sent, Yes, No; Amount number; Sent on date; Good until date; Chase on date; File files
+> board Status; To chase: table by Chase on where Status = Sent; dash Client / Amount
+- New website; Example Ltd; Sent; 3400; -4; 26; 3
+- Yearly care; Sample & Sons; Writing; 960
+- Logo; Town library; Yes; 500; -30; 0
+# 📄 Project proposal | Convince a client in two pages: their problem, your plan, the price.
+## What you told us
+## What we suggest
+## How it will go
+| Step | What you get | When |
+| --- | --- | --- |
+| 1 |  |  |
+| 2 |  |  |
+| 3 |  |  |
+## Price
+| Choice | Includes | Price |
+| --- | --- | --- |
+| Small |  |  |
+| Usual |  |  |
+| Everything |  |  |
+## What we need from you
+-
+## Why us
+## If you say yes
+1. Sign and send this back
+2. We start on
+# 💡 Business idea | Test an idea on paper before you spend a penny.
+## The idea in one breath
+## Who has this problem?
+## What do they do about it today?
+## Why is ours better?
+<<
+## Costs
+-
+||
+## Money in
+-
+>>
+## What has to be true for this to work?
+| Guess | How to check cheaply | Result |
+| --- | --- | --- |
+|  |  |  |
+|  |  |  |
+## Five people I will ask this week
+[]
+[]
+[]
+[]
+[]
+# 🧩 Business model on a page | Customers, value, money in, money out: nine boxes, one page.
+<<
+## 🤝 Partners
+-
+## 🔧 What we do
+-
+## 🧱 What we need
+-
+||
+## 🎁 What we promise
+-
+## 💸 Costs
+-
+||
+## 👥 Customers
+-
+## 💬 How we talk to them
+-
+## 🛣️ How it reaches them
+-
+## 💰 Money in
+-
+>>
+# 📘 Business plan | A plan a bank will read, with numbers, people and first steps. [paper]
+## In short
+## What we sell
+## Who buys it
+How many are there, and how do we know?
+## Who else sells it
+| Name | Good at | Not so good at | Price |
+| --- | --- | --- | --- |
+|  |  |  |  |
+## How people will hear of us
+## Who we are
+## Numbers
+| | Year 1 | Year 2 | Year 3 |
+| --- | --- | --- | --- |
+| Sales |  |  |  |
+| Costs |  |  |  |
+| Left over |  |  |  |
+## Money we need, and for what
+## What could go wrong
+-
+# ⏲️ Billable hours | Hours by client and project, with what they are worth.
++ Client; Day date; Hours number; Rate number; Worth = {Hours} * {Rate}; Invoiced check; What
+> table last Day; To invoice: table by Client where Invoiced = no; bar Client / Hours; calendar Day
+- Design work; Example Ltd; 0; 3; 60; n; First page
+- Phone call; Sample & Sons; -1; 0.5; 60; n; Questions about price
+- Corrections; Example Ltd; -6; 2; 60; y; Round two
+# 📚 Bookkeeping | Money in and out for a small business, by kind and month.
++ Day date; Way: In, Out; Amount number; Kind: Sales, Tools, Travel, Office, Tax; Receipt files; With the accountant check
+> table last Day; dash Kind / Amount; board Kind; No receipt yet: table where With the accountant = no
+- Invoice 14 paid; -3; In; 1200; Sales
+- Software, one year; -9; Out; 180; Tools; ; y
+- Train to a client; -12; Out; 46; Travel
+# 🏪 Small shop stock | What is on the shelf, what it cost and when to order again.
++ Code text; On the shelf number; Order at number; To do = if({On the shelf} > {Order at}, "Fine", "Order"); Cost number; Price number; Earns = {Price} - {Cost}; Supplier; Photo files
+> table; gallery; bar On the shelf
+- Beeswax candle; C-01; 24; 10; 4; 9; Bee Yard
+- Linen tea towel; T-07; 6; 8; 5; 12; Old Loom
+- Wooden spoon; S-03; 31; 10; 3; 8; Old Loom
+# 📦 Online orders | Orders from paid to posted, with tracking and returns.
++ Buyer; Status!: Paid, Packed, Posted, Arrived, Sent back; Amount number; Ordered on date; Tracking url; Note for the parcel
+> board Status; To pack: table by Ordered on where Status = Paid; dash Status / Amount
+- 1042; Example buyer; Paid; 27; 0; ; Gift wrap, please
+- 1041; Another buyer; Posted; 14; -2
+- 1040; Third buyer; Arrived; 39; -6
+# 🏭 Suppliers | Who you buy from, terms, contacts and how reliable they are.
++ Sells; Contact; Email email; Phone phone; Days to deliver number; Reliable stars; Pay within; Price list files
+> table; bar Days to deliver; board Sells
+- Bee Yard; Wax and candles; Ms Example; bees@example.com; ; 5; 5; 14 days
+- Old Loom; Linen; Mr Sample; ; ; 12; 3; 30 days
+# 🧴 Product launch plan | A new product from sketch to first sale. [blocks]
+@ 📋 Steps
++ Part: Make, Price, Tell, Sell; Status!: To do, Doing, Done; Start date; End date; Who
+> timeline Start / End; board Status; board Part
+- Three samples; Make; Done; -20; -6; Me
+- Ask ten customers; Price; Doing; -5; 4; Jo
+- Photos; Tell; To do; 5; 9; Sam
+- First market day; Sell; To do; 18; 18; Everyone
+
+## Price
+| | |
+| --- | --- |
+| Costs to make |  |
+| Shop price |  |
+| Left for us |  |
+## What we say in one line
+# 🤝 Contacts and network | People you met, where, and when to say hello again.
++ Works at; Met at; Knows about+: Design, Money, Law, Press, Tech; Last talk date; Say hello on date; Email email; Page url
+> Say hello: table by Say hello on; board Knows about; list
+- Example contact; Example Bank; Trade fair; Money; -40; 10; contact@example.com
+- Another contact; Local paper; Ben's party; Press; -90; 3
+~ ## How we met | ## What they care about | ## I could help with | ## They could help with
+# 📊 Business dashboard | Sales, costs and what is left, week by week.
++ Week date; Sales number; Costs number; Left = {Sales} - {Costs}; New customers number; Happened
+> table last Week; line Week / Sales; line Week / Left; bar Week / New customers
+- This week; 0; 1840; 920; 6; New candle sold out
+- Last week; -7; 1510; 870; 4
+- Two weeks ago; -14; 1220; 1100; 3; Bought a printer
+# 📑 Contract overview | What you signed, with whom, when it ends and how to leave.
++ With; Kind: Client, Rent, Supplier, Insurance, Loan; Starts date; Ends date; Tell them by date; Each month number; Signed copy files
+> table by Ends; calendar Tell them by; timeline Starts / Ends; bar Kind / Each month
+- Studio rent; Example Property; Rent; -300; 65; 5; 420
+- Yearly care; Town library; Client; -100; 265; 235; 80
+# ⭐ Customer reviews | Kind words, complaints and what you did about them.
++ From; Stars stars; Came from: Website, Email, In person, Map; Day date; Answered check; May we quote it check
+> table last Day; To answer: table where Answered = no; board Came from; avg Came from / Stars
+- “Smells like my grandmother's house.”; Example buyer; 5; Website; -3; y; y
+- “Lovely, but came late.”; Another buyer; 3; Email; -1; n
+# 🏷️ Pricing calculator | Materials, hours and overheads, and the price that comes out.
++ Materials number; Hours number; My hour costs number; Extras number; Costs me = {Materials} + {Hours} * {My hour costs} + {Extras}; I ask number; Left over = {I ask} - ({Materials} + {Hours} * {My hour costs} + {Extras})
+> table; bar I ask
+- Candle, small; 2.5; 0.1; 25; 0.5; 9
+- Candle, large; 6; 0.2; 25; 1; 19
+- Workshop, per person; 12; 0.5; 25; 4; 45
+# 🗓️ Appointment book | Customers, times and what they are coming for.
++ When time; For: First visit, Repair, Fitting, Pick-up; Phone phone; Minutes number; Status!: Asked, Booked, Came, Did not come; Price number
+> calendar When; table by When; board Status; form
+- Example customer; 1 10:00; First visit; ; 30; Booked; 0
+- Another customer; 1 11:00; Fitting; ; 45; Booked; 60
+- Third customer; -1 15:00; Pick-up; ; 10; Came; 85
+# 🎪 Market stall day | What to pack, prices to chalk up and what sold.
+## In the van
+[] Table, cloth, clips
+[] Change, 80 in small coins
+[] Card reader, charged
+[] Bags and paper
+[] Price signs
+[] Flask of tea
+@ 🧺 Sold today
++ Brought number; Took home number; Sold = {Brought} - {Took home}; Price number; Came in = ({Brought} - {Took home}) * {Price}
+> table; bar Brought
+- Candles; 40; 12; 9
+- Tea towels; 20; 14; 12
+
+## Heard at the stall
+-
+## Next time
+-
+# 🧑‍🎨 Portfolio | Your best work with pictures, your part in it and what came of it. [paper]
++ Client; Year plain; Kind: Print, Web, Photo, Writing, Space; My part; Pictures files; Page url; Show it check
+> gallery; board Kind; To show: table where Show it = yes
+- 📚 Library signs; Town library; 2026; Space; Design and drawing; ; ; y
+- 🍯 Honey labels; Bee Yard; 2025; Print; Everything; ; ; y
+~ ## The problem | ## What I did | ## What came of it | ## In their words | >
+# 🏁 Starting a business | The first ninety days: papers, bank, prices and a first customer.
+@ 🏁 Steps
++ When: First 30 days, By day 60, By day 90; Kind: Papers, Money, Product, Customers; Done check; Costs number; Help from
+> board When; board Kind; To do: table where Done = no; bar Kind / Costs
+- Choose a name nobody has; First 30 days; Papers; y; 0
+- Register the business; First 30 days; Papers; n; 50
+- Own bank account; First 30 days; Money
+- First three prices; By day 60; Product
+- Ten people who might buy; By day 60; Customers
+- First paid invoice; By day 90; Customers
+
+## My reason for doing this
+## I stop if
+# 🪧 Client welcome pack | What happens now, who to call and how we work together.
+!! 👋 Lovely to work with you. Here is how it goes from here.
+## Next steps
+1. You send us your texts and pictures
+2. We show you a first version
+3. You tell us what you think
+4. We finish it
+## How to reach us
+- Quick question:
+- Something urgent:
+- We answer within:
+## We need from you
+[]
+[]
+## Changes
+Two rounds are included. After that, we tell you the price first.
+## Paying
+Half at the start, half at the end.
+# 🔁 Client check-out | Finish a job well: files, invoice, a thank-you and a good word.
+[] Final files sent
+[] Passwords changed or handed over
+[] Last invoice sent
+[] Asked for a few kind words
+[] Asked who else might need us
+[] Pictures for the portfolio
+[] Note to say hello in three months
+## What went well
+-
+## What I would charge next time
+# 🧑‍🔧 Field jobs | Visits to customers with address, parts, photos and a signature.
++ When time; Address place; Status!: Booked, On the way, Done, Come back; Phone phone; Problem; Parts used; Hours number; Photo files; To invoice number
+> table by When; map Address; board Status; calendar When
+- Boiler, third floor; 1 09:00; ; Booked; ; No hot water
+- Kitchen tap; 1 13:30; ; Booked; ; Drips
+- Radiator; -1 10:00; ; Done; ; Cold at the top; Valve; 1.5; ; 95

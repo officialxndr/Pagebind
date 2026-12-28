@@ -1,0 +1,296 @@
+Family and children
+# 👨‍👩‍👧 Family command centre | This week, who needs a lift, and what is on the fridge door. [hills]
+@ 📅 This week
++ When time; Who+: Mum, Dad, Mia, Tom, Everyone; Lift needed check; Where
+> calendar When; Lifts: table by When where Lift needed = yes; table by When
+- Swimming; 1 16:30; Mia; y; Pool
+- Dentist; 2 09:00; Tom; y; High Street
+- Pancake night; 4 18:00; Everyone; n; Home
+
+<<
+## 📌 Please remember
+-
+-
+||
+## 🍽️ Dinner
+- Mon:
+- Tue:
+- Wed:
+- Thu:
+- Fri:
+>>
+## 📞 Numbers
+| Who | Phone |
+| --- | --- |
+| School |  |
+| Doctor |  |
+| Grandma |  |
+# 👶 Baby log | Feeds, sleep and nappies, for tired people who forget which side.
++ When time; What: Feed, Sleep, Nappy, Medicine, Bath; Minutes number; Side: Left, Right, Bottle; Notes
+> table last When; board What; calendar When
+- Morning feed; 0 05:40; Feed; 20; Left
+- Nap; 0 08:10; Sleep; 55
+- Nappy; 0 09:15; Nappy; ; ; All good
+# 🍼 Baby's first year | First smile, first tooth, first word, with pictures.
++ Happened on date; Age in weeks number; Kind: Smile, Move, Eat, Say, Go; Who was there; Photo files
+> gallery; table by Happened on; board Kind
+- 😊 First real smile; -200; 6; Smile; Dad
+- 🥕 First carrot; -90; 22; Eat; Everyone, and the floor
+- 🚶 First steps; -5; 48; Move; Grandma
+# 🧒 Chores for children | Small jobs with stars, and a treat to save for.
++ Who: Mia, Tom; Stars number; Day: Mon, Tue, Wed, Thu, Fri, Weekend; Done check
+> board Who; board Day; bar Who / Stars; Still to do: table where Done = no
+- 🧸 Toys in the box; Tom; 1; Mon; y
+- 🍽️ Set the table; Mia; 1; Mon
+- 🐟 Feed the fish; Mia; 1; Wed
+- 🚗 Help wash the car; Tom; 3; Weekend
+# 🎂 Birthday party for a child | Guests, games, cake and party bags without tears.
+| | |
+| --- | --- |
+| Turning |  |
+| Theme |  |
+| From and to |  |
+@ 🎈 Guests
++ Coming: Asked, Yes, No; Cannot eat; Parent's phone phone; Bag packed check
+> board Coming; table
+- Example friend; Yes; Nuts
+- Another friend; Asked
+
+## The plan
+| Time | What |
+| --- | --- |
+| 14:00 | Hello, coats, a drawing table |
+| 14:20 | Musical statues |
+| 14:40 | Treasure hunt |
+| 15:15 | Cake |
+| 15:40 | Run about outside |
+| 16:00 | Party bags, goodbye |
+## If it rains
+-
+# 🏫 School life | Homework, kit, letters and dates for each child.
++ Child: Mia, Tom; Kind: Homework, Bring, Letter, Test, Date; For day date; Done check; Subject; Paper files
+> board Child; Next: table by For day where Done = no; calendar For day; board Kind
+- Reading, ten pages; Mia; Homework; 1; n; English
+- PE kit; Tom; Bring; 1; n
+- Trip letter to sign; Tom; Letter; 3; n
+- Spelling test; Mia; Test; 4; n; English
+# 👕 Clothes sizes | What fits, what is too small and what to look for in the sales.
++ Who; Kind: Tops, Trousers, Shoes, Coats, Nightwear; Size; Fits until about date; Enough: Plenty, Just enough, Need more
+> board Enough; board Who; table by Fits until about
+- Mia's shoes; Mia; Shoes; 32; 60; Need more
+- Tom's jumpers; Tom; Tops; 110; 120; Plenty
+# 📏 Growing up chart | Height and weight over the years, with a line that only goes up.
++ Child: Mia, Tom; Measured on date; Height number; Weight number; Shoe size number; Photo files
+> table last Measured on; line Measured on / Height; board Child
+- Mia, now; Mia; -3; 128; 26; 32
+- Mia, in spring; Mia; -200; 124; 24.5; 31
+- Tom, now; Tom; -3; 108; 18; 28
+# 🌳 Family tree | Names, dates and stories, before they are forgotten. [forest]
++ Born; Died; Where; Side: Mum's side, Dad's side, Us; Child of; Married to; Photo files
+> gallery; board Side; table
+- 👵 Example grandmother; 1938; ; Little Sample; Mum's side
+- 👴 Example grandfather; 1935; 2011; Port Example; Mum's side; ; Example grandmother
+- 👩 Example mother; 1964; ; ; Mum's side; Example grandmother
+~ ## Stories | ## Work | ## What people say about them | ## Papers and photos | - | ## Who told me this
+# 🧑‍🍼 Babysitter notes | Bedtime, snacks, numbers and the song that works.
+**We are at:**  **Home by:**
+## Phones
+| Who | Phone |
+| --- | --- |
+| Us |  |
+| Next door |  |
+| Doctor |  |
+In an emergency, call the emergency number first, then us.
+## The evening
+| Time | What |
+| --- | --- |
+| 18:00 | Dinner is in the fridge |
+| 18:45 | Bath, or a good wash |
+| 19:15 | Two stories, not five |
+| 19:30 | Light off, door a bit open |
+## Good to know
+- Allergic to:
+- The cuddly toy is called:
+- The song that always works:
+- Allowed: one biscuit. They will say three.
+## For you
+Tea, snacks and Wi-Fi are here:
+# 📚 Bedtime books | Which books you read, who liked them and which ones again and again.
++ By; Age: 0 to 2, 3 to 5, 6 to 8, 9 and up; Liked by+: Mia, Tom, Me; Times read number; From: Ours, Library, Borrowed; Back by date; Cover files
+> gallery; bar Times read; board From; Library books: table by Back by where From = Library
+- 🐻 The bear who could not sleep; Example Author; 3 to 5; Tom+Me; 24; Ours
+- 🐙 An octopus in the bath; Sample Writer; 3 to 5; Tom; 3; Library; 9
+- 🔦 The secret lighthouse; Example Author; 6 to 8; Mia; 1; Ours
+# 🎨 Rainy day ideas | Things to do with children when it pours, by mess and by minutes.
++ Age: Small, Middle, Big; Minutes number; Mess: None, Some, Oh dear; Need; Loved it check
+> board Mess; Quick: table by Minutes where Minutes < 31; board Age
+- Den under the table; Small; 60; Some; Blankets, pegs; y
+- Shadow animals; Small; 15; None; A torch
+- Make salt dough; Middle; 45; Oh dear; Flour, salt, water; y
+- Write a menu and run a café; Middle; 40; Some; Paper, snacks
+- Draw a map of the house; Big; 30; None; Paper
+# 💬 Things they said | The funny and clever lines, with date and age.
++ Who: Mia, Tom; Said on date; Age; Where; Funny stars
+> list; board Who; table last Said on
+- “When I was old, I had a beard.”; Tom; -4; 4; Bath; 5
+- “The moon is following us because it likes our car.”; Mia; -300; 5; Motorway; 5
+- “I'm not tired, my eyes are just resting.”; Tom; -20; 4; Sofa; 4
+# 👵 Questions for grandparents | Ask now. Record the answers. You will be glad.
++ About: Childhood, Love, Work, Family, Advice; Asked check; Who; Recording files
+> board About; Still to ask: table where Asked = no
+- What did your street look like when you were small?; Childhood
+- What did you get into trouble for?; Childhood
+- How did you two meet?; Love
+- What was your first pay, and what did you buy?; Work
+- Who was the funniest person in the family?; Family
+- What would you do again exactly the same?; Advice
+~ ## What they said | ## Exact words worth keeping | >
+# 🤝 Co-parenting calendar | Days, handovers, costs and messages about the children, kept calm.
+@ 📅 Where they are
++ When dates; With: Mum, Dad, Grandparents; Handover; Bring
+> calendar When; timeline When; table by When
+- Weekend; 4..6; Dad; Friday, 17:00, school gate; Swimming bag
+- School week; 7..11; Mum; Sunday, 18:00
+
+@ 💸 Shared costs
++ Paid by: Mum, Dad; Amount number; Day date; Settled check; Receipt files
+> table last Day; bar Paid by / Amount; Open: table where Settled = no
+- Winter boots; Mum; 48; -6
+- Football club; Dad; 90; -20; y
+
+## We agreed
+- Bedtime on school days:
+- Screens:
+- New people are introduced:
+## For the other one to know
+-
+# 🗳️ Family meeting | Ten minutes on Sunday: thanks, worries, plans and who chooses the film.
+## 👏 Thank you to
+-
+## 😕 Something that bothered me
+-
+## 📅 Next week
+-
+## 🛠️ We will try
+[]
+## 🎬 Film or game chosen by
+## Rules
+- One person talks at a time
+- The youngest starts
+- It ends with something sweet
+# 🎁 Presents for everyone | Ideas all year round, so December is easy.
++ For; Occasion: Birthday, Christmas, Just because; Status!: Idea, Bought, Given; Price number; Link url; Said on date; Picture files
+> board For; board Status; bar For / Price; gallery
+- Binoculars; Grandpa; Birthday; Idea; 45; ; -30
+- Good scissors; Mum; Christmas; Bought; 18; ; -70
+- Book about whales; Mia; Just because; Idea; 12
+# 📵 Family media rules | Agree on screens together, and write it down so nobody argues.
+## We agree
+- No screens at the table, and that goes for grown-ups too
+- Phones sleep in the kitchen
+-
+## How long?
+| Who | School days | Weekend |
+| --- | --- | --- |
+| Mia |  |  |
+| Tom |  |  |
+| Grown-ups |  |  |
+## Before a new game or app
+[] We look at it together
+[] No real name, no school, no photo of the house
+[] No buying without asking
+## If something feels wrong
+Show us. You will not be in trouble.
+## Signed
+# 🧳 Sleepover list | What to pack, who to call and the brave plan for homesickness.
+[] Pyjamas
+[] Toothbrush
+[] Cuddly toy, hidden if needed
+[] Clothes for tomorrow
+[] Sleeping bag or pillow
+[] Medicine, and a note about it
+[] Something small for the hosts
+## For the parents there
+- Cannot eat:
+- Sleeps with a light on: yes / no
+- Our phone:
+## If I feel homesick
+1. Tell a grown-up
+2. Call home and say good night
+3. It is fine to come home. Really.
+# 🏕️ Summer holidays plan | Six weeks, camps, grandparents and days with nothing on purpose. [sea]
++ When dates; Kind: Camp, Family, Trip, Nothing on purpose; Who+: Mia, Tom, Both; Status!: Idea, Asked, Booked; Cost number; Work days we need off number
+> timeline When; calendar When; board Status; bar Kind / Cost
+- Swimming camp; 100..104; Camp; Mia; Booked; 120; 0
+- With Grandma; 107..113; Family; Both; Asked; 0; 0
+- By the sea; 114..124; Trip; Both; Booked; 780; 8
+- Nothing at all; 125..131; Nothing on purpose; Both; Idea; 0; 5
+# 🧠 Meltdown map | What sets it off, what it looks like and what helps your child.
+## Before it starts
+What often sets it off:
+- Hungry, tired, too loud
+-
+First signs:
+-
+<<
+## Helps
+- A quiet corner
+- A drink of water
+- Sitting close, saying little
+-
+||
+## Makes it worse
+- Questions
+- “Calm down!”
+-
+>>
+## Afterwards
+- A hug, if they want one
+- Talk about it later, not now
+@ 📓 What happened
++ When time; Before it; Minutes number; What helped
+> table last When; bar Minutes
+- After the birthday party; -3 17:30; Too many people, no dinner; 20; Dark room, toast
+# 📮 Holiday cards list | Addresses, who sent one last year and who still needs one.
++ Address place; Sent us one check; Written check; Posted check; New this year
+> table; To write: table where Written = no; map Address
+- Aunt May; ; y; n; n; Moved to a flat
+- The neighbours from before; ; n; n; n
+- Grandma's friend Ida; ; y; y; n
+# 🪪 Family papers | Who has which papers, where they are and when they run out.
++ Whose; Kind: Birth, Passport, Marriage, Insurance, School, Will; Kept in; Runs out date; Copy files
+> board Whose; board Kind; table by Runs out
+- Mia's birth certificate; Mia; Birth; Blue folder
+- Tom's passport; Tom; Passport; Blue folder; 220
+- Our marriage certificate; Us; Marriage; Fire-proof box
+# 👼 Getting ready for a baby | Room, papers, bag and people, month by month.
++ When: Months 4 to 6, Month 7, Month 8, Last weeks, After the birth; Kind: Papers, Room, Clothes, People, Me; Done check; Who person
+> board When; board Kind; To do: table where Done = no
+- Tell work; Months 4 to 6; Papers; y
+- Find a midwife for afterwards; Months 4 to 6; People
+- Paint the room and air it well; Month 7; Room
+- Wash the tiny clothes; Month 8; Clothes
+- Pack the hospital bag; Month 8; Me
+- Freeze ten dinners; Last weeks; Me
+- Register the birth; After the birth; Papers
+# 🕯️ In loving memory | A page for someone you miss: stories, photos, songs and sayings. [dusk]
+## Their name
+From   to
+> Something they always said
+## Stories
+Ask everyone for one.
+-
+-
+<<
+## They loved
+-
+||
+## They could not stand
+-
+>>
+## Songs
+-
+## What I learned from them
+## Days to remember them
+- Birthday:
+- On that day, we:

@@ -1,0 +1,213 @@
+Hobbies, games and collections
+# 🎬 Films and series | What to watch, where, with whom and how good it was.
++ Status!: To watch, Watching, Seen; Kind: Film, Series, Documentary; Where on; Length, minutes number; Stars stars; Seen on date; With; Poster files
+> board Status; gallery; table last Stars; Short ones: table by Length, minutes where Length, minutes < 100
+- A film about a lighthouse; To watch; Film; ; 94
+- The long bake-off; Watching; Series
+- Penguins, mostly; Seen; Documentary; ; 82; 5; -6; Mia
+# 🎮 Games backlog | Games you own, are playing and have finished, with hours.
++ Status!: To play, Playing, Finished, Gave up; On: PC, Console, Handheld, Phone; Kind: Puzzle, Adventure, Racing, Building, Role-play; Hours number; Stars stars; Price number; Cover files
+> board Status; gallery; bar Kind / Hours; board On
+- 🏰 Example castle builder; Playing; PC; Building; 34; 4; 20
+- 🧩 Sample puzzles; Finished; Handheld; Puzzle; 9; 5; 12
+- 🐉 The very long dragon game; To play; Console; Role-play; 0; ; 45
+# 🎲 Board game shelf | Which game for four people and forty minutes? Find out here.
++ From, players number; To, players number; Minutes number; Kind: Party, Strategy, Cards, Together, Children; Stars stars; Last played date; Lent to; Box files
+> gallery; Quick ones: table by Minutes where Minutes < 46; board Kind; Not played lately: table by Last played
+- 🚂 Example railways; 2; 5; 60; Strategy; 5; -20
+- 🃏 Sample tricks; 3; 6; 20; Cards; 4; -3
+- 🏝️ Island rescue; 2; 4; 45; Together; 4; -100
+# 🏆 Game night scores | Who won what, and who should really stop choosing the game.
++ Day date; Game; Winner: Ana, Ben, Cleo, Dan; Points number; Snacks stars; Argument check
+> table last Day; share Winner; bar Winner / Points; calendar Day
+- Friday, round one; -3; Example railways; Ana; 112; 4
+- Friday, round two; -3; Sample tricks; Cleo; 45; 4; y
+- Last month; -31; Island rescue; Ben; 80; 2
+# 🐉 Role-playing campaign | Sessions, people, places and loose threads for a game master. [dusk]
+@ 📜 Sessions
++ Number number; Played on date; Status!: Preparing, Played; Who was there
+> table last Number; board Status
+- The bell under the lake; 4; 5; Preparing
+- A wedding with wolves; 3; -16; Played; Everyone
+
+@ 🧙 People and monsters
++ Is: Friend, Enemy, Unsure, Dead; Where; Wants; Voice; Picture files
+> gallery; board Is
+- 🧓 Old Marn; Unsure; Ferry; His name back; Slow, whispers
+- 🧛 The Count of Nothing; Enemy; Tower; Every bell; Very polite
+
+@ 🧵 Loose threads
++ State!: Hidden, Known, Solved; Started in session number; Leads to
+> board State; table
+- Who rings the bell at night?; Known; 2; The lake
+- The map is a mirror image; Hidden; 3; The tower
+~ ## What is really going on | ## What the players think
+
+## House rules
+-
+# 🧝 Character sheet for role-playing | Numbers, gear, spells and a past, for any system.
+<<
+## Who
+- Name:
+- People and class:
+- Level:
+- Player:
+||
+## Numbers
+| | |
+| --- | --- |
+| Strength |  |
+| Speed |  |
+| Toughness |  |
+| Wits |  |
+| Wisdom |  |
+| Charm |  |
+||
+## In a fight
+- Life:
+- Armour:
+- First to act:
+>>
+## Can do
+-
+@ 🎒 Bag
++ Kind: Weapon, Armour, Magic, Food, Junk; How many number; Weight number; Does
+> table; board Kind
+- Rope, 15 metres; Junk; 1; 5; Saves lives
+- Healing drink; Magic; 2; 0.5; Tastes awful
+
+## Where I come from
+## What I would never do
+## Who I owe
+# 🃏 Trading card collection | Cards, what they are worth and what you would swap.
++ Set; Number text; Condition: Mint, Good, Played; How many number; Worth number; Together = {How many} * {Worth}; Swap check; Picture files
+> gallery; table last Worth; To swap: table where Swap = yes; board Condition
+- 🔥 Example fire lizard; First set; 4/102; Good; 1; 60
+- 💧 Sample turtle; First set; 7/102; Played; 3; 4; y
+# 🪙 Coin and stamp collection | Year, country, condition and the ones you still need.
++ Kind: Coin, Stamp, Note; Country; Year plain; Condition: Perfect, Good, Worn; Worth number; State!: Wanted, Have it; Got from; Picture files
+> gallery; board State; board Country; bar Country / Worth
+- 🪙 Silver crown; Coin; Austria; 1955; Good; 18; Have it; Grandpa
+- ✉️ Red ship stamp; Stamp; Norway; 1938; Worn; 3; Have it
+- 🪙 Two-pence, wrong colour; Coin; Britain; 1983; Perfect; 500; Wanted
+# 💿 Vinyl collection | Records, pressings and which ones deserve a proper listen.
++ By; Year plain; Style: Jazz, Rock, Soul, Classical, Electronic; Condition stars; Paid number; Heard on date; Sleeve files; Lent to
+> gallery; board Style; Not heard lately: table by Heard on; bar Style / Paid
+- 🎷 Example quartet, live; Example Quartet; 1961; Jazz; 4; 22; -3
+- 🎸 Garage noise; Sample Band; 1977; Rock; 3; 9; -120
+# 🧶 Knitting and crochet | Projects, yarn, needles and the row you stopped at.
++ State!: Want to, On the needles, Finished, Unpicked; For; Yarn; Needles, mm number; Row number; Rows in all number; Done bar = round({Row} / {Rows in all} * 100); Pattern url; Photo files
+> board State; gallery; table
+- 🧣 Long green scarf; On the needles; Me; Merino, 4 balls; 5; 84; 240
+- 🧤 Mittens with foxes; Want to; Mia; Leftovers; 3
+- 🧦 First socks; Finished; Ben; Sock yarn; 2.5; 160; 160
+# 🧵 Sewing projects | Patterns, fabric, sizes and changes you made.
++ State!: Idea, Cut out, Sewing, Finished; For; Size; Fabric, m number; Cost number; Changed; Pattern files; Photo files
+> board State; gallery; bar Cost
+- 👗 Summer dress; Cut out; Me; M; 2.4; 28; 3 cm longer
+- 🎒 Bag from old jeans; Idea; Tom; ; 0; 4
+- 🪟 Kitchen curtains; Finished; ; ; 3; 35
+~ ## You need | - [ ] | ## Order of work | 1.  | ## Next time I would | -
+# 🪵 Woodworking projects | Cutting lists, drawings, wood and hours at the bench.
++ State!: Idea, Drawn, Building, Oiled; Wood; Hours number; Cost number; Drawing files; Photo files; Hard stars
+> board State; gallery; bar Hours; bar Wood / Cost
+- 🪑 Three-legged stool; Building; Ash; 9; 30; ; ; 3
+- 🐦 Nest box; Oiled; Larch; 3; 8; ; ; 1
+- 📚 Shelf without screws; Idea; Oak; ; 90; ; ; 4
+~ ## Cutting list | - 2 × 40 cm | ## Steps | 1.  | ## Mistakes, for next time | -
+# 🧱 Building bricks | Sets, pieces, what is built and what is missing.
++ Set number text; Pieces number; State!: In the box, Building, Built, In pieces; Year plain; Paid number; Missing; Photo files
+> gallery; board State; bar Pieces; table
+- 🚒 Example fire station; 0001; 766; Built; 2024; 70
+- 🚀 Sample moon rocket; 0002; 1969; Building; 2025; 110; One grey tile
+- 🏠 Old summer house; 0003; 420; In pieces; 1998; 12; Two windows
+# 🚂 Model railway | Track plan, engines and jobs on a layout that is never done.
+@ 🚂 Engines and wagons
++ Kind: Engine, Coach, Goods wagon; Era; Runs: Well, Sometimes, Not; Serviced date; Paid number; Photo files
+> gallery; board Runs; table by Serviced
+- 🚂 Small black engine; Engine; III; Well; -60; 95
+- 🚃 Green coach; Coach; III; Well; ; 28
+
+@ 🛠️ Jobs
++ Status!: To do, Doing, Done; Where: Station, Village, Hills, Under the table
+> board Status; board Where
+- Street lamps; Doing; Village
+- Point that sticks; To do; Station
+- More sheep; To do; Hills
+
+## Track plan
+Size, curves, gauge:
+# ♟️ Chess journal | Games, openings and the moment it went wrong.
++ Day date; Against; Colour: White, Black; Result: Won, Drew, Lost; Opening; My rating number; Turning point; Game url
+> table last Day; share Result; line Day / My rating; board Opening
+- Sunday, online; -1; Example player; White; Won; Italian; 1184; They forgot the back rank
+- Club night; -5; Sam; Black; Lost; Caro-Kann; 1172; Took the poisoned pawn
+- Train game; -9; Phone; White; Drew; Italian; 1175
+~ ## Moves | 1.  | ## What I was thinking | ## What was better
+# 🧩 Puzzle log | Jigsaws by pieces, picture and patience.
++ Pieces number; State!: To do, On the table, Finished; Hours number; Finished on date; Hard stars; Missing pieces number; From: Ours, Library, Swap; Photo files
+> gallery; board State; bar Pieces; table
+- 🎈 Hot-air balloons; 1000; On the table; 6; ; 3
+- 🌊 Nothing but sea; 1500; To do; ; ; 5; ; Swap
+- 🍩 Doughnuts; 500; Finished; 3; -20; 2; 1; Library
+# 📻 Radio and signals | Stations you heard, from how far, on which frequency.
++ When time; Frequency number; Station; Country; Km away number; Signal stars; Aerial; Recording files
+> table last When; bar Country / Km away; calendar When
+- Late-night waltzes; -2 23:10; 6.07; Example Radio; Canada; 5600; 3; Long wire
+- Numbers, only numbers; -9 01:30; 4.63; ?; Unknown; ; 2; Long wire
+# 🚁 Drone flights | Where you flew, battery, rules you checked and the best shots.
++ When time; Where place; Minutes number; Battery: 1, 2, 3; Wind; Allowed here check; Went: Fine, Close call, Crash; Videos files
+> table last When; map Where; gallery; bar Battery / Minutes
+- Over the quarry; -4 17:20; ; 18; 1; Light; y; Fine
+- Autumn trees; -30 08:15; ; 14; 2; Gusty; y; Close call
+# 🖨️ 3D print log | Models, material, time, settings and why it came loose at 90%.
++ State!: To print, Printing, Good, Failed; Material: PLA, PETG, TPU, Resin; Hours number; Grams number; Layer, mm number; Model url; Went wrong; Photo files
+> board State; gallery; bar Material / Grams; table
+- 🪝 Hook for the hall; Good; PETG; 2.5; 31; 0.2
+- 🐙 Bendy octopus; Failed; PLA; 5; 48; 0.2; ; Came loose at 90%
+- 🔋 Box for batteries; To print; PLA; 4; 60; 0.28
+# 🔧 Electronics workbench | Parts in drawers, projects on the bench and what each wire does.
+@ 🔧 Projects
++ State!: Idea, On the bench, Works, Sleeping; Board; Cost number; Code url; Photo files; Next step
+> board State; gallery; bar Cost
+- 🌡️ Greenhouse sensor; On the bench; ESP32; 14; ; ; Waterproof box
+- 🔔 Doorbell that whistles; Works; ATtiny; 6
+
+@ 🗄️ Parts
++ Drawer; Left number; Order at number; Kind: Resistor, Sensor, Board, Cable, Other; Sheet url
+> table by Drawer; board Kind; bar Left
+- 10k resistors; A1; 84; 20; Resistor
+- Temperature sensors; B3; 3; 2; Sensor
+- Dupont wires; C1; 12; 20; Cable
+# 🎩 Magic tricks | Tricks, props, patter and who has already seen them.
++ How well!: Reading about it, Practising, Ready to show; Kind: Cards, Coins, Mind, Rope; Minutes number; Needs; Shown to; Video files; Secret kept check
+> board How well; board Kind; table
+- The card that comes back up; Ready to show; Cards; 3; Any deck; Mia, Tom; ; y
+- Coin through the table; Practising; Coins; 2; A coin, a table, nerves
+~ ## What they see | ## What I do | ## What I say | ## Goes wrong when
+# 🧪 Kitchen science | Experiments at home, with what you need and what blew up. [blocks]
++ Kind: Bubbles, Colours, Plants, Electricity, Sticky; Minutes number; Grown-up needed check; Mess stars; Status!: To try, Did it; Wow stars; Photo files
+> gallery; board Status; board Kind; Clean ones: table by Mess
+- 🌋 Volcano with vinegar; Bubbles; 15; n; 4; Did it; 5
+- 🌈 Rainbow in a glass; Colours; 20; n; 1; To try
+- 🍋 Lemon battery; Electricity; 30; y; 2; To try
+~ ## You need | - [ ] | ## What I think will happen | ## What to do | 1.  | ## What happened, and why
+# 🧭 Geocaching log | Caches found, given up on and hidden by you.
++ Found on date; Where place; Kind: Normal, Puzzle, Many stops, Tiny; Hard stars; State!: To find, Not found, Found; Took; Left behind; Link url
+> board State; map Where; table last Found on; board Kind
+- Under the third bridge; -4; ; Normal; 2; Found; Marble; Toy frog
+- The impossible bolt; -4; ; Tiny; 5; Not found
+- Seven church doors; ; ; Many stops; 3; To find
+# 🖍️ Craft supplies | Paper, paint, beads and ribbons, so you stop buying glue.
++ Kind: Paper, Paint, Yarn, Beads, Tools, Glue; Where; Left: Plenty, Some, Nearly gone; Colour; Bought at; Photo files
+> board Kind; Buy: table where Left = Nearly gone; board Left; gallery
+- Thick watercolour paper; Paper; Top drawer; Some; White; Art shop
+- Wood glue; Glue; Shed; Nearly gone
+- Glass beads; Beads; Jar 3; Plenty; Blue and green
+# 🌟 Collection of anything | Start here if your collection is too odd for a template.
++ Kind: Small, Medium, Large; Found on date; From; Paid number; Love it stars; State!: Wanted, Have it, Given away; Photo files
+> gallery; board State; table last Found on; dash Kind / Paid
+- 🥄 A spoon from a hotel that closed; Small; -20; Flea market; 2; 5; Have it
+- 🗝️ Key that fits nothing; Small; -200; Found in a wall; 0; 5; Have it
+- 🛎️ Old shop bell; Medium; ; ; 25; 4; Wanted
+~ ## Its story | ## Marks and damage | ## Where I keep it

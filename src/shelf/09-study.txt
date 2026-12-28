@@ -1,0 +1,288 @@
+Studying
+# 🗓️ Class timetable | Your week at school or university, on one page.
+| | Mon | Tue | Wed | Thu | Fri |
+| --- | --- | --- | --- | --- | --- |
+| 9:00 |  |  |  |  |  |
+| 10:00 |  |  |  |  |  |
+| 11:00 |  |  |  |  |  |
+| 13:00 |  |  |  |  |  |
+| 14:00 |  |  |  |  |  |
+| 15:00 |  |  |  |  |  |
+## Rooms and teachers
+| Subject | Teacher | Room |
+| --- | --- | --- |
+|  |  |  |
+## Bring on
+- Monday:
+- Wednesday:
+# 📖 Exam revision plan | Topics, how sure you feel and how often you have been over them.
++ Subject: Maths, Biology, History, English; Exam date; How sure stars; Times revised number; Next revision date
+> Weakest first: table by How sure; calendar Next revision; board Subject; avg Subject / How sure
+- Photosynthesis; Biology; 24; 2; 1; 1
+- Fractions and powers; Maths; 30; 4; 3; 6
+- The industrial revolution; History; 27; 1; 0; 0
+# 🃏 Flashcards | Questions on the front, answers inside, and boxes for how well you know them.
++ Box: New, Learning, Nearly, Know it; Subject: Languages, Science, History; Answer; Last seen date
+> board Box; list; To learn: table by Last seen where Box = Learning
+- What is the capital of Australia?; Nearly; History; Canberra; -2
+- How do you say “thank you” in Japanese?; Learning; Languages; Arigatō; -1
+- What does DNA stand for?; New; Science; Deoxyribonucleic acid
+# 📝 Lecture notes | Cues on the left, notes on the right and a summary below.
+| | |
+| --- | --- |
+| Course |  |
+| Date |  |
+| Topic |  |
+<<
+## Cues and questions
+-
+-
+||
+## Notes
+-
+-
+>>
+## In three sentences
+## Look up later
+[]
+# 🧪 Lab report | From question to conclusion, in the order teachers like.
+## Question
+## What I expect, and why
+## Materials
+-
+## Method
+1.
+2.
+## Results
+| Try | Measured | Notes |
+| --- | --- | --- |
+| 1 |  |  |
+| 2 |  |  |
+| 3 |  |  |
+| Average |  |  |
+## What the results mean
+## What could have gone wrong
+-
+## Conclusion
+# 📜 Essay planner | Question, argument, evidence, and a paragraph plan that writes half the essay.
+## The question
+In my own words:
+## My answer in one sentence
+## Evidence
+| Point | Evidence | Where from |
+| --- | --- | --- |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+## Plan
+?? Introduction :: The question, why it matters, my answer.
+?? Paragraph one :: Point, evidence, what it shows.
+?? Paragraph two :: Point, evidence, what it shows.
+?? The other side :: What someone would say against it, and my reply.
+?? Conclusion :: So what?
+## Before handing in
+[] Read it out loud
+[] Check every source
+[] Count the words
+# 🎓 Dissertation tracker | Chapters, words written, supervisor meetings and deadlines.
+@ 📚 Chapters
++ Stage!: Planning, Drafting, With supervisor, Finished; Words number; Words wanted number; Done bar = round({Words} / {Words wanted} * 100); Due date
+> table; board Stage; bar Words
+- Introduction; Drafting; 900; 1500; 20
+- What others have written; With supervisor; 3100; 3500; 10
+- Method; Planning; 200; 2500; 45
+- Results; Planning; 0; 3000; 80
+
+@ 🗣️ Supervisor meetings
++ When time; Bring; They said; Done since check
+> table by When; calendar When
+- Third meeting; 6 14:00; Chapter two
+- Second meeting; -15 14:00; Outline; Narrow the question; y
+
+## My question
+# 🔬 Research sources | Papers and books with notes, quotes and how useful each one is.
++ Status!: To read, Reading, Read; Written by; Year plain; Theme; Useful stars; Link url; File files
+> board Status; table by Year; board Theme
+- Example paper on city trees; Read; Example and Sample; 2021; City; 4
+- Example book on shade; To read; Example; 2018; Heat
+~ ## In one sentence | ## Main points | - | ## Quotes, with page numbers | > | ## How I can use it | ## What it leaves out
+# 🦜 Language learning | Words, lessons and minutes a day in your new language.
+@ 🗒️ Words
++ Means; How well: New, Getting there, Know it; Topic: Food, Travel, Home, Feelings; Example sentence
+> board How well; list; board Topic
+- la ventana; the window; Getting there; Home; Abre la ventana, por favor.
+- el billete; the ticket; New; Travel; ¿Dónde compro el billete?
+
+@ ⏱️ Practice
++ Day date; Minutes number; What+: Listening, Speaking, Reading, Writing
+> table last Day; line Day / Minutes; bar What / Minutes
+- Podcast on the bus; 0; 20; Listening
+- Coffee with Lucía; -2; 45; Speaking+Listening
+
+## Phrases I keep needing
+-
+# 📐 Formula sheet | The formulas you need, with what every letter means.
+!! ✏️ Write $$ around a formula to have it drawn properly.
+## Geometry
+$$A = \pi r^2$$
+Area of a circle, where r is the radius.
+$$a^2 + b^2 = c^2$$
+Sides of a right-angled triangle.
+## Algebra
+$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+Solves a quadratic equation.
+## Physics
+$$F = m a$$
+Force is mass times acceleration.
+$$v = \frac{s}{t}$$
+Speed is distance over time.
+## Mine
+-
+# 🏫 Choosing a university | Compare courses, places, costs and how each open day felt.
++ Stage!: Looking, Visited, Applied, Offer, Accepted; City place; Course; Cost each year number; Apply by date; Feeling stars; Website url
+> board Stage; map City; table by Apply by; bar Cost each year
+- Example University; Visited; ; Biology; 9000; 60; 4
+- Sample College; Looking; ; Biology and maths; 7500; 45
+~ ## The course | ## The town | ## Where I would live | ## Open day notes | ## Good | - | ## Not so good | -
+# 📮 Application tracker | Universities, scholarships and grants, with papers and deadlines.
++ Status!: To start, Writing, Sent, Yes, No; Kind: University, Scholarship, Exchange; Send by date; Amount number; Needs+: Letter, Grades, Reference, Test; Page url
+> board Status; table by Send by; calendar Send by
+- Example scholarship; Writing; Scholarship; 18; 2000; Letter+Reference
+- Term abroad; To start; Exchange; 40; ; Letter+Grades+Test
+# 🧮 Grade calculator | Marks and what each counts for, so you know what you need.
++ Subject; Mark number; Out of number; Percent percent = round({Mark} / {Out of} * 100); Counts for percent; Points = round({Mark} / {Out of} * {Counts for}, 1); Day date
+> table; avg Subject / Percent; line Day / Percent
+- Test on cells; Biology; 34; 40; 20; -30
+- Lab report; Biology; 17; 20; 30; -12
+- Essay; History; 62; 100; 40; -8
+# 👩‍👩‍👧 Study group | Who explains what, when you meet and what still puzzles you.
+@ 📅 Meetings
++ When time; Where; Topic; Explains it
+> table by When; calendar When
+- First meeting; 2 16:00; Library, room 3; Chapters 1 to 3; Ana
+- Second meeting; 9 16:00; Ben's place; Old exam questions; Everyone
+
+@ ❓ Questions we have
++ Topic; Who knows; Solved check
+> Open: table where Solved = no; form
+- Why is the answer negative?; Chapter 2; Ben?
+- What is the difference between the two theories?; Chapter 3
+
+## Deal
+Phones away for fifty minutes, then ten minutes of nonsense.
+# 📓 Book report | Story, people, themes and what you thought of it.
+| | |
+| --- | --- |
+| Title |  |
+| Written by |  |
+| Pages |  |
+| Finished on |  |
+## What happens
+Beginning:
+Middle:
+End:
+## The people in it
+| Name | Is like | Wants |
+| --- | --- | --- |
+|  |  |  |
+## What it is really about
+## A line I liked
+> 
+## What I thought
+# 🗂️ Course notes | A page for every course, with lessons inside.
+@ 🏫 Courses
++ Teacher; Credits number; Exam date; Colour of folder
+> gallery; table; bar Credits
+- 🧬 Biology 101; Dr Example; 5; 40; Green
+- 📊 Statistics; Prof Sample; 7; 46; Blue
+
+@ 📝 Lessons
++ Course > Courses; Day date; Caught up check
+> table last Day; To catch up: table where Caught up = no
+- Cells and tissues; Biology 101; -7; y
+- Averages; Statistics; -5; y
+- Spread; Statistics; -1; n
+# 🧭 Career ideas | Jobs that sound interesting, and how to find out more.
++ Sounds like me stars; Starts with; Someone who does it; Next step; Tried it: No, Shadowed, Work placement
+> table last Sounds like me; board Tried it
+- Marine biologist; 5; Degree; Aunt's friend; Write an email; No
+- Carpenter; 4; Apprenticeship; Neighbour; Spend a day in the workshop; Shadowed
+- Game designer; 3; Portfolio; ; Finish one tiny game; No
+# 🧑‍🔬 Science fair project | From a question at breakfast to a board people stop at.
+## My question
+Does  change  ?
+## My guess
+## What I change, what I measure, what stays the same
+| Change | Measure | Same |
+| --- | --- | --- |
+|  |  |  |
+## Days
+@ 📋 What I saw
++ Day date; Measured number; What I noticed; Photo files
+> table by Day; line Day / Measured
+- Start; -3; 2; Nothing yet
+- Day three; 0; 5; First green tip
+
+## My board
+[] Title people can read from far away
+[] Question and guess
+[] Photos in order
+[] A chart
+[] What I found out
+# ✍️ Group assignment | Split the work fairly and see who is waiting for whom.
++ Part; Who; Status!: To do, Doing, Ready to check, Done; Due date; File files
+> board Status; board Who; table by Due
+- Find five sources; Research; Ana; Done; -3
+- Write the introduction; Writing; Ben; Doing; 2
+- Make the slides; Slides; Cleo; To do; 6
+- Practise together; Talk; Everyone; To do; 9
+# 🎒 First week at university | Papers, keys, people and where the good coffee is.
+## Before you go
+[] Room or flat confirmed
+[] Student ID photo sent
+[] Bank account
+[] Doctor in the new town
+## Bring
+[] Bedding
+[] One pan, one pot, one good knife
+[] Adapter and long cable
+[] Something from home
+## First week
+[] Timetable copied
+[] Find every room once
+[] Join two clubs, leave one
+[] Library card
+[] Call home
+## People I met
+| Name | From where |
+| --- | --- |
+|  |  |
+# 🧷 Vocabulary by theme | New words in groups, with a picture or a trick to remember them.
++ Means; Theme: Weather, Body, Kitchen, City; Say it like; Trick; Picture files; Known check
+> gallery; board Theme; Still to learn: table where Known = no
+- 🌧️ der Regen; the rain; Weather; RAY-gen; Rain, just said angrily
+- 🥄 der Löffel; the spoon; Kitchen; LURF-el; You laugh with a full spoon
+# 🎧 Podcast and video notes | Learn from what you listen to: main points, times and what to try.
++ Status!: To play, Playing, Finished; Kind: Podcast, Video, Course; Minutes number; Topic; Link url; Worth it stars
+> board Status; table; bar Topic / Minutes
+- How bees decide; To play; Podcast; 42; Nature
+- Drawing hands; Finished; Video; 18; Art; ; 5
+~ ## Points worth keeping | - | ## Moments to go back to | - 00:00 | ## I will try | - [ ]
+# ⏳ Assignment countdown | Each big piece of work cut into weeks, on a timeline.
++ Work; When dates; Status!: Ahead, Now, Done; Hours number
+> timeline When; board Status; bar Work / Hours
+- Choose a topic; Geography project; -10..-5; Done; 2
+- Read and take notes; Geography project; -4..6; Now; 8
+- First draft; Geography project; 7..14; Ahead; 6
+- Make it good; Geography project; 15..20; Ahead; 4
+# 🎹 Practice diary | For any instrument: pieces, bars that go wrong and minutes a day.
++ Day date; Minutes number; Piece; Hard spot; Speed number; Went well stars
+> table last Day; line Day / Minutes; bar Piece / Minutes
+- Scales and sonatina; 0; 30; Sonatina in C; Bars 14 to 18; 72; 3
+- Slowly, hands apart; -1; 25; Sonatina in C; Bars 14 to 18; 60; 4
+# 🏅 Learning goals | What you want to be able to do, and proof that you can.
++ Status!: Want to, Learning, Can do; By date; How I learn it; Proof; Proof file files; Why
+> board Status; table by By
+- Touch-type without looking; Learning; 30; Ten minutes a day; 50 words a minute
+- Give a five-minute talk; Want to; 60; Debate club; I did it at school
+- Swim 50 metres; Can do; -20; Lessons; Badge

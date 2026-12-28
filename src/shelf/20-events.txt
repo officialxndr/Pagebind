@@ -1,0 +1,392 @@
+Events and community
+# 💍 Wedding planner | Guests, jobs, money and the running order for the day. [dusk]
+@ 💌 Guests
++ Side: Ours, Yours, Both; Coming: Asked, Yes, No; Table number; Cannot eat; Bringing someone check; Phone phone; Thanked check
+> board Coming; board Side; table; To thank: table where Thanked = no
+- Example aunt; Ours; Yes; 1; Nuts; y
+- Example friend; Yours; Asked; ; ; n
+
+@ ✅ Jobs
++ When: A year before, 6 months, 2 months, Last week, After; Done check; Who; Due date
+> board When; To do: table by Due where Done = no; calendar Due
+- Choose the place; A year before; y; Us
+- Send the invitations; 2 months; n; Ana; 40
+- Give the rings to someone careful; Last week; n; Leo; 95
+- Thank-you cards; After; n; Us; 120
+
+@ 💰 Money
++ Planned number; Real number; Paid check; Kind: Place, Food, Clothes, Music, Flowers, Photos; Contact phone
+> dash Kind / Planned; table; bar Kind / Real
+- Barn, one day; 1800; 1850; y; Place
+- Dinner for seventy; 3500; ; n; Food
+- Band; 900; 850; n; Music
+
+## The day
+| Time | What | Who |
+| --- | --- | --- |
+| 13:00 | Ceremony |  |
+| 14:00 | Drinks, photos |  |
+| 17:00 | Dinner |  |
+| 20:00 | First dance |  |
+# 🥳 Party planner | Guests, food, music and what to borrow, for any party at home.
+@ 🙋 Guests
++ Coming: Asked, Yes, Maybe, No; Brings; Cannot eat; Phone phone
+> board Coming; table
+- Example friend; Yes; Salad
+- Another friend; Maybe; ; Gluten
+
+<<
+## Buy
+[] Drinks
+[] Ice
+[] Bread
+[] Candles
+||
+## Borrow
+[] Chairs
+[] Glasses
+[] Speaker
+||
+## Do
+[] Tell the neighbours
+[] Hide the good vase
+[] Playlist
+>>
+## The next morning
+[] Bottles back
+[] Chairs back
+# 🎟️ Event planner | Speakers, tickets, rooms and jobs for something with an audience. [blocks]
+@ 📋 Jobs
++ Status!: To do, Doing, Done; Team: Place, Speakers, Tickets, Food, Press; Who; Due date
+> board Team; table by Due; board Status
+- Book the hall; Done; Place; Ana; -20
+- Confirm three speakers; Doing; Speakers; Ben; 4
+- Open ticket sales; To do; Tickets; Cleo; 10
+
+@ 🗓️ Programme
++ Starts time; Minutes number; Room: Big hall, Studio, Garden; Speaker; Needs
+> table by Starts; board Room; calendar Starts
+- Welcome; 45 10:00; 15; Big hall; Ana; Microphone
+- Cities for walking; 45 10:20; 40; Big hall; Dr Example; Projector
+- Draw a map; 45 11:15; 60; Studio; Ms Sample; Paper, pens
+
+## If nobody comes, we
+# 💌 Guest list and replies | Who is coming, what they eat and where they sleep.
++ Reply: Waiting, Yes, No; People number; Cannot eat; Needs a bed check; Asked on date; Address place; Email email
+> board Reply; table; Remind: table by Asked on where Reply = Waiting; form
+- The Examples; Yes; 4; ; y; -20
+- Aunt Sample; Waiting; 1; Milk; n; -20
+# 🎶 Festival survival plan | Bands to see, kit to bring and where to meet when phones die.
+@ 🎶 Bands
++ Plays at time; Stage: Main, Tent, Hill; Want to see: Must, Would be nice, If nearby; Clashes with
+> table by Plays at; board Want to see; board Stage
+- Example Headliner; 60 21:30; Main; Must
+- Sample Folk Trio; 60 15:00; Hill; Would be nice
+- Loud Example; 60 21:45; Tent; If nearby; Example Headliner
+
+## Bring
+[] Ticket, twice
+[] Earplugs
+[] Wellies
+[] Power bank
+[] Loo roll
+[] Something orange on the tent
+!! 📍 If we lose each other: every full hour at
+# 🎄 Christmas planner | Presents, cards, food and trains, so December feels like December.
+@ 🎁 Presents
++ For; Status!: Idea, Bought, Wrapped, Given; Price number; Hidden in
+> board Status; board For; bar For / Price
+- Wooden train; Tom; Bought; 32; On top of the wardrobe
+- Tickets for a play; Mum; Idea; 45
+
+<<
+## By the first of December
+[] Cards posted
+[] Trains booked
+[] Who hosts whom?
+||
+## By the twentieth
+[] Tree
+[] Food ordered
+[] Last parcels sent
+||
+## On the day before
+[] Peel, chill, set the table
+[] Batteries!
+[] Sit down
+>>
+## Nobody may forget
+- The stuffing Dad likes
+- Calling Aunt May
+# 🎃 Halloween night | Costumes, pumpkins, sweets and a route.
+## Costumes
+| Who | As | Still needs |
+| --- | --- | --- |
+|  |  |  |
+|  |  |  |
+## House
+[] Pumpkins carved
+[] Candles or lights inside
+[] Bowl of sweets, and a second bowl
+[] Spooky sounds from the window
+## Route
+1.
+2.
+3.
+Home by:
+## Pumpkin ideas
+- A cat with one tooth
+- Our own house
+-
+# 🪔 Festival of lights | Lamps, sweets, visits and wishes for days of celebration. [dusk]
+@ 🪔 Days
++ Day date; We do; We cook; Visitors; Photo files
+> gallery; table by Day; calendar Day
+- 1️⃣ First evening; 30; Clean the house, light the first lamp; Something sweet
+- 2️⃣ Second evening; 31; Visit the grandparents; Rice with everything
+- 3️⃣ Third evening; 32; Presents, music; What the children choose
+
+## To get
+[] Oil and wicks
+[] Flour, sugar, nuts
+[] Small presents
+[] New clothes for the children
+## People to send wishes to
+[]
+# 🥚 Easter egg hunt | Where every egg is, so you do not find one in July.
++ Place: Garden, Living room, Kitchen, Hall; Exactly where; Hard: Easy, Tricky, Evil; Clue; Found by; Found check
+> board Place; Still hidden: table where Found = no; board Hard
+- Golden egg; Garden; In the watering can; Evil; Flowers drink from me; ; n
+- Blue egg; Hall; In a left boot; Tricky; I walk but have no legs; ; n
+- Red egg; Kitchen; Behind the toaster; Easy; Breakfast is warm here; ; n
+# 🎓 Graduation party | From cap to cake: guests, speech and a table of old photos.
+| | |
+| --- | --- |
+| For |  |
+| Day |  |
+| Where |  |
+| How many |  |
+## Before
+[] Invitations
+[] Photos from the first day until now
+[] Cake with the right year on it
+[] Guest book, or a big sheet of paper
+## The afternoon
+1. Arrive, drinks
+2. Two short speeches
+3. Food
+4. Everyone writes one piece of advice
+5. Cake
+## Speech, in notes
+- A funny thing from the first year
+- When it was hard
+- What we are proud of
+# 👥 Volunteer schedule | Who helps when, with shifts, phone numbers and thank-yous.
++ When time; Who; Job: Welcome, Kitchen, Set-up, Children, Clean-up; Phone phone; Status!: Empty, Asked, Confirmed; Done it before check
+> board Job; calendar When; Empty shifts: table by When where Status = Empty; board Status; form
+- Opening the doors; 7 08:00; Ana; Welcome; ; Confirmed; y
+- Soup; 7 11:00; ; Kitchen; ; Empty
+- Chairs back; 7 17:00; Ben; Clean-up; ; Asked
+# ❤️ Charity fundraiser | A goal, donations, events and thank-yous for a good cause.
+!! ❤️ We are raising   for   by
+@ 💝 Donations
++ Amount number; Came in on date; Through: Online, Cash, Cake sale, Run; Thanked check; Message
+> table last Came in on; dash Through / Amount; To thank: table where Thanked = no
+- Example family; 50; -2; Online; n; Keep going!
+- Cake sale; 184; -9; Cake sale; y
+- Sunday run; 320; -20; Run; y
+
+## Next
+[] Quiz night
+[] Letter to the paper
+[] Tell everyone what the money did
+# 🏘️ Neighbourhood group | Watering, lending, summer party: what your street organises together.
+@ 🤲 Offers and wishes
++ Kind: I offer, I need; What about: Tools, Garden, Lifts, Children, Pets; Who; House; Sorted check
+> board Kind; board What about; form; Open: table where Sorted = no
+- Ladder, four metres; I offer; Tools; Ben; 12
+- Someone to feed the cat in May; I need; Pets; Ida; 7
+
+## Next meeting
+## Who has the key to the cellar?
+## Good to know
+| What | Number |
+| --- | --- |
+| Caretaker |  |
+| Rubbish |  |
+# 📖 Book club | What you read, whose turn it is and questions to argue about.
++ By; Status!: Suggested, Next, Read; Meet on time; At; Chosen by; Pages number; Our stars stars; Cover files
+> board Status; table by Meet on; gallery; bar Pages
+- The slow river; Example Author; Next; 18 19:30; Ana's; Ben; 312
+- Letters from a lighthouse; Sample Writer; Read; -12 19:30; Cleo's; Ana; 244; 4
+- A short history of soup; Example Cook; Suggested; ; ; Dan; 190
+~ ## Who liked it, who did not | ## Questions | - Whose side are you on? | - What would you cut? | - Which scene stays? | ## Best line | >
+# 🗳️ Association meeting | Members, agenda, votes and minutes for a club or society.
+**Day and time:**  **Place:**  **Members present:**
+## Agenda
+1. Welcome, and are we enough to vote?
+2. Report on the year
+3. Money, and the people who checked it
+4. Elections
+5. Plans and fees
+6. Anything else
+## Votes
+| About | Yes | No | Did not vote |
+| --- | --- | --- | --- |
+|  |  |  |  |
+## Elected
+| Office | Name | Until |
+| --- | --- | --- |
+| Chair |  |  |
+| Money |  |  |
+| Minutes |  |  |
+## Signed
+# 🏅 Tournament | Teams, matches, scores and a table, for a sports day or a games weekend.
+@ 🏅 Teams
++ Won number; Drew number; Lost number; Points = {Won} * 3 + {Drew}; Captain; Colour
+> table last Won; bar Won
+- The Example Eagles; 2; 0; 0; Ana; Red
+- Sample City; 1; 0; 1; Ben; Blue
+- Under the Table; 0; 0; 2; Cleo; Green
+
+@ ⚔️ Matches
++ Starts time; Field: A, B; Result; Referee; Status!: To play, Playing, Played
+> table by Starts; board Status; board Field
+- Eagles against Sample City; 0 10:00; A; 3–1; Dan; Played
+- Under the Table against Eagles; 0 10:40; A; 0–2; Ben; Played
+- Final; 0 14:00; A; ; Dan; To play
+
+## Rules
+- Ten minutes each way
+- A draw is decided by three penalties
+- Be kind to the referee
+# 🎤 Quiz night | Six rounds of questions, answers and scores for the pub or the sofa.
+@ ❓ Questions
++ Round: Warm-up, Music, Places, Food, Science, Silly; Answer; Points number; Hard stars
+> board Round; table by Hard; bar Round / Points
+- How many legs does a lobster have?; Warm-up; Ten; 1; 2
+- Which country eats the most cheese per person?; Food; Check this year's answer first; 2; 4
+- What is the sticky stuff on the back of a stamp called?; Silly; Gum; 1; 2
+- Which planet spins on its side?; Science; Uranus; 1; 3
+
+## Scores
+| Team | 1 | 2 | 3 | 4 | 5 | 6 | All |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |
+## If it is a draw
+Closest guess: how many steps does the tower of our town have?
+# 🧺 Street party | Tables, music, permission and who brings the potato salad. [hills]
+@ 🥗 Who brings what
++ Kind: Salad, Cake, Grill, Drinks, Tables, Games; Who; House; How many number
+> board Kind; form; table
+- Potato salad; Salad; Ida; 7; 1
+- Two long tables; Tables; Ben; 12; 2
+
+## Before
+[] Ask the council to close the road
+[] A note through every door
+[] Someone with first aid
+[] Power from house number
+## The day
+| Time | What |
+| --- | --- |
+| 14:00 | Tables out |
+| 15:00 | Cake |
+| 17:00 | Games for children |
+| 18:00 | Grill on |
+| 22:00 | Music quiet |
+# 🧑‍🍳 Potluck sign-up | A list where guests write down what they bring, so it is not eight pasta salads.
++ Dish; Kind: Starter, Main, Salad, Dessert, Drinks; For how many number; Contains+: Meat, Milk, Nuts, Gluten; Needs the oven check
+> form; board Kind; table
+- Example guest; Lentil soup; Starter; 6
+- Another guest; Lemon tart; Dessert; 8; Milk+Gluten; n
+# 👶 Baby shower | Guests, games, little sandwiches and a wish list.
+@ 🎁 Wish list
++ Price number; From; State!: Wished for, Taken, Given; Link url; Picture files
+> gallery; board State; bar Price
+- 🧸 Bouncy chair; 60; ; Wished for
+- 🧺 Ten home-made dinners; 0; Ana; Taken
+- 📚 First picture books; 25; Ben; Taken
+
+## Games
+- Guess whose baby photo
+- How long is the bump, in paper?
+- Everyone writes a wish for the child
+## To do
+[] Ask what they do not want
+[] Food without anything forbidden
+[] A comfortable chair
+# 🎁 Secret present swap | Names out of a hat, a price limit and hints that do not give it away.
+!! 🤫 At most   each. We swap on
+@ 🎁 Who is in
++ Likes; Please no; Size, just in case; Has bought check
+> table; Not bought yet: table where Has bought = no; form
+- Example person; Tea, detective stories; Candles; M; n
+- Another person; Plants; Anything with glitter; ; y
+
+## How it works
+1. Write your name on a slip of paper
+2. Draw one. Yourself? Put it back
+3. Tell nobody. Really
+## A poem goes with every present
+# 📸 Reunion planner | Find everyone, choose a date and bring the embarrassing photos.
+@ 🔎 People to find
++ Name back then; State!: Looking, Found, Coming, Cannot come; Found through; Email email; Town place; Photo then files
+> board State; gallery; map Town
+- Example classmate; Example maiden name; Found; Old teacher
+- Another classmate; ; Looking
+
+## Which day?
+| Day | Can | Cannot |
+| --- | --- | --- |
+|  |  |  |
+|  |  |  |
+## The evening
+[] Badges with the old photo on them
+[] Playlist from that year
+[] A list of teachers to invite
+[] A minute for those who are missing
+# 🚪 Open house | Welcome people into a school, a studio or a new office.
+@ 📍 Stops on the tour
++ Order number; Who shows it; Minutes number; Needs; Sign made check
+> table by Order; To make: table where Sign made = no
+- Front door; 1; Ana; 2; Name badges; y
+- Workshop; 2; Ben; 10; Two machines running; n
+- Kitchen; 3; Cleo; 15; Coffee, cake; n
+
+## Before
+[] Invitations
+[] Arrows from the street
+[] Toilets easy to find
+[] Someone takes photos
+## People asked
+-
+## Afterwards
+[] Thank the helpers
+[] Write to those who left their address
+# 🕊️ Funeral and farewell | Gentle help with what needs to be decided and who to tell. [paper]
+!! 🤍 Nobody has to do this alone. Give a line to anyone who asks how they can help.
+@ 🕊️ What needs doing
++ When: First days, Before the service, On the day, Later; Who helps; Done check; Phone phone
+> board When; To do: table where Done = no
+- Call the doctor and a funeral director; First days
+- Tell close family and friends; First days
+- Choose music and words; Before the service
+- Someone meets people at the door; On the day
+- Bank, insurance, contracts; Later
+
+## Their wishes
+-
+## Music and readings
+-
+## People to tell
+[]
+[]
+## Words for the notice
+# 🗓️ Class or club calendar | Regular evenings, special days and who opens the door.
++ When time; Kind: Regular, Special, Trip, No meeting; Where; Opens the door; Coming number; Bring
+> calendar When; table by When; board Kind
+- Choir practice; 2 19:00; Regular; Church hall; Ana; 24; Pencil
+- Concert; 23 18:00; Special; Town library; Ben; 31; Black clothes
+- No practice, holidays; 30 19:00; No meeting
