@@ -1,0 +1,112 @@
+# Tests every change on main. When the version is new, it also builds the Windows installer and publishes it under Releases.
+# To make a release: npm run bump 0.24.0, then commit and push.
+name: Test and release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      try:
+        description: Build the installer into a hidden draft, to try the build without publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.look.outputs.version }}
+      new: ${{ steps.look.outputs.new }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node scripts/version.mjs)
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
+          if grep -qxF "v$version" <<< "$tags"; then new=false; else new=true; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+          echo "Version $version, new: $new" >> "$GITHUB_STEP_SUMMARY"
+
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: one, suites: unit e2e e2e-data e2e-pages }
+          - { name: two, suites: e2e-select e2e-types e2e-db e2e-more }
+          - { name: three, suites: e2e-public e2e-blocks e2e-ai e2e-views }
+          - { name: four, suites: e2e-home e2e-suggest e2e-calendar e2e-settings }
+    name: test (${{ matrix.name }})
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - name: Run ${{ matrix.suites }}
+        shell: bash
+        run: |
+          failed=
+          for suite in ${{ matrix.suites }}; do
+            echo "::group::$suite"
+            if [ "$suite" = unit ]; then npm test; else node "tests/$suite.mjs"; fi || failed="$failed $suite"
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then echo "::error::Failed:$failed"; exit 1; fi
+
+  release:
+    needs: [version, test]
+    if: (github.event_name == 'push' && needs.version.outputs.new == 'true') || (github.event_name == 'workflow_dispatch' && (inputs.try || (github.ref == 'refs/heads/main' && needs.version.outputs.new == 'true')))
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      # No cache here, so nothing from another run can end up in the installer.
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, package-manager-cache: false }
+      - run: npm ci
+      - run: npm run desktop:build
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+          TRY: ${{ github.event_name == 'workflow_dispatch' && inputs.try }}
+        run: |
+          file="Pagebind_${VERSION}_x64-setup.exe"
+          cp "src-tauri/target/release/bundle/nsis/$file" .
+          last=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
+          {
+            echo "**To install on Windows:** download \`$file\` below and open it. It is not signed, so Windows shows a warning first: choose **More info**, then **Run anyway**."
+            echo
+            echo "Pagebind is young, so keep backups of anything you care about."
+            echo
+            echo "## Changes"
+            echo
+            git log --no-merges --format='- %s' ${last:+"$last..HEAD"}
+            echo
+            echo "SHA-256: \`$(sha256sum "$file" | cut -d' ' -f1 | tr -d '\\')\`"
+          } > notes.md
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$TRY" = true ]; then
+            gh release create "try-$GITHUB_RUN_ID" "$file" --draft --target "$GITHUB_SHA" --title "Try of $VERSION" --notes-file notes.md
+          else
+            gh release create "v$VERSION" "$file" --target "$GITHUB_SHA" --title "Pagebind $VERSION" --notes-file notes.md --latest
+          fi

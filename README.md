@@ -173,6 +173,14 @@ It is made with React, TypeScript, [BlockNote](https://www.blocknotejs.org), [Yj
 
 Bug reports and ideas are welcome in the issues.
 
+### Making a release
+
+```
+npm run bump 0.24.0
+```
+
+Commit and push that to `main`. GitHub then runs the tests, builds the Windows installer and adds it to the [releases](https://github.com/officialxndr/Pagebind/releases), with the commit messages since the last one as the list of changes. A push that keeps the same version only runs the tests.
+
 ## Licence
 
 Pagebind is free software under the [GNU Affero General Public License, version 3](LICENSE). You may use, study, change and share it. If you share a changed version, or let others use one over a network, you must offer them its source under the same licence.

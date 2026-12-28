@@ -16,7 +16,8 @@
     "test:desktop": "node tests/desktop.mjs",
     "desktop": "tauri dev",
     "desktop:build": "node scripts/desktop.mjs",
-    "addon": "node scripts/build-addon.mjs"
+    "addon": "node scripts/build-addon.mjs",
+    "bump": "node scripts/version.mjs"
   },
   "engines": {
     "node": ">=22.13"
