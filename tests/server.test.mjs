@@ -12,7 +12,7 @@ let proc
 const SPACE = 'aaaaaaaaaaaa', PAGE = 'bbbbbbbbbbbb'
 const wait = async (f, ms = 6000) => { const t = Date.now(); while (Date.now() - t < ms) { try { const v = await f(); if (v) return v } catch {} await new Promise(r => setTimeout(r, 40)) } throw new Error('timed out') }
 const up = async (extra = {}) => { proc = fork('dist/server/server.mjs', { env: { ...process.env, PORT, PAGEBIND_DATA: dir, ...extra }, silent: true }); await wait(async () => (await fetch(B + '/api/info')).ok) }
-const down = () => new Promise(r => { proc.once('exit', r); proc.send('stop') })
+const down = () => new Promise(r => { if (proc.exitCode !== null || !proc.connected) return r(); proc.once('exit', r); proc.send('stop') })
 const api = async (m, p, token, body) => { const r = await fetch(`${B}/api/${p}`, { method: m, headers: { authorization: `Bearer ${token}` }, body: body && JSON.stringify(body) }); return { status: r.status, body: await r.json() } }
 const socks = []
 const join = (token, name, doc = new Y.Doc()) => { const ws = new HocuspocusProviderWebsocket({ url: `ws://127.0.0.1:${PORT}/sync` }); let denied = false; const p = new HocuspocusProvider({ websocketProvider: ws, name, document: doc, token, onAuthenticationFailed: () => (denied = true) }); p.attach(); const o = { doc, p, denied: () => denied, end: () => { p.destroy(); ws.destroy() } }; socks.push(o); return o }

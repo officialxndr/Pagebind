@@ -105,7 +105,7 @@ A full server can be installed on a phone as a web app. This needs an https addr
 
 ## Get started
 
-**On Windows**, download the installer from the [latest release](https://github.com/officialxndr/Pagebind/releases/latest) and open it. It is not signed, so Windows shows a warning first: choose **More info**, then **Run anyway**. The app works by itself without a server; connect one later under Settings, Sync.
+**On Windows**, download the installer from the [latest release](https://github.com/officialxndr/Pagebind/releases/latest) and open it. It is not signed, so Windows shows a warning first: choose **More info**, then **Run anyway**. The app works by itself without a server; connect one later under Settings, Sync. The app tells you when there is a newer version and can install it for you.
 
 ### From the source
 
@@ -179,7 +179,9 @@ Bug reports and ideas are welcome in the issues.
 npm run bump 0.24.0
 ```
 
-Commit and push that to `main`. GitHub then runs the tests, builds the Windows installer and adds it to the [releases](https://github.com/officialxndr/Pagebind/releases), with the commit messages since the last one as the list of changes. A push that keeps the same version only runs the tests.
+Commit and push that to `main`. GitHub then runs the tests, builds the Windows installer and adds it to the [releases](https://github.com/officialxndr/Pagebind/releases), with the commit messages since the last one as the list of changes. A push that keeps the same version only runs the tests. Installed copies of the Windows app find the release by themselves.
+
+Updates are signed with a key that only the repository’s secrets hold (`TAURI_SIGNING_PRIVATE_KEY` and its password). If you publish your own version, make your own key with `npx tauri signer generate`, and put its public half and your address in `src-tauri/tauri.conf.json`.
 
 ## Licence
 

@@ -32,7 +32,7 @@ before(async () => {
   for (const f of ['i', 'j']) assert.equal((await api('PUT', `files/${S}/${id(f)}`, ann, null, Buffer.from('pic ' + f))).status, 200)
   await new Promise(r => setTimeout(r, 200))
 })
-after(async () => { socks.forEach(f => f()); await new Promise(r => { proc.once('exit', r); proc.send('stop') }); fs.rmSync(dir, { recursive: true, force: true }); setTimeout(() => process.exit(), 100).unref() })
+after(async () => { socks.forEach(f => f()); await new Promise(r => { if (proc.exitCode !== null || !proc.connected) return r(); proc.once('exit', r); proc.send('stop') }); fs.rmSync(dir, { recursive: true, force: true }); setTimeout(() => process.exit(), 100).unref() })
 
 test('only people who can edit make, see and remove links', async () => {
   const want = { page: id('p'), kind: 'page' }; assert.equal((await api('POST', `spaces/${S}/links`, '', want)).status, 401); assert.equal((await api('POST', `spaces/${S}/links`, bob, want)).status, 403)

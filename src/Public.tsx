@@ -1,16 +1,12 @@
 // What a visitor with a public link sees. Nothing here signs in, syncs, or stores anything on their device.
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Check, Send } from 'lucide-react'
 import { call } from './config'
-import { filesFrom, kids, Space, useSnap } from './space'
-import { RowProps } from './cells'
-import { CoverOf, Credit } from './covers'
-import { Database, SubItems } from './Database'
-import { LOOKS } from './page'
+import { filesFrom, Space, useSnap } from './space'
 import { Outline } from './outline'
-import { Glyph, Icon, titleOf } from './ui'
+import { Reading, readingClass } from './Reading'
+import { Glyph, titleOf } from './ui'
 
-const Editor = lazy(() => import('./Editor').then(m => ({ default: m.Editor })))
 interface Field { id: string; name: string; type: 'text' | 'number' | 'select' | 'multi' | 'status' | 'date' | 'checkbox' | 'url' | 'email' | 'phone'; time?: boolean; must: boolean; options?: { id: string; name: string }[] }
 interface FormOf { kind: 'form'; title: string; intro: string; icon: string; fields: Field[] }
 const base = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, ''), bytes = (s: string) => Uint8Array.from(atob(s), c => c.charCodeAt(0))
@@ -27,16 +23,10 @@ function Shared({ space, root }: { space: Space; root: string }) {
   useEffect(() => { const f = () => { setId(at()); document.querySelector('.main')?.scrollTo(0, 0) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
   useEffect(() => { document.title = p ? titleOf(p) : 'Pagebind' }, [p])
   if (!p) return <div className="empty"><h1>Nothing to see here</h1></div>
-  const isDb = p.kind === 'db', db = p.kind === 'row' && p.parent ? snap.pages[p.parent] : undefined, inside = isDb ? [] : kids(snap, p.id).filter(k => !p.links?.includes(k.id)), crumbs = []
+  const crumbs = []
   for (let x = id; x !== root && snap.pages[x]?.parent; ) { x = snap.pages[x].parent!; crumbs.unshift(snap.pages[x]); if (crumbs.length > 20) break }
-  return <main className="main"><article key={id} className={'page ' + (isDb ? 'db' : p.kind) + (p.small ? ' small-text' : '') + (p.wide ? ' full' : '')}><header className="topbar"><div className="crumbs">{crumbs.map(c => c && <span key={c.id}><a href={`#/${space.id}/${c.id}`}>{titleOf(c)}</a><i>/</i></span>)}<span>{titleOf(p)}</span></div></header>
-    {!isDb && <Outline space={space} id={id} />}{p.cover && <div className="cover-box"><CoverOf value={p.cover} y={p.coverY} /><Credit c={p.credit} /></div>}
-    <div className={isDb ? 'wide' : 'col'} style={p.font && { '--font': LOOKS[p.font], fontFamily: LOOKS[p.font] } as React.CSSProperties}><div className={'head' + (p.cover ? ' has-cover' : '')}>{p.icon && <span className="big-icon"><Glyph icon={p.icon} /></span>}<h1 className="title">{titleOf(p)}</h1>{p.about && <p className="db-about">{p.about}</p>}</div>
-      {db && <RowProps space={space} db={{ ...db, schema: Object.fromEntries(Object.entries(db.schema).filter(([, x]) => x.type !== 'button')) }} row={p} />}
-      {p.kind === 'row' && <SubItems space={space} row={p} />}
-      {isDb ? <Database space={space} id={id} /> : <Suspense fallback={<div className="editor-wait" />}><Editor space={space} id={id} /></Suspense>}
-      {!!inside.length && <section className="refs"><h4>Inside this page</h4>{inside.map(x => <a key={x.id} href={`#/${space.id}/${x.id}`}><Icon page={x} size={17} />{titleOf(x)}</a>)}</section>}
-    </div></article></main>
+  return <main className="main"><article key={id} className={readingClass(p)}><header className="topbar"><div className="crumbs">{crumbs.map(c => c && <span key={c.id}><a href={`#/${space.id}/${c.id}`}>{titleOf(c)}</a><i>/</i></span>)}<span>{titleOf(p)}</span></div></header>
+    {p.kind !== 'db' && <Outline space={space} id={id} />}<Reading space={space} id={id} /></article></main>
 }
 
 function Answer({ form, send }: { form: FormOf; send: (b: object) => Promise<unknown> }) {

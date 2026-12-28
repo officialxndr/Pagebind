@@ -154,7 +154,7 @@ export class Store {
   // ---- server settings and the shared template gallery
   setting(key: string) { return this.get<{ value: string }>('SELECT value FROM settings WHERE key=?', key)?.value ?? '' }
   setSetting(key: string, value: string) { if (value) this.run('INSERT INTO settings VALUES(?,?) ON CONFLICT DO UPDATE SET value=excluded.value', key, value); else this.run('DELETE FROM settings WHERE key=?', key) }
-  templates() { return this.all<{ id: string; name: string; icon: string; about: string; author: string; by: string | null }>('SELECT t.id,t.name,t.icon,t.about,t.author,u.name "by" FROM templates t LEFT JOIN users u ON u.id=t.author ORDER BY t.created DESC') }
+  templates() { return this.all<{ id: string; name: string; icon: string; about: string; author: string; size: number; by: string | null }>('SELECT t.id,t.name,t.icon,t.about,t.author,length(t.data) size,u.name "by" FROM templates t LEFT JOIN users u ON u.id=t.author ORDER BY t.created DESC') }
   template(id: string) { return this.get<{ data: Uint8Array }>('SELECT data FROM templates WHERE id=?', id)?.data }
   addTemplate(name: string, icon: string, about: string, author: string, data: Uint8Array) { const id = newId(); this.run('INSERT INTO templates VALUES(?,?,?,?,?,?,?)', id, name, icon, about, author, data, now()); return id }
   removeTemplate(id: string) { this.run('DELETE FROM templates WHERE id=?', id) }

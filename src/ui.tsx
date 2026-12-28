@@ -12,9 +12,12 @@ export const linkTo = (space: string, page: string, block?: string) => `${inDesk
 export const ownLink = (url: string) => { const m = /#\/([\w-]+)\/([\w-]+)(?:\/([\w-]*)(?:\/([\w-]+))?)?$/.exec(url); return m && config.spaces.some(s => s.id === m[1]) ? { space: m[1], page: m[3] || m[2], block: m[4], hash: url.slice(url.lastIndexOf('#')) } : null }
 /** Follow a link: pages open here, the rest in the browser. */
 export const follow = (url: string) => { const own = ownLink(url); if (own) wantsTab() ? openTab(own.hash, false) : location.hash = own.hash; else window.open(url, '_blank', 'noreferrer') }
-export const go = (space: string, page?: string) => { const to = page ? `/${space}/${page}` : `/${space}`; if (page && wantsTab()) openTab('#' + to, false); else location.hash = to }
+/** Spaces that are only being tried, such as a template's preview: going to one of their pages shows it there. */
+export const visits = new Map<string, (page: string) => void>()
+export const go = (space: string, page?: string) => { if (visits.has(space)) { if (page) visits.get(space)!(page); return } const to = page ? `/${space}/${page}` : `/${space}`; if (page && wantsTab()) openTab('#' + to, false); else location.hash = to }
 /** Open a database row beside the page it was opened from, or by itself where there is no room. */
 export const openRow = (space: string, id: string, view?: { open?: 'page' | 'centre' }) => {
+  if (visits.has(space)) return go(space, id)
   const at = location.hash.split('/')[2]
   if (view?.open === 'page' || innerWidth < 760 || !at || at === id || at === 'new' || wantsTab()) go(space, id); else { const centre = view?.open === 'centre' || undefined; if (view && centre !== config.centre) setConfig({ centre }); location.hash = `/${space}/${at}/${id}` }
 }

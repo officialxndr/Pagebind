@@ -1,6 +1,6 @@
 import * as Y from 'yjs'
 import { cleanIcon } from './picture'
-import { addFile, fileBlob, inTrash, type Page, type PropType, type Space, type ViewType } from './space'
+import { addFile, fileBlob, holdFile, inTrash, scan, Space, type Page, type PropType, type ViewType } from './space'
 import { pageState } from './local'
 import { newId } from './config'
 
@@ -33,14 +33,15 @@ export async function copyBody(space: Space, from: string, to: string) {
   Y.applyUpdate(o.doc, update, 'copy'); space.closePage(to) // the same update applied twice changes nothing, so two devices can both do this
 }
 
-export async function bundle(space: Space, root: string, embed: boolean, about = '', whole = false): Promise<Bundle> {
+export async function bundle(space: Space, root: string, embed: /** 'look': for a preview, with everything it shows but without copies of the files. */ boolean | 'look', about = '', whole = false): Promise<Bundle> {
   const s = space.snap.pages, want = Object.values(s).filter(p => space.under(p.id, root) && !p.draft && !p.trashed && !(p.id !== root && inTrash(space.snap, p.id))).map(p => p.id), out: Bundle = { homeleaf: 1, name: s[root].title || 'Untitled', icon: s[root].icon, about, root, pages: [], bodies: {} }, refs = new Set<string>()
   for (let i = 0; i < want.length; i++) {
     const p = s[want[i]], o: any = { id: p.id }; for (const f of FIELDS) if (p[f] !== undefined) o[f] = p[f]; if (whole) for (const f of PAST) if (p[f] !== undefined) o[f] = p[f]
     out.pages.push(o); const t = await textOf(space, p.id); out.bodies[p.id] = b64(t.update); t.files.forEach(f => refs.add(f))
     if (embed) { JSON.stringify([p.cover, p.props], (_, v) => { if (typeof v === 'string' && v.startsWith('hl-file:')) refs.add(v); return v }); for (const x of t.seen) if (s[x]?.kind === 'synced' && !want.includes(x)) want.push(x) }
+    if (embed === 'look') for (const x of t.seen) if (s[x]?.kind === 'db' && !want.includes(x)) want.push(x, ...Object.values(s).filter(r => r.parent === x && r.kind === 'row' && !r.trashed).slice(0, 40).map(r => r.id))
   }
-  if (embed) {
+  if (embed === true) {
     out.files = {}; let size = 0
     for (const r of refs) { const b = await fileBlob(r); size += b.size; if (size > (whole ? 200e6 : 15e6)) throw new Error(whole ? 'This has more than 200 MB of files in it, which is too much to move at once. Move the pages inside it one by one.' : 'This has more than 15 MB of files in it, which is too much for one template.'); out.files[r] = { name: 'file', type: b.type, data: b64(new Uint8Array(await b.arrayBuffer())) } }
   }
@@ -68,7 +69,7 @@ function clean(b: any, whole = false): Bundle {
 export async function unpack(space: Space, raw: unknown, to: { parent: string | null; kind?: Page['kind']; title?: string; /** From this person's own space, so all of it can be believed. */ whole?: boolean }) {
   if (space.readOnly) throw new Error('You can only view this space.')
   const b = clean(raw, to.whole), ids = new Map(b.pages.map(p => [p.id!, newId()])), files = new Map<string, string>()
-  for (const [ref, f] of Object.entries(b.files ?? {})) files.set(ref, await addFile(space.id, new File([bytes(f.data)], String(f.name), { type: String(f.type) })))
+  for (const [ref, f] of Object.entries(b.files ?? {})) files.set(ref, await (space.guest ? holdFile : addFile)(space.id, new File([bytes(f.data)], String(f.name), { type: String(f.type) })))
   const swap = (v: any): any => typeof v === 'string' ? ids.get(v) ?? files.get(v) ?? v : Array.isArray(v) ? v.map(swap) : isObj(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, swap(x)])) : v
   const docs = b.pages.filter(p => typeof b.bodies[p.id!] === 'string').map(p => { const d = new Y.Doc(); try { Y.applyUpdate(d, bytes(b.bodies[p.id!])) } catch { throw new Error('That template is damaged.') } d.destroy(); return p.id! })
   space.quiet++
@@ -83,6 +84,13 @@ export async function unpack(space: Space, raw: unknown, to: { parent: string | 
     space.closePage(ids.get(old)!)
   }
   return ids.get(b.root)!
+}
+/** Puts something into a space that is only in memory, to look at. */
+export async function trial(make: (s: Space) => Promise<string> | string) {
+  const none = Y.encodeStateAsUpdate(new Y.Doc()), space = new Space('try' + newId(), { data: none, text: async () => none, open: true }); space.quiet++
+  const root = await make(space)
+  for (const id of Object.keys(space.snap.pages)) { const o = space.openPage(id); await o.ready; const { links } = scan(o.doc.getXmlFragment('body')); if (links.length) space.set(id, { links }); space.closePage(id) }
+  space.guest!.open = false; return { space, root }
 }
 const remap = (v: string, swap: (x: any) => any) => { try { return JSON.stringify(swap(JSON.parse(v))) } catch { return '[]' } }
 /** Take a page and all that is inside it to another space. The old one goes to the trash of its space, once the new one is complete. */

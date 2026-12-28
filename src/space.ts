@@ -157,10 +157,12 @@ export async function addFile(space: string, file: File) {
   void sendFiles()
   return 'hl-file:' + k
 }
+/** A file for a space that is only in memory. */
+export const holdFile = (space: string, file: File) => { const k = `${space}/${newId()}`; urls.set(k, URL.createObjectURL(file)); return 'hl-file:' + k }
 export async function fileUrl(ref: string) {
   if (!ref.startsWith('hl-file:')) return ref
-  const k = ref.slice(8); if (shared) return shared + k.split('/')[1]
-  if (urls.has(k)) return urls.get(k)!
+  const k = ref.slice(8); if (urls.has(k)) return urls.get(k)!
+  if (shared) return shared + k.split('/')[1]
   const u = URL.createObjectURL(await fileBlob(ref)); urls.set(k, u); return u
 }
 export async function fileBlob(ref: string) {
@@ -229,7 +231,7 @@ export class Space {
   private openPages = new Map<string, OpenPage>()
 
   /** guest: a space someone shared with a link. It is only looked at, and nothing of it is kept on this device. */
-  constructor(public id: string, public guest?: { data: Uint8Array; text: (page: string) => Promise<Uint8Array> }) {
+  constructor(public id: string, public guest?: { data: Uint8Array; text: (page: string) => Promise<Uint8Array>; /** Being filled in, only in memory. */ open?: boolean }) {
     if (guest) { Y.applyUpdate(this.doc, guest.data); this.loaded = Promise.resolve(); this.rebuild() }
     else { const idb = this.idb = new IndexeddbPersistence('hl:' + id, this.doc); this.loaded = idb.whenSynced.then(() => { this.rebuild(); this.introduce() }) }
     this.pages.observeDeep(ev => {
@@ -279,7 +281,7 @@ export class Space {
   subscribe = (f: () => void) => (this.subs.add(f), () => void this.subs.delete(f))
   /** True when this device has everything the server has, or there is no server. */
   get current() { return status === 'local' || (status === 'online' && !!this.provider?.isSynced) }
-  get readOnly() { return !!this.guest || config.spaces.find(s => s.id === this.id)?.role === 'viewer' }
+  get readOnly() { return this.guest ? !this.guest.open : config.spaces.find(s => s.id === this.id)?.role === 'viewer' }
   introduce() {
     const me = config.me; if (!me || this.readOnly) return
     const was = this.people.get(me.id)
@@ -336,7 +338,7 @@ export class Space {
     return o
   }
   closePage(id: string) {
-    const o = this.openPages.get(id); if (!o || --o.users > 0) return
+    const o = this.openPages.get(id); if (!o || --o.users > 0 || this.guest) return // a guest's pages are nowhere else
     // Wait a moment: the last edits still have to be indexed and sent, and the page may be reopened.
     setTimeout(() => { if (o.users > 0 || this.openPages.get(id) !== o) return; this.openPages.delete(id); o.provider?.destroy(); void o.idb?.destroy(); o.doc.destroy() }, 2500)
   }

@@ -20,7 +20,7 @@ Several blocks picked at once can be turned into another kind, coloured or moved
 
 **In and out:** Markdown, text, Word, HTML, CSV and zip files, including whole exports from Notion (choose HTML, which keeps icons, covers, columns, colours, toggles, bookmarks that show the title and picture of a web page, linked databases and the kind of each property; Markdown & CSV works too but has none of those) and Obsidian. Export as Markdown, CSV or a zip.
 
-**Templates:** fourteen ready-made, your own, files to pass on, and a gallery shared by everyone on a server.
+**Templates:** each with a picture of what is in it and a preview to click around in. Fourteen ready-made, your own, files to pass on, and a gallery shared by everyone on a server.
 
 **Spaces:** each with its own colour and icon, which the app wears while it is open. A space can be left, or deleted and brought back for 30 days.
 
@@ -44,6 +44,6 @@ Several blocks picked at once can be turned into another kind, coloured or moved
 
 ## Next
 
-1. **Release:** code signing for Windows, published Docker and Home Assistant images, automatic updates.
+1. **Release:** code signing for Windows, published Docker and Home Assistant images. The Windows app finds and installs its own updates; the servers do not yet.
 2. **Phone apps** from the same code, with real notifications. Android needs its SDK, iPhone needs a Mac.
 3. **Public template gallery.** It needs a service run by the project.

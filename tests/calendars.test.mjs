@@ -43,7 +43,7 @@ before(async () => {
   await new Promise(r => fake.listen(FAKE, '127.0.0.1', r)); proc = fork('dist/server/server.mjs', { env: { ...process.env, PORT, PAGEBIND_DATA: dir, PAGEBIND_GOOGLE_URL: F, SUPERVISOR_TOKEN: 'super', PAGEBIND_HA_URL: F + '/ha/' }, silent: true }); proc.stderr.on('data', d => console.log('SERVER', String(d))); await wait(async () => (await fetch(B + 'info')).ok)
   ann = (await ok('POST', 'setup', '', { login: 'ann', name: 'Ann', password: 'correct horse' })).token; await ok('POST', 'users', ann, { login: 'bob', name: 'Bob', password: 'battery staple' }); bob = (await ok('POST', 'login', '', { login: 'bob', password: 'battery staple' })).token; await ok('POST', 'spaces', ann, { id: S })
 })
-after(async () => { socks.forEach(f => f()); await new Promise(r => { proc.once('exit', r); proc.send('stop') }); fake.close(); fs.rmSync(dir, { recursive: true, force: true }); setTimeout(() => process.exit(), 100).unref() })
+after(async () => { socks.forEach(f => f()); await new Promise(r => { if (proc.exitCode !== null || !proc.connected) return r(); proc.once('exit', r); proc.send('stop') }); fake.close(); fs.rmSync(dir, { recursive: true, force: true }); setTimeout(() => process.exit(), 100).unref() })
 const list = async t => (await ok('GET', 'calendars', t)).list, ev = async (t, from = '2027-01-01', to = '2027-02-01') => ok('POST', 'calendars/events', t, { from, to, now: true })
 
 test('an iCal address: series, odd ones out, whole days, zones', async () => {
