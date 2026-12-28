@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { kit, PNG } from './kit.mjs'
 import { helpers } from './helpers.mjs'
 const K = await kit(18994), { U, device, shot, step, finish } = K
-const { pc, pop, btn, slash, newPage, row, closePops, cell, addView, poll } = await helpers(K)
+const { pc, pop, btn, slash, newPage, row, closePops, cell, setDate, addView, poll } = await helpers(K)
 if (!process.env.ENGINE) await pc.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: U.slice(0, -1) })
 const editor = pc.locator('.main .page > .col .bn-editor').first(), item = n => pc.getByRole('menuitem', { name: n, exact: true }), block = t => editor.locator('.bn-block-content', { hasText: t }).first()
 const open = async n => { await pc.keyboard.press('Control+k'); await pc.getByRole('textbox', { name: 'Search' }).fill(n); await pc.locator('.hits button').first().waitFor(); await pc.keyboard.press('Enter'); await poll(() => pc.locator('.title').inputValue(), n) }
@@ -41,7 +41,7 @@ await step('folding groups', async () => {
   await pc.getByLabel('Unfold this group').click(); await poll(() => pc.locator('.board .card').count(), 2); await pc.locator('.main').getByTitle('View settings').click(); await btn(/^Group/, pop()).click(); await pop().getByLabel('Hide empty groups').check(); await closePops(); await poll(() => pc.locator('.board section').count(), 1); assert.ok(n > 2)
 })
 await step('an item that repeats', async () => {
-  await newPage('Database', 'Chores'); await row('Bins'); await cell('Bins', 3).locator('input').first().fill('2027-01-31'); await cell('Bins', 0).hover(); await btn('Open', cell('Bins', 0)).click(); const peek = pc.locator('.peek'); await peek.locator('.bn-editor').click(); await pc.keyboard.type('[] '); await pc.keyboard.type('Brown bin'); await peek.locator('.bn-editor input[type=checkbox]').check(); await peek.getByLabel('Repeat', { exact: true }).selectOption({ label: 'Every month' }); await shot(pc, 'repeat'); await pc.waitForTimeout(500); await peek.getByLabel('Close', { exact: true }).click()
+  await newPage('Database', 'Chores'); await row('Bins'); await setDate(cell('Bins', 3), '2027-01-31'); await cell('Bins', 0).hover(); await btn('Open', cell('Bins', 0)).click(); const peek = pc.locator('.peek'); await peek.locator('.bn-editor').click(); await pc.keyboard.type('[] '); await pc.keyboard.type('Brown bin'); await peek.locator('.bn-editor input[type=checkbox]').check(); await peek.getByLabel('Repeat', { exact: true }).selectOption({ label: 'Every month' }); await shot(pc, 'repeat'); await pc.waitForTimeout(500); await peek.getByLabel('Close', { exact: true }).click()
   const bins = () => pc.locator('.grid tbody input[value="Bins"]').count(), first = pc.locator('.grid tbody tr').first(); await first.locator('td').nth(1).locator('button').first().click(); await btn('Done', pop()).click(); await closePops(); await poll(bins, 2); await pc.locator('.toast', { hasText: 'Feb 28' }).waitFor(); await shot(pc, 'repeat-made')
   await btn('Open', pc.locator('.toast')).click(); await poll(() => pc.locator('.main .title').first().inputValue(), 'Bins'); assert.equal(await pc.getByLabel('Repeat', { exact: true }).locator('option:checked').innerText(), 'Every month'); await editor.getByText('Brown bin').waitFor(); await poll(() => editor.locator('input[type=checkbox]').isChecked(), false)
 })
@@ -100,7 +100,7 @@ await step('bookmarks: from the menu, and from a pasted link', async () => {
 })
 await step('a plain table becomes a database, and back', async () => {
   await newPage('Page', 'Lists'); await pc.locator('.bn-editor').click(); await pc.evaluate(() => { const d = new DataTransfer(); d.setData('text/html', '<table><tr><th>What</th><th>Cost</th><th>By</th></tr><tr><td>Rope</td><td>12.5</td><td>2027-02-01</td></tr><tr><td>Tent</td><td>90</td><td>2027-02-03</td></tr></table>'); d.setData('text/plain', 'x'); document.activeElement.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })) }); await pc.locator('.bn-editor table td', { hasText: 'Rope' }).waitFor()
-  const b = await pc.locator('.bn-editor [data-content-type=table]').boundingBox(); await pc.mouse.move(b.x + 20, b.y + 20); await pc.locator('.bn-side-menu button').last().click(); await pc.getByRole('menuitem', { name: 'Turn into a database' }).click(); await pc.locator('.embed input[value="Tent"]').waitFor(); await pc.locator('.embed input[value="12.5"]').waitFor(); await pc.locator('.embed input[type=date]').first().waitFor(); await shot(pc, 'table-db')
+  const b = await pc.locator('.bn-editor [data-content-type=table]').boundingBox(); await pc.mouse.move(b.x + 20, b.y + 20); await pc.locator('.bn-side-menu button').last().click(); await pc.getByRole('menuitem', { name: 'Turn into a database' }).click(); await pc.locator('.embed input[value="Tent"]').waitFor(); await pc.locator('.embed input[value="12.5"]').waitFor(); await pc.locator('.embed button.cell', { hasText: 'Feb 1' }).waitFor(); await shot(pc, 'table-db')
   await pc.locator('.toast button', { hasText: 'Undo' }).click(); await pc.locator('.bn-editor table td', { hasText: 'Rope' }).waitFor(); await poll(() => pc.locator('.embed').count(), 0)
 })
 await finish()

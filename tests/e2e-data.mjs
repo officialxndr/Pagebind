@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { kit } from './kit.mjs'
 import { helpers } from './helpers.mjs'
 const K = await kit(18991), { shot, step, finish } = K
-const { pc, pop, btn, slash, newPage, row, addProp, closePops, cell, addView, poll, val, says } = await helpers(K)
+const { pc, pop, btn, slash, newPage, row, addProp, closePops, cell, setDate, dateIs, addView, poll, val, says } = await helpers(K)
 void [slash, row, addProp, cell, addView, poll, val, says]
 
 await step('add properties, change a type and undo it', async () => {
@@ -39,17 +39,17 @@ await step('sub-items and grouping', async () => {
 await step('timeline: drag, and what waits moves along', async () => {
   await addView('Timeline'); await pc.getByTitle('View settings').click(); await btn(/^Layout/, pop()).click(); await btn('Turn on dependencies', pop()).click(); await closePops()
   await btn('Table').click(); const d = n => { const t = new Date(); t.setDate(t.getDate() + n); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}` }
-  await cell('Slab', 3).locator('input').fill(d(0)); await cell('Walls', 3).locator('input').fill(d(1)); await btn('Waits for of Walls').click(); await btn('Slab', pop()).click(); await closePops()
+  await setDate(cell('Slab', 3), d(0)); await setDate(cell('Walls', 3), d(1)); await btn('Waits for of Walls').click(); await btn('Slab', pop()).click(); await closePops()
   await btn('Timeline').click(); const bar = pc.locator('.tl-bar button[aria-label^="Slab"]'), a = await bar.boundingBox(); await shot(pc, 'timeline')
   await pc.mouse.move(a.x + 12, a.y + 12); await pc.mouse.down(); await pc.mouse.move(a.x + 12 + 38 * 3, a.y + 12, { steps: 5 }); await pc.mouse.up()
-  await btn('Table').click(); await val('Slab', 3, d(3)); await val('Walls', 3, d(4))
+  await btn('Table').click(); await dateIs('Slab', 3, d(3)); await dateIs('Walls', 3, d(4))
 })
 await step('dates that run to another date', async () => {
   const d = n => { const t = new Date(); t.setDate(t.getDate() + n); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}` }, bar = () => pc.locator('.tl-bar').filter({ has: pc.locator('button[aria-label^="Slab"]') })
   await btn('Timeline').click(); const one = await bar().boundingBox(), g = await bar().locator('.grip.r').boundingBox(); await pc.mouse.move(g.x + 3, g.y + 8); await pc.mouse.down(); await pc.mouse.move(g.x + 3 + 38 * 2, g.y + 8, { steps: 5 }); await pc.mouse.up(); await poll(async () => Math.round(((await bar().boundingBox()).width - one.width) / 38), 2)
-  await btn('Table').click(); const c = cell('Slab', 3).locator('button.cell'); assert.match(await c.innerText(), /→/); await c.click(); await poll(() => pop().getByLabel('End of Due').inputValue(), d(5)); await shot(pc, 'date-range'); await pop().getByLabel('Start of Due').fill(d(4)); await poll(() => pop().getByLabel('End of Due').inputValue(), d(6)); await closePops()
+  await btn('Table').click(); const c = cell('Slab', 3).locator('button.cell'); assert.match(await c.innerText(), /→/); await c.click(); const us = n => d(n).replace(/(\d+)-(\d+)-(\d+)/, '$2/$3/$1'); await poll(() => pop().getByLabel('End', { exact: true }).inputValue(), us(5)); await shot(pc, 'date-range'); await pop().getByLabel('Start', { exact: true }).fill(d(4)); await pop().getByLabel('End', { exact: true }).fill(us(6)); await pc.keyboard.press('Enter'); await poll(() => pc.locator('.pop').count(), 0); await c.click(); await poll(() => pop().getByLabel('Start', { exact: true }).inputValue(), us(4)); await poll(() => pop().getByLabel('End', { exact: true }).inputValue(), us(6)); await closePops()
   await addView('Calendar'); await btn('Next month').waitFor(); const seen = async () => { let n = await pc.locator('.event', { hasText: 'Slab' }).count(); if (n < 3) { await btn('Next month').click(); n = Math.max(n, await pc.locator('.event', { hasText: 'Slab' }).count()); await btn('Previous month').click() } return n }; await poll(seen, 3); await shot(pc, 'calendar-range')
-  await btn('Table').click(); await c.click(); await btn('Remove the end', pop()).click(); await closePops(); await val('Slab', 3, d(4)); await cell('Slab', 3).locator('input').fill(d(3))
+  await btn('Table').click(); await c.click(); await pop().getByLabel('End date').uncheck(); await closePops(); await dateIs('Slab', 3, d(4)); await setDate(cell('Slab', 3), d(3))
 })
 await step('chart, numbers, dashboard', async () => {
   await addView('Chart'); await pc.locator('.bars > div', { hasText: 'Done' }).waitFor(); await btn('Show numbers').click(); await pc.locator('.numbers td', { hasText: 'Done' }).waitFor(); await btn('Show chart').click()
@@ -69,7 +69,7 @@ await step('button and automations', async () => {
   await pc.getByTitle('View settings').click(); await btn(/^Automations/, pop()).click(); await btn('New automation').click(); const d = pc.locator('dialog'); await d.locator('.auto').getByLabel(/^Property/).first().selectOption({ label: 'Status' }); await d.getByLabel('Becomes').selectOption({ label: 'Done' })
   await btn('Add a step', d).click(); await d.locator('.action').getByLabel(/^Property/).selectOption({ label: 'Due' }); await d.getByLabel('How to fill Due').selectOption({ label: 'Tomorrow' }); await shot(pc, 'automation'); await btn('Close', d).click()
   await cell('Roof', 10).getByRole('button', { name: 'Finish' }).click().catch(async () => pc.locator('.grid tbody tr', { has: pc.locator('input[value="Roof"]') }).getByRole('button', { name: 'Finish' }).click())
-  await btn('Status of Roof').getByText('Done').waitFor(); await pc.waitForTimeout(100); const t = new Date(); t.setDate(t.getDate() + 1); await val('Roof', 3, `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`)
+  await btn('Status of Roof').getByText('Done').waitFor(); await pc.waitForTimeout(100); const t = new Date(); t.setDate(t.getDate() + 1); await dateIs('Roof', 3, `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`)
 })
 await step('sprints: plan, then finish and carry over', async () => {
   await pc.getByTitle('View settings').click(); await btn(/^Turn into/, pop()).click(); await btn(/^Tasks in sprints/, pop()).click(); await btn('Sprint of Walls').click(); await btn('Sprint 1', pop()).click(); await btn('Sprint of Slab').click(); await btn('Sprint 1', pop()).click()

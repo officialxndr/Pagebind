@@ -16,7 +16,7 @@ export interface Prop {
   /** Relation: the database it points to. The paired property on the other side only reads this one, so the two can never disagree. */ to?: string; pair?: string; reverse?: boolean; one?: boolean
   /** Rollup: look through this relation, at this property. */ via?: string; of?: string; calc?: Calc
   actions?: Action[]
-  /** Numbers: how to write them, and the most a bar or a rating goes up to. */ format?: string; max?: number
+  /** Numbers and dates: how to write them. For numbers, also the most a bar or a rating goes up to. */ format?: string; max?: number
   /** Dates: also ask for a time of day, and when to remind people. */ time?: boolean; remind?: string; /** Dates: can run to another date. */ range?: boolean; /** IDs: what stands before the number. */ prefix?: string; /** On an item's own page: only when filled in, or not at all. */ show?: 'filled' | 'never'
 }
 export interface FileRef { name: string; url: string }

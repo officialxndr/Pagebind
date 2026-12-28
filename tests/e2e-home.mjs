@@ -3,14 +3,14 @@ import assert from 'node:assert/strict'
 import { kit } from './kit.mjs'
 import { helpers } from './helpers.mjs'
 const K = await kit(19013), { shot, step, finish, errors } = K
-const { pc, pop, btn, slash, newPage, row, addProp, closePops, cell, poll } = await helpers(K)
+const { pc, pop, btn, slash, newPage, row, addProp, closePops, cell, setDate, dateIs, poll } = await helpers(K)
 const day = n => { const t = new Date(); t.setDate(t.getDate() + n); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}` }
 const open = n => pc.locator('.tree .node', { hasText: n }).first().locator('a').click(), editor = () => pc.locator('.main .bn-editor').first(), home = () => btn('Home', pc.locator('.side-top')).click()
 
 await step('home shows what is waiting, and ticks it off', async () => {
   await home(); await pc.getByText('Nothing is waiting for you').waitFor(); await pc.locator('.recent a', { hasText: 'Welcome' }).waitFor(); await shot(pc, 'h-empty')
   await newPage('Database', 'Chores'); for (const n of ['Bins', 'Windows', 'Gutters', 'Attic', 'Far off']) await row(n)
-  for (const [n, d] of [['Bins', -2], ['Windows', 0], ['Gutters', 3], ['Far off', 40]]) await cell(n, 3).locator('input').fill(day(d)); await btn('Who of Attic').click(); await btn('Ann', pop()).click()
+  for (const [n, d] of [['Bins', -2], ['Windows', 0], ['Gutters', 3], ['Far off', 40]]) await setDate(cell(n, 3), day(d)); await btn('Who of Attic').click(); await btn('Ann', pop()).click()
   await home(); const part = n => pc.locator('.waiting section', { hasText: n }); await part('Late').getByText('Bins').waitFor(); await part('Today').getByText('Windows').waitFor(); await part('Next 7 days').getByText('Gutters').waitFor(); await part('No date yet').getByText('Attic').waitFor(); assert.equal(await pc.getByText('Far off').count(), 0); await shot(pc, 'h-home')
   await btn('Mark Bins as done').click(); await poll(() => part('Late').count(), 0); await pc.locator('.toast button').click(); await part('Late').getByText('Bins').waitFor()
   await btn(/^Windows/).click(); await pc.locator('.peek .props').waitFor(); await pc.locator('.peek').getByLabel('Close', { exact: true }).click(); await pc.locator('.recent a', { hasText: 'Chores' }).click(); await pc.locator('.grid').waitFor()
@@ -29,7 +29,7 @@ await step('move a page, and an item to another database', async () => {
   await pc.getByTitle('Page options').first().click(); await btn('Move to', pop()).click(); await pc.getByLabel('Where to move it').fill('welc'); await shot(pc, 'h-move'); await pc.keyboard.press('Enter'); await pc.locator('.crumbs a', { hasText: 'Welcome' }).waitFor(); await pc.locator('.toast button', { hasText: 'Undo' }).click(); await poll(() => pc.locator('.crumbs a').count(), 0)
   await newPage('Database', 'Garden'); await row('Weeds'); await open('Chores'); await btn('Status of Gutters').click(); await pop().locator('.pop-q').fill('Blocked'); await pc.keyboard.press('Enter'); await btn('Status of Attic').click(); await btn('Blocked', pop()).click(); await closePops()
   for (const n of ['Gutters', 'Attic']) { await cell(n, 0).hover(); await pc.getByRole('checkbox', { name: `Select ${n}` }).click() } await btn('Move to', pc.locator('.picked-bar')).click(); await pc.getByLabel('Where to move it').fill('gard'); await pc.keyboard.press('Enter'); await poll(() => pc.locator('tr[data-row]').count(), 3)
-  await open('Garden'); await btn('Status of Gutters').getByText('Blocked').waitFor(); await btn('Status of Attic').getByText('Blocked').waitFor(); assert.equal(await cell('Gutters', 3).locator('input').inputValue(), day(3)); await btn('Status of Weeds').click(); assert.equal(await btn('Blocked', pop()).count(), 1); await closePops(); await shot(pc, 'h-moved')
+  await open('Garden'); await btn('Status of Gutters').getByText('Blocked').waitFor(); await btn('Status of Attic').getByText('Blocked').waitFor(); await dateIs('Gutters', 3, day(3)); await btn('Status of Weeds').click(); assert.equal(await btn('Blocked', pop()).count(), 1); await closePops(); await shot(pc, 'h-moved')
   await pc.locator('.toast button', { hasText: 'Undo' }).click(); await poll(() => pc.locator('tr[data-row]').count(), 1); await open('Chores'); await btn('Status of Attic').getByText('Blocked').waitFor()
 })
 await step('a page and what is inside it, to another space', async () => {

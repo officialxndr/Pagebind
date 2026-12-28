@@ -5,7 +5,7 @@ import { strToU8, strFromU8, unzipSync, zipSync } from 'fflate'
 import { kit, PNG } from './kit.mjs'
 import { helpers } from './helpers.mjs'
 const K = await kit(18997), { U, device, shot, step, finish } = K
-const { pc, pop, btn, slash, newPage, row, addProp, closePops, cell, poll } = await helpers(K)
+const { pc, pop, btn, slash, newPage, row, addProp, closePops, cell, setDate, poll } = await helpers(K)
 const editor = (w = pc) => w.locator('.main .page > .col .bn-editor').first(), options = (w = pc) => w.locator('.main').getByTitle('Page options').click(), side = pc.locator('.side'), open = async (n, w = pc) => { await w.keyboard.press('Control+k'); await w.getByRole('textbox', { name: 'Search' }).fill(n); await w.locator('.hits button').first().waitFor(); await w.keyboard.press('Enter') }
 const type = async l => { for (const t of l) { await pc.keyboard.type(t); await pc.keyboard.press('Enter') } }, files = l => pc.getByLabel('Files to import').setInputFiles(l), saved = async f => { const [d] = await Promise.all([pc.waitForEvent('download'), f()]); return [d.suggestedFilename(), new Uint8Array(fs.readFileSync(await d.path()))] }
 
@@ -144,7 +144,7 @@ await step('comments in the text', async () => {
 })
 await step('a task given to someone, a mention, and a reminder', async () => {
   await newPage('Database', 'Jobs'); await row('Fix tap'); await btn(/^Who/, cell('Fix tap', 2)).or(cell('Fix tap', 2).locator('button').first()).first().click(); await btn(/Bob/, pop()).click(); await closePops(); await bob.locator('.side .badge', { hasText: '1' }).waitFor()
-  await btn('Property: Due').click(); await pop().getByLabel('Remind').selectOption('week'); await closePops(); const d = new Date(Date.now() + 5 * 864e5), day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; await cell('Fix tap', 3).locator('input').first().fill(day)
+  await btn('Property: Due').click(); await pop().getByLabel('Remind').selectOption('week'); await closePops(); const d = new Date(Date.now() + 5 * 864e5), day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; await setDate(cell('Fix tap', 3), day)
   await bob.locator('.side .badge', { hasText: '2' }).waitFor(); await newPage('Page', 'Shopping'); await editor().click(); await pc.keyboard.type('Ask @Bob'); await pc.getByRole('option', { name: 'Bob', exact: true }).click(); await bob.locator('.side .badge', { hasText: '3' }).waitFor(); await btn(/Inbox/, bob.locator('.side')).click(); assert.equal(await bob.locator('.inbox .new').count(), 3); await shot(bob, 'inbox-3'); await bob.keyboard.press('Escape'); await poll(() => bob.locator('.badge').count(), 0)
 })
 await step('looking only', async () => {

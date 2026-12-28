@@ -17,7 +17,21 @@ export const daysBetween = (a: string, b: string) => Math.round((Date.parse(dayO
 export const onDay = (day: string, was?: string): string => { if (!was || day.length !== 10) return day; const a = startOf(was), b = endOf(was), s = day + a.slice(10); return b === a ? s : `${s}/${addDays(b, daysBetween(a, day))}${b.slice(10)}` }
 export const clock = (d: Date) => d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', hour12: hour12() })
 const DAY = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }), DAY_YEAR = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' }), NUMBER = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 })
-export const showDate = (s: string): string => { if (s.includes('/')) { const a = startOf(s), b = endOf(s); return `${showDate(a)} → ${dayOf(a) === dayOf(b) && b[10] === 'T' ? clock(new Date(b)) : showDate(b)}` } const d = new Date(dayOf(s) + 'T12:00'); return isNaN(+d) ? s : (d.getFullYear() !== new Date().getFullYear() ? DAY_YEAR : DAY).format(d) + (s[10] === 'T' ? `, ${clock(new Date(s))}` : '') }
+/** How a date property can write its dates. The first is used when none is chosen. */
+export const DATES: Record<string, string> = { '': 'Short', full: 'Full date', mdy: 'Month/Day/Year', dmy: 'Day/Month/Year', ymd: 'Year/Month/Day', relative: 'Relative' }
+const FULL = new Intl.DateTimeFormat(undefined, { month: 'long', day: 'numeric', year: 'numeric' })
+const HERE = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date()).map(p => ({ year: 'y', month: 'm', day: 'd' } as Record<string, string>)[p.type] ?? '').join('')
+/** The order day, month and year are typed in: the format's own, or else what is usual where this device is. */
+export const orderOf = (format?: string) => [format, HERE].find(x => x === 'mdy' || x === 'dmy' || x === 'ymd') ?? 'ymd'
+export const numeric = (s: string, order: string) => { const [y, m, d] = dayOf(s).split('-'); return [...order].map(c => c === 'y' ? y : c === 'm' ? m : d).join('/') }
+const written = (s: string, format?: string) => {
+  const d = new Date(dayOf(s) + 'T12:00'); if (isNaN(+d)) return s
+  if (format === 'mdy' || format === 'dmy' || format === 'ymd') return numeric(s, format)
+  if (format === 'full') return FULL.format(d)
+  if (format === 'relative') { const n = daysBetween(iso(), s); if (n >= -1 && n <= 1) return ['Yesterday', 'Today', 'Tomorrow'][n + 1] }
+  return (d.getFullYear() !== new Date().getFullYear() ? DAY_YEAR : DAY).format(d)
+}
+export const showDate = (s: string, format?: string): string => { if (s.includes('/')) { const a = startOf(s), b = endOf(s); return `${showDate(a, format)} → ${dayOf(a) === dayOf(b) && b[10] === 'T' ? clock(new Date(b)) : showDate(b, format)}` } const day = written(s, format); return day === s ? s : day + (s[10] === 'T' ? `, ${clock(new Date(s))}` : '') }
 
 // ---------------------------------------------------------------- reading values
 export const showTime = (t: number) => { const d = new Date(t); return `${showDate(iso(d))}, ${clock(d)}` }
@@ -258,15 +272,22 @@ export function readDay(t: string): string | undefined {
   const d = new Date(/\d{4}/.test(t) ? t : `${t} ${new Date().getFullYear()}`); return isNaN(+d) ? undefined : iso(d)
 }
 const WEEKDAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
+/** A date in numbers, such as 28/12/2026 or 12/28, in the order given. */
+function readNumeric(t: string, order: string) {
+  const m = /^(\d{1,4})[/.-](\d{1,2})(?:[/.-](\d{1,4}))?\.?$/.exec(t); if (!m) return undefined
+  const o = !m[3] ? order.replace('y', '') : m[1].length > 2 ? 'ymd' : order === 'ymd' && m[3].length > 2 ? 'dmy' : order, at = (c: string) => m[o.indexOf(c) + 1]
+  const y = m[3] ? at('y') : String(new Date().getFullYear()), s = `${y.length < 3 ? 2000 + Number(y) : y}-${pad(+at('m'))}-${pad(+at('d'))}`, d = new Date(s + 'T12:00')
+  return !isNaN(+d) && iso(d) === s ? s : undefined
+}
 /** A date as people say it: "tomorrow 9am", "friday at 14:30", "in 2 hours", "5 March". */
-export function readWhen(t: string, now = new Date()): string | undefined {
+export function readWhen(t: string, now = new Date(), /** How numbers are ordered, if they may be read as a date. */ order?: string): string | undefined {
   t = t.trim().toLowerCase().replace(/\s+/g, ' '); if (!t) return undefined
   const today = iso(now), full = (d: Date) => `${iso(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`, soon = /^in (?:(\d{1,3})|an?) (minute|min|hour|day|week|month)s?$/.exec(t)
   if (soon) { const n = Number(soon[1] ?? 1), d = new Date(now); if (soon[2].startsWith('min')) { d.setMinutes(d.getMinutes() + n); return full(d) } if (soon[2] === 'hour') { d.setHours(d.getHours() + n); return full(d) } if (soon[2] === 'month') { d.setMonth(d.getMonth() + n); return iso(d) } return addDays(today, n * (soon[2] === 'week' ? 7 : 1)) }
   let time = ''; const c = /(?:^|\s)(?:at )?(?:(\d{1,2})(?::(\d\d))? ?(am|pm)|(\d{1,2}):(\d\d)|(noon|midday))$/.exec(t)
   if (c) { let h = c[6] ? 12 : Number(c[1] ?? c[4]); const m = Number(c[2] ?? c[5] ?? 0); if (c[3]) { if (h < 1 || h > 12) return undefined; h = h % 12 + (c[3] === 'pm' ? 12 : 0) } if (h > 23 || m > 59) return undefined; time = `T${pad(h)}:${pad(m)}`; t = t.slice(0, c.index).replace(/,$/, '').trim() }
   const w = /^(?:next |on |this )?([a-z]+)$/.exec(t)?.[1] ?? '', i = w.length > 2 ? WEEKDAYS.findIndex(d => d.startsWith(w)) : -1
-  let day = !t ? time && time <= full(now).slice(10) ? addDays(today, 1) : today : t === 'today' ? today : t === 'tonight' ? (time ||= 'T20:00', today) : /^tom(o(r(r(ow?)?)?)?)?$/.test(t) ? addDays(today, 1) : t === 'yesterday' ? addDays(today, -1) : t === 'next week' ? addDays(today, 7) : i >= 0 ? addDays(today, (i - now.getDay() + 6) % 7 + 1) : readDay(t)
+  let day = !t ? time && time <= full(now).slice(10) ? addDays(today, 1) : today : t === 'today' ? today : t === 'tonight' ? (time ||= 'T20:00', today) : /^tom(o(r(r(ow?)?)?)?)?$/.test(t) ? addDays(today, 1) : t === 'yesterday' ? addDays(today, -1) : t === 'next week' ? addDays(today, 7) : i >= 0 ? addDays(today, (i - now.getDay() + 6) % 7 + 1) : order && /^[\d/.-]+$/.test(t) ? readNumeric(t, order) : readDay(t)
   return day && day + time
 }
 export function readNumber(t: string) { const c = t.replace(/[\s,_%$€£¥]/g, ''); return c && Number.isFinite(Number(c)) ? Number(c) : undefined }

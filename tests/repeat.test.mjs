@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { build } from 'esbuild'
 globalThis.window ??= globalThis; globalThis.location ??= { href: 'http://x/', protocol: 'http:', hash: '', pathname: '/' }; globalThis.addEventListener ??= () => {}
 const { outputFiles } = await build({ entryPoints: ['src/values.ts'], bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent' })
-const { nextDay, isDay, onDay, showDate, spanOf, readDay, passes, readWhen, dateBucket, regrouped, addDays, valueOf } = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'))
+const { nextDay, isDay, onDay, showDate, spanOf, readDay, passes, readWhen, numeric, orderOf, dateBucket, regrouped, addDays, valueOf } = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'))
 const cases = [
   ['the day after', '2026-12-31', { every: 'day', n: 1 }, '2026-12-01', '2027-01-01'], ['late, so after today', '2026-12-01', { every: 'week', n: 1 }, '2026-12-26', '2026-12-29'], ['Friday to Monday', '2026-12-25', { every: 'workday', n: 1 }, '2026-12-01', '2026-12-28'],
   ['the 31st in a short month', '2027-01-31', { every: 'month', n: 1 }, '2027-01-01', '2027-02-28'], ['and back to the 31st', '2027-02-28', { every: 'month', n: 1, day: 31 }, '2027-01-01', '2027-03-31'], ['a leap day, yearly', '2028-02-29', { every: 'month', n: 12, day: 29 }, '2028-01-01', '2029-02-28'], ['with a time', '2026-12-25T09:30', { every: 'week', n: 2 }, '2026-12-01', '2027-01-08'], ['done early', '2027-03-10', { every: 'week', n: 1 }, '2026-12-26', '2027-03-17']]
@@ -19,6 +19,12 @@ test('dates that run to another date', () => {
 test('dates as people say them', () => {
   const at = new Date(2026, 11, 23, 15, 5) // a Wednesday
   for (const [t, want] of [['today', '2026-12-23'], ['tomorrow 9am', '2026-12-24T09:00'], ['tom', '2026-12-24'], ['friday at 14:30', '2026-12-25T14:30'], ['wed', '2026-12-30'], ['in 2 hours', '2026-12-23T17:05'], ['in an hour', '2026-12-23T16:05'], ['in 3 days', '2026-12-26'], ['5pm', '2026-12-23T17:00'], ['9am', '2026-12-24T09:00'], ['next week', '2026-12-30'], ['12am', '2026-12-24T00:00'], ['noon', '2026-12-24T12:00'], ['tonight', '2026-12-23T20:00'], ['2027-01-04 08:15', '2027-01-04T08:15'], ['lunch', undefined], ['25:00', undefined], ['13pm', undefined], ['', undefined]]) assert.equal(readWhen(t, at), want, t)
+})
+test('dates in numbers follow the chosen order', () => {
+  const at = new Date(2026, 11, 23, 15, 5), y = new Date().getFullYear()
+  for (const [t, order, want] of [['12/28/2026', 'mdy', '2026-12-28'], ['28/12/2026', 'dmy', '2026-12-28'], ['28.12.26', 'dmy', '2026-12-28'], ['2026/12/28', 'mdy', '2026-12-28'], ['2026-12-28', 'dmy', '2026-12-28'], ['3/4', 'mdy', `${y}-03-04`], ['3/4', 'dmy', `${y}-04-03`], ['12/28/2026 9am', 'mdy', '2026-12-28T09:00'], ['28/12/2026', 'mdy', undefined], ['2/30/2027', 'mdy', undefined], ['12', 'mdy', undefined], ['tomorrow', 'dmy', '2026-12-24']]) assert.equal(readWhen(t, at, order), want, `${t} as ${order}`)
+  for (const o of ['mdy', 'dmy', 'ymd']) assert.equal(readWhen(numeric('2027-03-04', o), at, o), '2027-03-04')
+  assert.equal(orderOf('dmy'), 'dmy'); assert.match(orderOf('full'), /^(mdy|dmy|ymd)$/); assert.equal(showDate('2027-03-04', 'dmy'), '04/03/2027'); assert.equal(showDate('2027-03-04/2027-03-06', 'mdy'), '03/04/2027 → 03/06/2027'); assert.equal(showDate(addDays(new Date().toLocaleDateString('sv'), 1), 'relative'), 'Tomorrow')
 })
 test('groups of dates', () => {
   const now = '2026-12-10', name = (d, by) => dateBucket(d, by, now).name

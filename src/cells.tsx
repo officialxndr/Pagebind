@@ -3,9 +3,9 @@ import { ArrowUpRight, CalendarDays, CalendarPlus, Check, CircleDashed, ChevronD
 import { addFile, COLORS, fileUrl, inTrash, statusOptions, type Calc, type FileRef, type Option, type Page, type Person, type Place, type Prop, type PropType, type Space, type Stage } from './space'
 import { newId } from './config'
 import { FUNCTIONS, parse, str, toIds, toNames } from './formula'
-import { byStage, changeType, COMPUTED, dayOf, FORMATS, guessStage, endOf, isDay, newOption, onDay, plain, problem, propsOf, readEmail, readNumber, readPhone, showDate, showNumber, showTime, spanOf, STAGES, startOf, valueOf } from './values'
+import { byStage, changeType, COMPUTED, DATES, FORMATS, guessStage, isDay, newOption, plain, problem, propsOf, readEmail, readNumber, readPhone, showDate, showNumber, showTime, STAGES, valueOf } from './values'
 import { ActionList, runActions } from './actions'
-import { REMIND } from './inbox'
+import { DatePick, reminders } from './dates'
 import { go, Icon, Menu, TextField, titleOf, toast } from './ui'
 
 export const TYPES: Record<PropType, [string, typeof Type]> = {
@@ -40,7 +40,7 @@ export function Draw({ space, prop, v }: { space: Space; prop: Prop; v: any }) {
     case 'place': return <span className="who"><MapPin size={15} />{(v as Place).name}</span>
     case 'checkbox': return <span className="who"><Check size={15} />{prop.name}</span>
   }
-  if (isDay(v)) return <span>{showDate(v)}</span>
+  if (isDay(v)) return <span>{showDate(v, prop.type === 'date' ? prop.format : undefined)}</span>
   if (typeof v === 'number') return prop.format === 'bar' ? <Bar n={v} max={prop.max} /> : prop.format === 'stars' ? <Stars n={v} max={prop.max} name={prop.name} /> : <span className="clip">{showNumber(v, prop)}</span>
   return <span className="clip">{str(v)}</span>
 }
@@ -96,12 +96,10 @@ export const Wrap = createContext(false)
 export function Value({ space, db, prop, v, set, off = false, label }: { space: Space; db: string; prop: Prop; v: any; set: (v: any) => void; off?: boolean; label?: string }) {
   const name = label ?? prop.name, wrap = useContext(Wrap)
   if (prop.type === 'checkbox') return <input type="checkbox" className="check" aria-label={name} disabled={off} checked={!!v} onChange={e => set(e.target.checked || undefined)} />
-  if (prop.type === 'date' && v && (prop.range || v.includes('/'))) {
-    const a = startOf(v), b = v.includes('/') ? endOf(v) : '', one = (which: string, x: string, put: (x: string) => void, min?: string) => <label className="field">{which}<span className="when"><input type="date" aria-label={`${which} of ${name}`} value={x.slice(0, 10)} min={min} onChange={e => put(e.target.value && e.target.value + x.slice(10))} />{(prop.time || x[10] === 'T') && x && <input type="time" aria-label={`${which} time of ${name}`} value={x.slice(11)} onChange={e => put(x.slice(0, 10) + (e.target.value && 'T' + e.target.value))} />}</span></label>
-    return off ? <span className="cell">{showDate(v)}</span> : <Menu className="cell clip" title={showDate(v)} width={prop.time || v.includes('T') ? 330 : 290} label={showDate(v)}>{close => <>{one('Start', a, x => set(x ? b ? onDay(x.slice(0, 10), a.slice(0, 10) + '/' + b).replace(/^[^/]*/, x) : x : undefined))}{one('End', b, x => set(spanOf(a, x)), a.slice(0, 10))}{b && <button className="item" onClick={() => set(a)}><X size={16} />Remove the end</button>}<button className="item" onClick={() => { set(undefined); close() }}><Trash2 size={16} />Clear</button></>}</Menu>
+  if (prop.type === 'date') {
+    const inner = v ? <span className="clip">{showDate(v, prop.format)}</span> : <span className="blank-text">Empty</span>
+    return off ? <div className="cell chips">{inner}</div> : <Menu className="cell chips" title={v ? `${name}: ${showDate(v, prop.format)}` : name} width={290} label={inner}>{close => <DatePick prop={prop} v={v} set={set} put={p => space.setSchema(db, { ...prop, ...p })} close={close} />}</Menu>
   }
-  if (prop.type === 'date') { const d = v ? dayOf(v) : '', t = v?.slice(11) ?? '', day = <input type="date" className={'cell' + (v ? '' : ' blank')} aria-label={name} disabled={off} value={d} onChange={e => set(e.target.value && t ? `${e.target.value}T${t}` : e.target.value)} />
-    return (prop.time || t) && v ? <span className="cell-wrap when">{day}<input type="time" className={'cell' + (t ? '' : ' blank')} aria-label={`Time of ${name}`} disabled={off} value={t} onChange={e => set(e.target.value ? `${d}T${e.target.value}` : d)} /></span> : day }
   if (prop.type === 'number' && prop.format === 'stars') return <Stars n={v} max={prop.max} name={name} set={off ? undefined : set} />
   if (PICKED.includes(prop.type)) {
     const inner = v === undefined ? <span className="blank-text">Empty</span> : <Draw space={space} prop={prop} v={v} />
@@ -118,7 +116,7 @@ export function Cell({ space, db, row, prop }: { space: Space; db: string; row: 
   if (prop.type === 'button') return <button className="btn plain run" disabled={space.readOnly || !prop.actions?.length} title={prop.actions?.length ? undefined : 'Choose what this button does in the property’s settings'} onClick={() => runActions(space, prop.actions ?? [], { row: row.id })}>{prop.name}</button>
   const v = valueOf(space.snap, row, prop)
   if (COMPUTED.includes(prop.type)) { const why = v === undefined && prop.type !== 'created' ? problem(space.snap, row, prop) : ''; return <div className="cell chips made" title={why || undefined}>{why ? <span className="oops">{why}</span> : typeof v === 'boolean' ? (v ? 'Yes' : 'No') : <Show space={space} prop={prop} row={row} />}</div> }
-  return <Value space={space} db={db} prop={prop} v={v} set={x => space.setProp(row.id, prop.id, x)} off={space.readOnly} label={PICKED.includes(prop.type) ? `${prop.name} of ${titleOf(row)}` : prop.name} />
+  return <Value space={space} db={db} prop={prop} v={v} set={x => space.setProp(row.id, prop.id, x)} off={space.readOnly} label={prop.type === 'date' || PICKED.includes(prop.type) ? `${prop.name} of ${titleOf(row)}` : prop.name} />
 }
 
 /** Everything known about an item, on its own page. Properties can be set to stay out of the way there. */
@@ -156,7 +154,7 @@ function PropSettings({ space, db, prop, close, fresh, extra }: { space: Space; 
     <button className="item" onClick={() => setTypes(true)}><I size={16} />Type<span className="end muted">{TYPES[prop.type][0]}</span><ChevronRight size={15} /></button>{extra}
     {['number', 'formula', 'rollup'].includes(prop.type) && <><label className="field">Show numbers as<select value={prop.format ?? ''} onChange={e => put({ format: e.target.value || undefined, max: undefined })}>{Object.entries(FORMATS).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label>{(prop.format === 'bar' || prop.format === 'stars') && <label className="field">{prop.format === 'bar' ? 'A full bar is' : 'Out of'}<TextField inputMode="numeric" value={String(prop.max ?? (prop.format === 'bar' ? 100 : 5))} onSave={t => { const n = readNumber(t); if (n && n > 0) put({ max: prop.format === 'stars' ? Math.min(10, Math.round(n)) : n }) }} /></label>}</>}
     {prop.type === 'id' && <><label className="field">Prefix<TextField value={prop.prefix ?? ''} placeholder="None" onSave={v => put({ prefix: v.trim().replace(/-+$/, '').slice(0, 12) || undefined })} /></label><p className="muted pad">Every item gets the next number by itself, like {prop.prefix || 'TASK'}-12. A number is never used again.</p></>}
-    {prop.type === 'date' && <label className="item"><input type="checkbox" className="check" checked={!!prop.time} onChange={e => put({ time: e.target.checked || undefined })} />Include a time</label>}{prop.type === 'date' && <label className="item"><input type="checkbox" className="check" checked={!!prop.range} onChange={e => put({ range: e.target.checked || undefined })} />Include an end date</label>}{prop.type === 'date' && <label className="field">Remind<select value={prop.remind ?? ''} onChange={e => put({ remind: e.target.value || undefined })}><option value="">Off</option>{Object.entries(REMIND).filter(([k]) => prop.time || !['at', 'quarter', 'hour'].includes(k)).map(([k, [n]]) => <option key={k} value={k}>{n}</option>)}</select></label>}
+    {prop.type === 'date' && <label className="item"><input type="checkbox" className="check" checked={!!prop.time} onChange={e => put({ time: e.target.checked || undefined })} />Include a time</label>}{prop.type === 'date' && <label className="item"><input type="checkbox" className="check" checked={!!prop.range} onChange={e => put({ range: e.target.checked || undefined })} />Include an end date</label>}{prop.type === 'date' && <label className="field">Date format<select value={prop.format ?? ''} onChange={e => put({ format: e.target.value || undefined })}>{Object.entries(DATES).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label>}{prop.type === 'date' && <label className="field">Remind<select value={prop.remind ?? ''} onChange={e => put({ remind: e.target.value || undefined })}><option value="">Off</option>{reminders(!!prop.time, prop.remind).map(([k, [n]]) => <option key={k} value={k}>{n}</option>)}</select></label>}
     {prop.type !== 'button' && <label className="field">On an item’s page<select value={prop.show ?? ''} onChange={e => put({ show: (e.target.value || undefined) as Prop['show'] })}><option value="">Always show</option><option value="filled">Hide when empty</option><option value="never">Always hide</option></select></label>}
     {prop.options && <><h4>{status ? 'Options, and what each counts as' : 'Options'}</h4>{prop.options.map(o => { const edit = (p: Partial<Option> | null) => { const l = p ? prop.options!.map(x => x.id === o.id ? { ...x, ...p } : x) : prop.options!.filter(x => x.id !== o.id); put({ options: status ? byStage(l) : l }) }; return <div key={o.id} className="option"><button className={'swatch c-' + o.color} aria-label={`Change colour of ${o.name}`} onClick={() => edit({ color: COLORS[(COLORS.indexOf(o.color) + 1) % COLORS.length] })} /><TextField aria-label="Option name" value={o.name} onSave={v => v.trim() && edit({ name: v.trim() })} />{status && <select aria-label={`${o.name} counts as`} title="Counts as" value={o.group ?? 'doing'} onChange={e => edit({ group: e.target.value as Stage })}>{Object.entries(STAGES).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>}<button aria-label={`Delete ${o.name}`} onClick={() => edit(null)}><X size={15} /></button></div> })}
       <button className="item" onClick={() => { const l = [...prop.options!, { ...newOption(`Option ${prop.options!.length + 1}`, prop.options!.length), ...(status && { group: 'doing' as Stage }) }]; put({ options: status ? byStage(l) : l }) }}><Plus size={16} />Add an option</button></>}

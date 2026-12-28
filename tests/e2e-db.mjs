@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { kit } from './kit.mjs'
 import { helpers } from './helpers.mjs'
 const K = await kit(18996), { shot, step, finish } = K
-const { pc, pop, btn, newPage, row, addProp, closePops, cell, addView, poll, val, says } = await helpers(K)
+const { pc, pop, btn, newPage, row, addProp, closePops, cell, setDate, addView, poll, val, says } = await helpers(K)
 const col = n => pc.locator('.grid th', { hasText: n }), names = () => pc.locator('.grid tbody .name input').evaluateAll(l => l.map(x => x.value).join()), set = async (r, i, v) => { await cell(r, i).locator('input').first().fill(v); await pc.keyboard.press('Enter') }
 const day = n => { const t = new Date(); t.setDate(t.getDate() + n); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}` }
 
@@ -46,10 +46,10 @@ await step('search in a view, and colour rules', async () => {
   await pc.getByTitle('View settings').click(); await btn(/^Conditional/, pop()).click(); await btn('Add a colour rule', pop()).click(); await pop().getByLabel('Value').selectOption({ label: 'Done' }); await closePops(); await poll(() => pc.locator('.grid tr.hue').count(), 1); await shot(pc, 'hues')
 })
 await step('dates with a time', async () => {
-  await btn('Property: Due').click(); await pop().getByLabel('Include a time').check(); await closePops(); await cell('Slab', 3).locator('input').first().fill(day(0)); await pc.getByLabel('Time of Due').first().fill('14:30')
+  await btn('Property: Due').click(); await pop().getByLabel('Include a time').check(); await closePops(); await setDate(cell('Slab', 3), day(0), '14:30')
   await addView('Calendar'); await pc.locator('.event time').waitFor(); assert.match(await pc.locator('.event').innerText(), /2:30/); const e = await pc.locator('.event').boundingBox(), t = pc.locator(`[data-day="${day(day(0).endsWith('01') ? 1 : -1)}"]`), b = await t.boundingBox()
   await pc.mouse.move(e.x + 10, e.y + 8); await pc.mouse.down(); await pc.mouse.move(b.x + 20, b.y + 50, { steps: 5 }); await pc.mouse.up(); await t.locator('.event time').waitFor(); await shot(pc, 'calendar-time')
-  await btn('Table', pc.locator('.tabs')).click(); assert.equal(await pc.getByLabel('Time of Due').first().inputValue(), '14:30')
+  await btn('Table', pc.locator('.tabs')).click(); assert.match(await cell('Slab', 3).innerText(), /2:30/)
 })
 await step('a long table is drawn in parts', async () => {
   await pc.getByLabel('Files to import').setInputFiles({ name: 'Long.csv', mimeType: 'text/csv', buffer: Buffer.from('Name,Cost\n' + Array.from({ length: 900 }, (_, i) => `Item ${i},${i}`).join('\n')) }); await cell('Item 5', 0).waitFor(); const drawn = () => pc.locator('.grid tbody tr[data-row]').count(); assert.ok(await drawn() < 300, `${await drawn()} rows`); await pc.getByText('900 rows', { exact: true }).waitFor()
