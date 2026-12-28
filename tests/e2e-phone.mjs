@@ -30,6 +30,8 @@ await step('a tap on a row opens it', async () => {
   await btn('New', m.locator('.ops')).tap(); await m.waitForTimeout(200); await m.keyboard.type('Mop'); await m.keyboard.press('Enter'); await poll(title, 'Mop'); await btn('Go back').tap(); await poll(() => m.locator('.grid .name input').evaluateAll(l => l.map(i => i.value).includes('Mop')), true); await shot(m, 'p-table')
 })
 await step('writing tools', async () => {
+  // Someone who starts writing at once in a new page is not sent back to its title
+  await btn('New', bar).tap(); await m.evaluate(() => new MutationObserver((_, o) => { const e = document.querySelector('.bn-editor'); if (e && !document.querySelector('.sheet')) { o.disconnect(); e.focus() } }).observe(document.body, { childList: true, subtree: true })); await btn('Page', m.locator('.sheet')).tap(); await poll(title, ''); await m.waitForTimeout(300); assert.ok(await m.evaluate(() => document.activeElement.matches('.bn-editor'))); await m.evaluate(() => document.activeElement.blur()); await bar.waitFor()
   await btn('New', bar).tap(); await btn('Page', m.locator('.sheet')).tap(); await poll(title, ''); await m.locator('.bn-editor').tap(); const tools = m.getByRole('toolbar', { name: 'Writing tools' }); await tools.waitFor(); assert.ok(await bar.isHidden())
   const kind = () => m.locator('.bn-editor .bn-block-content').first().getAttribute('data-content-type')
   await m.keyboard.type('milk'); await btn('To-do', tools).tap(); await poll(kind, 'checkListItem'); assert.equal(await btn('To-do', tools).getAttribute('aria-pressed'), 'true'); await btn('To-do', tools).tap(); await poll(kind, 'paragraph')
