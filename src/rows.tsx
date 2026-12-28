@@ -1,7 +1,7 @@
 // Picking rows, moving them by hand, and what can be done to them from a right click.
 import { openTab } from './tabs'
 import { useEffect, useRef, useState } from 'react'
-import { Check, Copy, CornerDownRight, FolderInput, GripVertical, Link2, ListChecks, Maximize2, PanelRight, SquarePlus, SquarePen, Trash2, X } from 'lucide-react'
+import { Check, Copy, CornerDownRight, CornerLeftUp, FolderInput, GripVertical, Link2, ListChecks, Maximize2, PanelRight, SquarePlus, SquarePen, Trash2, X } from 'lucide-react'
 import { useSnap, type Page, type Prop, type Space, type View } from './space'
 import { canRegroup, COMPUTED, hueOf, propsOf, regrouped, sortsOf, valueOf } from './values'
 import { Value } from './cells'
@@ -73,17 +73,18 @@ function trashRows(space: Space, rows: Page[]) {
 async function copyRows(space: Space, rows: Page[]) {
   try { let after = rows[rows.length - 1].id; for (const r of rows) { const n = await duplicate(space, r.id, { parent: r.parent, title: `${titleOf(r)} copy` }); if (r.sub) space.set(n, { sub: r.sub }); space.place([n], after, true); after = n } } catch (e: any) { toast(e.message) }
 }
-function RowMenu({ space, rows, close, pick, picked, nest, done }: { space: Space; rows: Page[]; close: () => void; pick: () => void; picked: boolean; nest?: boolean; done: () => void }) {
+export function RowMenu({ space, rows, close, pick, picked, nest, done }: { space: Space; rows: Page[]; close: () => void; /** Only where rows can be picked. */ pick?: () => void; picked?: boolean; nest?: boolean; done?: () => void }) {
   const r = rows[0], many = rows.length > 1 ? ` ${rows.length} items` : '', off = space.readOnly, act = (f: () => void) => () => { close(); f() }
   return <>{!many && <><button className="item" onClick={act(() => openRow(space.id, r.id))}><PanelRight size={16} />Open</button>
     <button className="item" onClick={act(() => go(space.id, r.id))}><Maximize2 size={16} />Open as a full page</button>
     <button className="item wide-only" onClick={act(() => openTab(`#/${space.id}/${r.id}`))}><SquarePlus size={16} />Open in new tab</button>
     <button className="item" onClick={act(() => void navigator.clipboard?.writeText(linkTo(space.id, r.id)).then(() => toast('Link copied.')))}><Link2 size={16} />Copy link</button></>}
-    {!off && <>{!many && <button className="item" onClick={act(pick)}><ListChecks size={16} />{picked ? 'Unselect' : 'Select'}</button>}
+    {!off && <>{!many && pick && <button className="item" onClick={act(pick)}><ListChecks size={16} />{picked ? 'Unselect' : 'Select'}</button>}
       {!many && nest && <button className="item" onClick={act(() => { const id = space.add({ parent: r.parent, kind: 'row', sub: r.id }); setTimeout(() => document.querySelector<HTMLInputElement>(`tr[data-row="${id}"] .name input`)?.focus(), 30) })}><CornerDownRight size={16} />Add a sub-item</button>}
+      {!many && r.sub && space.snap.pages[r.sub] && <button className="item" onClick={act(() => { const was = r.sub; space.set(r.id, { sub: undefined }); toast(`“${titleOf(r)}” stands on its own now.`, { label: 'Undo', run: () => space.set(r.id, { sub: was }) }) })}><CornerLeftUp size={16} /><span className="clip">Take out of {titleOf(space.snap.pages[r.sub])}</span></button>}
       <button className="item" onClick={act(() => void copyRows(space, rows))}><Copy size={16} />Duplicate{many}</button>
-      <button className="item" onClick={act(() => { askWhere(space, rows.map(r => r.id)); done() })}><FolderInput size={16} />Move{many} to</button>
-      <button className="item danger" onClick={act(() => { trashRows(space, rows); done() })}><Trash2 size={16} />Move{many} to trash</button></>}</>
+      <button className="item" onClick={act(() => { askWhere(space, rows.map(r => r.id)); done?.() })}><FolderInput size={16} />Move{many} to</button>
+      <button className="item danger" onClick={act(() => { trashRows(space, rows); done?.() })}><Trash2 size={16} />Move{many} to trash</button></>}</>
 }
 
 /** The grip and tick box beside a row. */

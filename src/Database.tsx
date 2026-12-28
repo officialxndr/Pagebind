@@ -1,6 +1,6 @@
 import { flushSync } from 'react-dom'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeftToLine, ArrowRightToLine, ArrowUpDown, CalendarDays, ArrowDownAZ, ArrowUpAZ, ChartColumn, Check, ChevronDown, ChevronLeft, ChevronRight, Columns3, Copy, CornerDownRight, Flag, GalleryVerticalEnd, GanttChart, LayoutDashboard, EyeOff, LayoutTemplate, List, ListFilter, MapPinned, Newspaper, Plus, Search, Settings2, Star, Table2, TextCursorInput, Trash2, X } from 'lucide-react'
+import { ArrowLeftToLine, ArrowRightToLine, ArrowUpDown, CalendarDays, ArrowDownAZ, ArrowUpAZ, ChartColumn, Check, ChevronDown, ChevronLeft, ChevronRight, Columns3, Copy, CornerDownRight, Flag, GalleryVerticalEnd, GanttChart, LayoutDashboard, EyeOff, LayoutTemplate, List, ListFilter, MapPinned, Newspaper, Plus, Search, Settings2, Star, Table2, TextCursorInput, Trash2, X, MoreHorizontal } from 'lucide-react'
 import { COLORS, inTrash, kids, useSnap, type FileRef, type Filter, type Option, type Stage, type Page, type Prop, type PropType, type Sort, type Space, type View, type ViewType } from './space'
 import { intoWeek, newId } from './config'
 import { pageState, useTexts } from './local'
@@ -9,8 +9,8 @@ import { AddProp, Avatar, Cell, Chip, PropHead, relate, Show, Wrap } from './cel
 import { Automations, templatesOf } from './actions'
 import { CoverOf } from './covers'
 import { copyBody } from './templates'
-import { Handle, PickedBar, useRows, type Rows } from './rows'
-import { Dialog, Glyph, go, Icon, Menu, openRow, Resizer, rightClick, startDrag, TextField, titleOf, toast } from './ui'
+import { Handle, PickedBar, useRows, type Rows, RowMenu } from './rows'
+import { Dialog, Glyph, go, Icon, Menu, openRow, Resizer, rightClick, startDrag, TextField, titleOf, toast, trashPage } from './ui'
 import { arrows, pasteCells, readCells } from './sheet'
 import { Timeline } from './Timeline'
 import { ChartView, Dashboard } from './Charts'
@@ -194,7 +194,7 @@ function TableView({ space, db, view, rows, props, add, save, ctl }: VP) {
   const line = (r: Page, depth: number, path: string[], col?: string): React.ReactNode[] => { const subs = path.includes(r.id) ? [] : under.get(r.id) ?? [], open = !shut[r.id]
     return [<tr key={r.id} data-row={r.id} {...ctl?.at(r, col)} className={ctl?.look(r).trim() || undefined}><td {...wide('title')} className={'name ' + wide('title').className}>{ctl && !off && <Handle row={r} ctl={ctl} />}<div className="name-cell" style={{ paddingLeft: depth * 22 }}>
       {under.size > 0 && <button className="twist" style={{ visibility: subs.length ? undefined : 'hidden' }} aria-label={`${open ? 'Hide' : 'Show'} sub-items of ${titleOf(r)}`} aria-expanded={open} onClick={() => setShut({ ...shut, [r.id]: open })}><ChevronRight size={15} /></button>}
-      {off ? <RowTitle space={space} row={r} /> : <><TextField tall={view.wrap} className="cell" aria-label="Name" placeholder="Untitled" value={r.title} onSave={v => space.set(r.id, { title: v })} />{!view.flat && <button className="open sub" aria-label={`Add a sub-item to ${titleOf(r)}`} title="Add a sub-item" onClick={() => { setShut({ ...shut, [r.id]: false }); focusRow(add(g && canRegroup(g) && !g.reverse ? { [g.id]: r.props[g.id] } : {}, false, { sub: r.id })) }}><CornerDownRight size={14} /></button>}<button className="open" onClick={() => openRow(space.id, r.id, view)}>Open</button></>}</div></td>
+      {off ? <RowTitle space={space} row={r} /> : <><TextField tall={view.wrap} className="cell" aria-label="Name" placeholder="Untitled" value={r.title} onSave={v => space.set(r.id, { title: v })} />{!view.flat && <button className="open sub" aria-label={`Add a sub-item to ${titleOf(r)}`} title="Add a sub-item" onClick={() => { setShut({ ...shut, [r.id]: false }); focusRow(add(g && canRegroup(g) && !g.reverse ? { [g.id]: r.props[g.id] } : {}, false, { sub: r.id })) }}><CornerDownRight size={14} /></button>}{depth > 0 && <button className="open sub bin" aria-label={`Move ${titleOf(r)} to trash`} title="Move to trash" onClick={() => trashPage(space, r.id)}><Trash2 size={14} /></button>}<button className="open" onClick={() => openRow(space.id, r.id, view)}>Open</button></>}</div></td>
       {props.map(p => <td key={p.id} {...wide(p.id)}><Cell space={space} db={db.id} row={r} prop={p} /></td>)}{!off && <td />}</tr>, ...(open ? subs.flatMap(x => line(x, depth + 1, [...path, r.id], col)) : [])] }
   const paste = (e: React.ClipboardEvent<HTMLElement>) => {
     const t = e.clipboardData.getData('text/plain'), td = (e.target as HTMLElement).closest('td'), tr = td?.closest<HTMLElement>('tr[data-row]'); if (off || !td || !tr || !e.currentTarget.contains(td) || !/[\t\n]/.test(t.replace(/\r?\n$/, ''))) return
@@ -280,6 +280,6 @@ export function SubItems({ space, row }: { space: Space; row: Page }) {
   const s = space.snap, list = Object.values(s.pages).filter(p => p.sub === row.id && p.parent === row.parent && p.kind === 'row' && !p.trashed).sort((a, b) => a.order - b.order), up = row.sub && s.pages[row.sub] && !inTrash(s, row.sub) ? s.pages[row.sub] : undefined, db = s.pages[row.parent ?? '']
   if (space.readOnly && !list.length && !up) return null
   return <section className="subs">{up && <div className="part-of"><span className="muted">Part of</span><RowTitle space={space} row={up} />{!space.readOnly && <button className="ghost-btn" aria-label="Take it out" title="Take it out" onClick={() => space.set(row.id, { sub: undefined })}><X size={15} /></button>}</div>}
-    {!!list.length && <h4>Sub-items, {list.filter(r => isDone(db, r)).length} of {list.length} done</h4>}{list.map(r => <div key={r.id} className="part-of"><RowTitle space={space} row={r} />{statusProp(db) && <Show space={space} prop={statusProp(db)!} row={r} />}</div>)}
+    {!!list.length && <h4>Sub-items, {list.filter(r => isDone(db, r)).length} of {list.length} done</h4>}{list.map(r => <div key={r.id} className="part-of" onContextMenu={e => rightClick(e, 230, close => <RowMenu space={space} rows={[r]} close={close} />)}><RowTitle space={space} row={r} />{statusProp(db) && <Show space={space} prop={statusProp(db)!} row={r} />}{!space.readOnly && <span className="sub-acts"><button className="ghost-btn" aria-label={`Move ${titleOf(r)} to trash`} title="Move to trash" onClick={() => trashPage(space, r.id)}><Trash2 size={15} /></button><Menu className="ghost-btn" width={230} title={`More for ${titleOf(r)}`} label={<MoreHorizontal size={16} />}>{close => <RowMenu space={space} rows={[r]} close={close} />}</Menu></span>}</div>)}
     {!space.readOnly && <button className="add-row" onClick={() => space.add({ parent: row.parent, kind: 'row', sub: row.id, title: 'New sub-item' })}><Plus size={16} />Add a sub-item</button>}</section>
 }

@@ -33,6 +33,8 @@ await step('relation works from both sides, and a rollup adds up', async () => {
 })
 await step('sub-items and grouping', async () => {
   await cell('Walls', 0).hover(); await btn('Add a sub-item to Walls').click(); await pc.waitForTimeout(100); await pc.keyboard.type('Studs'); await pc.keyboard.press('Enter'); const pad = await cell('Studs', 0).locator('.name-cell').evaluate(e => e.style.paddingLeft); assert.equal(pad, '22px')
+  await cell('Studs', 0).hover(); await shot(pc, 'sub-row'); await btn('Move Studs to trash').click(); await poll(() => pc.locator('.grid input[value="Studs"]').count(), 0); await pc.locator('.toast button').click(); await cell('Studs', 0).waitFor()
+  await cell('Walls', 0).hover(); await btn('Open', cell('Walls', 0)).click(); const part = pc.locator('.subs .part-of', { hasText: 'Studs' }); await part.hover(); await shot(pc, 'sub-page'); await part.getByLabel('More for Studs').click(); await btn('Take out of Walls', pop()).click(); await poll(() => part.count(), 0); await pc.locator('.toast button').click(); await part.hover(); await btn('Move Studs to trash', part).click(); await poll(() => part.count(), 0); await pc.locator('.toast button').click(); await part.waitFor(); await pc.locator('.peek').getByLabel('Close', { exact: true }).click()
   await btn('Hide sub-items of Walls').click(); assert.equal(await pc.locator('.grid input[value="Studs"]').count(), 0); await btn('Show sub-items of Walls').click()
   await pc.getByTitle('View settings').click(); await btn(/^Group/, pop()).click(); await pop().getByLabel('Group by').selectOption({ label: 'Status' }); await closePops(); await pc.locator('.grid tr.group', { hasText: 'Done' }).waitFor(); await shot(pc, 'table-grouped')
 })
