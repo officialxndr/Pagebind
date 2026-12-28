@@ -1,11 +1,11 @@
 import { useSyncExternalStore } from 'react'
-import { inDesktop, inPanel, newId } from './config'
+import { inApp, inPanel, newId } from './config'
 
 /** Several pages open at once. The browser's own history runs through all of them, so Back also returns to the tab it was in. */
 export interface Tab { id: string; /** Where it is: "#/space/page". */ at: string }
 const KEY = 'homeleaf-tabs', OK = /^#\/[\w-]+(\/[\w-]*)*$/
 /** An app window of its own, without a browser's buttons, tabs and keys. */
-export const ownWindow = inDesktop || matchMedia('(display-mode: standalone)').matches
+export const ownWindow = inApp || matchMedia('(display-mode: standalone)').matches
 let state: { tabs: Tab[]; here: string } = { tabs: [], here: '' }, closed: { at: string; i: number }[] = []
 const subs = new Set<() => void>(), scrolls = new Map<string, number>(); let want = 0
 export const useTabs = () => useSyncExternalStore(f => (subs.add(f), () => subs.delete(f)), () => state)

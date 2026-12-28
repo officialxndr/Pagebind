@@ -12,7 +12,10 @@ fs.writeFileSync('public/icon.svg', app)
 const b = await chromium.launch({ channel: process.env.CHANNEL ?? 'chrome' }), p = await b.newPage()
 const png = async (s, size, to) => { await p.setViewportSize({ width: size, height: size }); await p.setContent(`<style>*{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${s}`); await p.screenshot({ path: to, omitBackground: true }) }
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pagebind-icons-'))
-await png(app, 192, 'public/icon-192.png'); await png(app, 512, 'public/icon-512.png'); await png(full, 512, 'public/icon-maskable.png'); await png(app, 1024, tmp + '/icon.png'); await b.close()
+await png(app, 192, 'public/icon-192.png'); await png(app, 512, 'public/icon-512.png'); await png(full, 512, 'public/icon-maskable.png'); await png(app, 1024, tmp + '/icon.png')
+// iPhones round the corners themselves, and the App Store refuses an icon that could be see-through. Pictures without see-through parts are written without it.
+for (const f of fs.readdirSync('src-tauri/icons/ios')) { const [, n, x] = /-([\d.]+)(?:x[\d.]+)?@(\d)x/.exec(f); await png(svg(0.72, 0), Math.round(n * x), 'src-tauri/icons/ios/' + f) }
+await b.close()
 execFileSync(process.execPath, ['node_modules/@tauri-apps/cli/tauri.js', 'icon', tmp + '/icon.png', '-o', tmp + '/out'], { stdio: 'ignore' })
-for (const f of fs.readdirSync('src-tauri/icons')) if (fs.existsSync(`${tmp}/out/${f}`)) fs.copyFileSync(`${tmp}/out/${f}`, 'src-tauri/icons/' + f); else console.log('not redrawn:', f)
+for (const f of fs.readdirSync('src-tauri/icons').filter(f => f !== 'ios')) if (fs.existsSync(`${tmp}/out/${f}`)) fs.copyFileSync(`${tmp}/out/${f}`, 'src-tauri/icons/' + f); else console.log('not redrawn:', f)
 fs.rmSync(tmp, { recursive: true })

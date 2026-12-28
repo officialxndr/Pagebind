@@ -1,6 +1,7 @@
 // Bringing pages in from other apps, and taking them out as ordinary files.
 import { addFile, COLORS, fileBlob, inTrash, type Option, type Page, type Prop, type PropType, type Space } from './space'
 import { newId } from './config'
+import { keepFile } from './keep'
 import { isDay, iso, kindOf, plain, propsOf, readDay, readEmail, readNumber, spanOf, staged, valueOf } from './values'
 import { TINT, isNotion, openPage, tablesOf, toMarkdown, unsafe, type Linked, type Read } from './notion'
 import { titleOf } from './ui'
@@ -198,7 +199,7 @@ export async function bringIn(space: Space, files: File[], parent: string | null
 
 // ---------------------------------------------------------------- taking out
 export const fileName = (s: string) => s.replace(/[\\/:*?"<>|\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().replace(/\.+$/, '').slice(0, 80) || 'Untitled'
-export function save(name: string, data: BlobPart, type: string) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60_000) }
+export function save(name: string, data: BlobPart, type: string) { void keepFile(name, new Blob([data], { type })) }
 
 /** A page with everything inside it, or a whole space, as Markdown. One page on its own is a single file, more becomes a zip. */
 export async function takeOut(space: Space, id: string | null) {

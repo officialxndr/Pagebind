@@ -1,9 +1,12 @@
 mod back;
+#[cfg_attr(desktop, allow(dead_code, unused_macros))]
+mod keep;
 #[cfg(desktop)]
 mod update;
 use std::net::TcpListener;
 use std::sync::Mutex;
 use std::time::Duration;
+#[cfg(desktop)]
 use tauri::Manager;
 
 /// Google sends people back to this computer after they sign in. This is where the app listens for that, and only then.
@@ -27,6 +30,7 @@ async fn google_wait(back: tauri::State<'_, Back>) -> Result<String, String> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    #[cfg_attr(mobile, allow(unused_mut))]
     let mut app = tauri::Builder::default();
     #[cfg(desktop)]
     {
@@ -46,6 +50,8 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             google_listen,
             google_wait,
+            #[cfg(mobile)]
+            keep::keep_file,
             #[cfg(desktop)]
             update::update_look,
             #[cfg(desktop)]

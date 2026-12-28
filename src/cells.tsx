@@ -1,6 +1,8 @@
 import { createContext, Fragment, useContext, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, CalendarDays, CalendarPlus, Check, CircleDashed, ChevronDown, ChevronLeft, ChevronRight, Clock, Download, Hash, IdCard, Link2, ListChecks, Mail, MapPin, Paperclip, Phone, Plus, Sigma, SquareFunction, SquareMousePointer, Star, Tag, Trash2, Type, Upload, UserRound, UserRoundPen, UserRoundPlus, X } from 'lucide-react'
-import { addFile, COLORS, fileUrl, inTrash, statusOptions, type Calc, type FileRef, type Option, type Page, type Person, type Place, type Prop, type PropType, type Space, type Stage } from './space'
+import { inPhone } from './config'
+import { keepFile } from './keep'
+import { addFile, COLORS, fileBlob, fileUrl, inTrash, statusOptions, type Calc, type FileRef, type Option, type Page, type Person, type Place, type Prop, type PropType, type Space, type Stage } from './space'
 import { newId } from './config'
 import { FUNCTIONS, parse, str, toIds, toNames } from './formula'
 import { byStage, changeType, COMPUTED, DATES, FORMATS, guessStage, isDay, newOption, plain, problem, propsOf, readEmail, readNumber, readPhone, showDate, showNumber, showTime, STAGES, valueOf } from './values'
@@ -69,7 +71,7 @@ function Choose({ space, db, prop, v, set, close }: { space: Space; db: string; 
     {!hits.length && !canAdd && <p className="muted pad">{person ? 'Nobody by that name.' : rel ? 'Type a name to add the first one.' : 'Type to add the first option.'}</p>}</>
 }
 
-export async function download(f: FileRef) { try { const a = document.createElement('a'); a.href = await fileUrl(f.url); a.download = f.name; if (!f.url.startsWith('hl-file:')) { a.target = '_blank'; a.rel = 'noreferrer' } a.click() } catch (e: any) { toast(e.message) } }
+export async function download(f: FileRef) { try { if (inPhone) { if (f.url.startsWith('hl-file:')) await keepFile(f.name, await fileBlob(f.url)); else window.open(f.url); return } const a = document.createElement('a'); a.href = await fileUrl(f.url); a.download = f.name; if (!f.url.startsWith('hl-file:')) { a.target = '_blank'; a.rel = 'noreferrer' } a.click() } catch (e: any) { toast(e.message) } }
 function Files({ space, v = [], set, off }: { space: Space; v?: FileRef[]; set: (v: any) => void; off: boolean }) {
   const input = useRef<HTMLInputElement>(null), [busy, setBusy] = useState(false), now = useRef(v); now.current = v
   return <>{v.map((f, i) => <div key={i} className="pick"><button className="item" onClick={() => download(f)}><Download size={16} /><span className="clip">{f.name}</span></button>{!off && <button className="ghost-btn" aria-label={`Remove ${f.name}`} onClick={() => set(v.filter((_, j) => j !== i))}><X size={16} /></button>}</div>)}

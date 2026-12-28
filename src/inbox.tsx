@@ -4,7 +4,7 @@ import { AtSign, Bell, BellRing, MessageSquare, UserRoundCheck, X } from 'lucide
 import { DefaultThreadStoreAuth } from '@blocknote/core/comments'
 import { YjsThreadStore } from '@blocknote/core/yjs'
 import { inTrash, useSnap, type Page, type Prop, type Space } from './space'
-import { config, inDesktop, prefs, setConfig, useConfig } from './config'
+import { config, inApp, prefs, setConfig, useConfig } from './config'
 import { isDay, isDone, propsOf, showDate, showTime } from './values'
 import { Dialog, go, Icon, titleOf, toast } from './ui'
 
@@ -57,7 +57,7 @@ export function useNews(space: Space) {
 }
 const ICONS = { note: MessageSquare, call: AtSign, given: UserRoundCheck, due: Bell }
 export function Inbox({ space, news, onClose }: { space: Space; news: { list: News[]; seen: number }; onClose: () => void }) {
-  const [since] = useState(news.seen), [ask, setAsk] = useState(() => !inDesktop && 'Notification' in window && Notification.permission === 'default')
+  const [since] = useState(news.seen), [ask, setAsk] = useState(() => !inApp && 'Notification' in window && Notification.permission === 'default')
   useEffect(() => { const now = Date.now(); if (space.readOnly) setConfig({ seen: now }); else space.doc.transact(() => space.meta.set('seen:' + config.me?.id, now), 'star') }, [space])
   return <Dialog className="finder inbox" label="Inbox" onClose={onClose}><div className="dialog-head"><h2>Inbox</h2><button className="ghost-btn" aria-label="Close" onClick={onClose}><X size={19} /></button></div>
     <div className="hits">{news.list.map(n => { const I = ICONS[n.kind], p = space.snap.pages[n.page]; return <button key={n.key} onClick={() => { onClose(); go(space.id, n.page) }}><I size={18} /><span><b><Icon page={p} size={15} />{titleOf(p)}</b><small>{line(space, n)}</small></span><time className="end muted">{showTime(n.at)}</time>{n.at > since && <i className="new" title="New" />}</button> })}

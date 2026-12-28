@@ -1,13 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Database as DbIcon, FileText } from 'lucide-react'
-import { config, inDesktop, setConfig } from './config'
+import { config, inApp, setConfig } from './config'
 import type { Page, Space } from './space'
 import { isPicture } from './picture'
 import { openTab, wantsTab } from './tabs'
 
 /** The address of a page, or of one block in it. The desktop app's own address means nothing elsewhere, so there it is the server's. */
-export const linkTo = (space: string, page: string, block?: string) => `${inDesktop && config.server ? config.server.url : location.href.replace(/[?#].*/, '')}#/${space}/${page}${block ? '//' + block : ''}`
+export const linkTo = (space: string, page: string, block?: string) => `${inApp && config.server ? config.server.url : location.href.replace(/[?#].*/, '')}#/${space}/${page}${block ? '//' + block : ''}`
 /** What a link points to, if that is a page in a space this device has. */
 export const ownLink = (url: string) => { const m = /#\/([\w-]+)\/([\w-]+)(?:\/([\w-]*)(?:\/([\w-]+))?)?$/.exec(url); return m && config.spaces.some(s => s.id === m[1]) ? { space: m[1], page: m[3] || m[2], block: m[4], hash: url.slice(url.lastIndexOf('#')) } : null }
 /** Follow a link: pages open here, the rest in the browser. */

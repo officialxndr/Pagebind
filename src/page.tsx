@@ -2,7 +2,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { AtSign, Check, CornerDownLeft, Download, FileText, Globe, History as Clock, Lock, LockOpen, Pencil, PencilLine, Printer, Trash2, X } from 'lucide-react'
 import { scan, version, versionsOf, type Note, type Page, type Space, type Version } from './space'
-import { config } from './config'
+import { config, inPhone } from './config'
 import { showTime } from './values'
 import { Avatar } from './cells'
 import { copyBody } from './templates'
@@ -25,7 +25,7 @@ export function PageLook({ space, p, close, history }: { space: Space; p: Page; 
 export function PageOut({ space, p, close, share, suggest }: { space: Space; p: Page; close: () => void; share: () => void; /** For those who can only look. */ suggest?: () => void }) {
   const isDb = Object.keys(p.views).length > 0
   return <>{space.readOnly && suggest && !isDb && <button className="item" onClick={() => { close(); suggest() }}><PencilLine size={16} />Suggest changes</button>}{!space.readOnly && p.kind !== 'template' && <button className="item" onClick={() => { close(); share() }}><Globe size={16} />Share with a link</button>}<button className="item" onClick={() => { close(); takeOut(space, p.id).then(l => l.length && toast(`${l.length} ${l.length === 1 ? 'file' : 'files'} could not be included: ${l.slice(0, 3).join(', ')}.`), e => toast(e.message)) }}><Download size={16} />Export as {isDb ? 'CSV' : 'Markdown'}</button>
-    <button className="item" onClick={() => { close(); setTimeout(print, 150) }}><Printer size={16} />Print or save as PDF</button></>
+    {!inPhone && <button className="item" onClick={() => { close(); setTimeout(print, 150) }}><Printer size={16} />Print or save as PDF</button>}</>
 }
 export function PageFacts({ space, p }: { space: Space; p: Page }) {
   const [n, setN] = useState<[number, number] | null>(null), who = (id?: string) => id && space.snap.people[id] ? ` by ${space.snap.people[id].name}` : '', text = !Object.keys(p.views).length

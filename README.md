@@ -157,7 +157,7 @@ There are two kinds of server. The **full** one also serves the web app. The **s
 
 - A space is shared as a whole. To show pages to only some people, put them in a space of their own.
 - Reminders and automations run while the app is open somewhere.
-- Phones use the web app. There are no app store apps yet.
+- Phones use the web app. The iPhone app can be [built on a Mac](docs/ios.md), but is not in the App Store yet.
 
 The [roadmap](docs/roadmap.md) lists every limit, and what comes next.
 

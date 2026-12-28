@@ -1,7 +1,11 @@
 import { useSyncExternalStore } from 'react'
 // Hidden names such as "homeleaf" in storage keys come from the app's first name. Changing them would cut people off from their data.
 
-export const inDesktop = '__TAURI_INTERNALS__' in window
+/** In the installed program, on a computer or a phone, and not in a browser. */
+export const inApp = '__TAURI_INTERNALS__' in window
+/** iPads say they are a Mac, but no Mac can be touched. */
+export const inPhone = inApp && (/iPhone|iPad|iPod|Android/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+export const inDesktop = inApp && !inPhone
 /** Opened inside Home Assistant's side panel. */
 export const inPanel = location.pathname.includes('/hassio_ingress/')
 export type Role = 'owner' | 'editor' | 'viewer'
@@ -72,6 +76,6 @@ export async function call<T = any>(method: string, path: string, body?: unknown
   return r.json()
 }
 export const deviceName = () => {
-  const u = navigator.userAgent, os = /iPhone|iPad/.exec(u)?.[0] ?? (/Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'Linux')
-  return `${os}, ${inDesktop ? 'app' : /Edg\//.test(u) ? 'Edge' : /Firefox/.test(u) ? 'Firefox' : /Chrome/.test(u) ? 'Chrome' : 'Safari'}`
+  const u = navigator.userAgent, os = /iPhone|iPad/.exec(u)?.[0] ?? (inPhone && /Mac/.test(u) ? 'iPad' : null) ?? (/Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'Linux')
+  return `${os}, ${inApp ? 'app' : /Edg\//.test(u) ? 'Edge' : /Firefox/.test(u) ? 'Firefox' : /Chrome/.test(u) ? 'Chrome' : 'Safari'}`
 }

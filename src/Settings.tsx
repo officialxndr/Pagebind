@@ -5,7 +5,8 @@ import { Assistants } from './assistants'
 import { PublicLinks } from './share'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowDownUp, Bell, Check, ChevronLeft, Download, Info, Keyboard, KeyRound, Layers, Search, SlidersHorizontal, Laptop, Lock, LockOpen, Palette, Plug, RefreshCw, Server, Smartphone, Smile, Trash2, Upload, UserRound, Users, X } from 'lucide-react'
-import { ApiError, call, config, deviceName, inDesktop, inPanel, isOpenLine, setConfig, useConfig, type Me, type Role } from './config'
+import { keepFile } from './keep'
+import { ApiError, call, config, deviceName, inApp, inPanel, isOpenLine, setConfig, useConfig, type Me, type Role } from './config'
 import { become, colorFor, connect, disconnect, PEOPLE, setFace, setName, spaces, unsent, useSnap, useStatus, wipe, type Space } from './space'
 import { ACCENTS, FONTS, setLook, SHADES, shadeOf, useLook } from './appearance'
 import { Dialog, Menu, TextField, toast } from './ui'
@@ -83,13 +84,13 @@ export function SignIn({ url: fixed, done }: { url?: string; done?: () => void }
 }
 
 function Sync() {
-  const c = useConfig(), status = useStatus(), [n, setN] = useState(0), [insecure] = useState(() => !inDesktop && !window.isSecureContext)
+  const c = useConfig(), status = useStatus(), [n, setN] = useState(0), [insecure] = useState(() => !inApp && !window.isSecureContext)
   useEffect(() => { const t = setInterval(() => setN(unsent()), 700); setN(unsent()); return () => clearInterval(t) }, [])
   return <><h1>Sync</h1>{c.server ? <>
     <div className="panel"><Server size={22} /><div><b>{STATUS[status]}{status === 'online' && n > 0 ? `, sending ${n} ${n === 1 ? 'page' : 'pages'}` : ''}</b><span className="muted">{c.server.url}</span></div></div>
     <p className={isOpenLine(c.server.url) ? 'warn' : 'safe'}>{isOpenLine(c.server.url) ? <><LockOpen size={16} /><span><b>Not encrypted.</b> Others on the same network could read what is sent. Set up https on the server to protect it. The setup guide explains how.</span></> : <><Lock size={16} /><span>{/^https/i.test(c.server.url) ? 'Encrypted. Nobody in between can read what is sent.' : 'The server is on this device, so nothing crosses the network.'}</span></>}</p>
     {status === 'signedout' && <><h3>Sign in again</h3><p className="muted">Your pages are still on this device.</p><SignIn url={c.server.url} /></>}
-    {!inDesktop && <><h3>Install on this device</h3>{inPanel ? <p>You are using Pagebind inside Home Assistant. To install it as its own app, open the server’s own address in your browser, with port 8420 at the end.</p> : insecure ? <p>Your browser only installs apps from a secure (https) address, and this one is plain http. The setup guide explains how to turn on https.</p> : <p>Open your browser’s menu and choose <b>Install app</b> or <b>Add to Home Screen</b>. It then opens like any other app, and works offline.</p>}</>}
+    {!inApp && <><h3>Install on this device</h3>{inPanel ? <p>You are using Pagebind inside Home Assistant. To install it as its own app, open the server’s own address in your browser, with port 8420 at the end.</p> : insecure ? <p>Your browser only installs apps from a secure (https) address, and this one is plain http. The setup guide explains how to turn on https.</p> : <p>Open your browser’s menu and choose <b>Install app</b> or <b>Add to Home Screen</b>. It then opens like any other app, and works offline.</p>}</>}
     {!c.hosted && <><h3>Stop syncing</h3><p className="muted">Everything stays on this device. Changes no longer reach your other devices.</p><button className="btn plain" onClick={() => { if (config.server) void call('GET', 'me').then(r => call('DELETE', 'sessions/' + r.session)).catch(() => {}); disconnect(); setConfig({ server: null }); void connect() }}>Disconnect from server</button></>}
   </> : <><p>Your workspace is stored only on this device. Connect to your own Pagebind server to back it up and use it on other devices.</p><h3>Connect to a server</h3><SignIn done={() => toast('Connected. Your pages are syncing.')} /></>}</>
 }
@@ -124,7 +125,7 @@ function Backups() {
   if (b.err) return <><h1>Backups</h1><p className="error">{b.err}</p></>
   return <><h1>Backups</h1><p>The server saves everything each night at {String(b.v?.hour ?? 3).padStart(2, '0')}:00 and keeps the last 30. Download one now and then, so a copy lives somewhere else too.</p>
     <button className="btn" onClick={() => attempt(async () => { await call('POST', 'backups'); await b.load(); toast('Backup saved.') })}>Back up now</button>
-    <div className="rows">{b.v?.list.map(x => <div key={x.name}><Server size={18} /><b>{new Date(x.at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</b><span className="muted">{x.size < 1e6 ? `${Math.ceil(x.size / 1e3)} KB` : `${(x.size / 1e6).toFixed(1)} MB`}</span><button className="link" onClick={() => attempt(async () => { const a = document.createElement('a'); a.href = URL.createObjectURL(await call<Blob>('GET', 'backups/' + x.name)); a.download = x.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60_000) })}><Download size={16} />Download</button></div>)}{b.v && !b.v.list.length && <p className="muted pad">No backups yet.</p>}</div></>
+    <div className="rows">{b.v?.list.map(x => <div key={x.name}><Server size={18} /><b>{new Date(x.at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</b><span className="muted">{x.size < 1e6 ? `${Math.ceil(x.size / 1e3)} KB` : `${(x.size / 1e6).toFixed(1)} MB`}</span><button className="link" onClick={() => attempt(async () => { await keepFile(x.name, await call<Blob>('GET', 'backups/' + x.name)) })}><Download size={16} />Download</button></div>)}{b.v && !b.v.list.length && <p className="muted pad">No backups yet.</p>}</div></>
 }
 function Account() {
   const c = useConfig(), me = useLoad<{ session: string; sessions: { id: string; device: string; seen: number }[] }>('me')

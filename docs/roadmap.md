@@ -47,5 +47,5 @@ Several blocks picked at once can be turned into another kind, coloured or moved
 ## Next
 
 1. **Release:** code signing for Windows, a published Docker image. The Windows app and the Home Assistant app find their own updates; plain Docker and standalone servers do not yet.
-2. **Phone apps** from the same code, with real notifications. Android needs its SDK, iPhone needs a Mac.
+2. **Phone apps** from the same code, with real notifications. The iPhone app is [ready to be built](ios.md) on a Mac and then needs trying on real phones. Android comes after.
 3. **Public template gallery.** It needs a service run by the project.

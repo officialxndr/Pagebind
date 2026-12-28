@@ -1,7 +1,7 @@
 // The parts of the settings about how the app behaves on this device.
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDownToLine, BellRing, Download, FileUp, RefreshCw } from 'lucide-react'
-import { call, inDesktop, inPanel, setPrefs, useConfig, type Prefs } from './config'
+import { call, inApp, inDesktop, inPhone, inPanel, setPrefs, useConfig, type Prefs } from './config'
 import { takeOut } from './exchange'
 import { KEYS } from './page'
 import { useSnap, type Space } from './space'
@@ -32,10 +32,10 @@ export function General() {
 
 export const NEWS: [string, string, string][] = [['note', 'Comments', 'On your pages, and where you joined in.'], ['call', 'Mentions', 'When someone writes your name with an @.'], ['given', 'Items given to you', 'When someone puts your name on a task.'], ['due', 'Reminders', 'Dates that come up, in databases and in your text.']]
 export function Notifications() {
-  const c = useConfig(), quiet = c.prefs?.quiet ?? [], can = !inDesktop && 'Notification' in window, [state, setState] = useState(can ? Notification.permission : 'denied')
+  const c = useConfig(), quiet = c.prefs?.quiet ?? [], can = !inApp && 'Notification' in window, [state, setState] = useState(can ? Notification.permission : 'denied')
   return <><h1>Notifications</h1><p className="muted">What to speak up about on this device. Everything is still listed in the inbox.</p>
     {NEWS.map(([k, n, about]) => <Switch key={k} name={n} about={about} on={!quiet.includes(k)} set={v => setPrefs({ quiet: v ? quiet.filter(x => x !== k) : [...quiet, k] })} />)}
-    <h3>Outside the app</h3>{inDesktop ? <p className="muted">The Windows app shows news inside its own window for now.</p> : !can ? <p className="muted">This browser cannot show notifications{window.isSecureContext ? '' : ' from an address without https'}.</p> : state === 'granted' ? <p className="muted">On. News also shows as a notification while the app is open in the background. To stop it, change what your browser allows for this site.</p>
+    <h3>Outside the app</h3>{inApp ? <p className="muted">The app shows news inside its own window for now.</p> : !can ? <p className="muted">This browser cannot show notifications{window.isSecureContext ? '' : ' from an address without https'}.</p> : state === 'granted' ? <p className="muted">On. News also shows as a notification while the app is open in the background. To stop it, change what your browser allows for this site.</p>
       : state === 'denied' ? <p className="muted">Your browser is set to block these. Allow notifications for this site in the browser, then come back.</p> : <><p className="muted">Also show news while the app is open in the background.</p><div className="row-btns"><button className="btn" onClick={() => void Notification.requestPermission().then(setState)}><BellRing size={16} />Turn on</button></div></>}
     <p className="muted small">Nothing is sent while the app is closed.</p></>
 }
@@ -51,7 +51,7 @@ export function Data({ space, bring }: { space: Space; bring: (l: File[]) => voi
     {!space.readOnly && <><h3>Bring things in</h3><p className="muted">Exports from Notion (choose HTML, which keeps the most) and Obsidian, and Markdown, text, Word, HTML, CSV and zip files. They go into “{snap.name}”.</p><div className="row-btns"><button className="btn" onClick={() => file.current?.click()}><FileUp size={16} />Choose files</button></div>
       <input ref={file} type="file" multiple hidden aria-label="Files to bring in" accept=".md,.markdown,.txt,.csv,.zip,.html,.htm,.docx" onChange={e => { const l = [...(e.target.files ?? [])]; e.target.value = ''; if (l.length) bring(l) }} /></>}
     <h3>Take everything out</h3><p className="muted">All of “{snap.name}” as one zip: pages as Markdown, databases as CSV, and your files. One page on its own is exported from its ⋯ menu.</p><div className="row-btns"><button className="btn plain" disabled={busy} onClick={() => void out()}><Download size={16} />{busy ? 'Getting it ready…' : 'Export this space'}</button></div>
-    {used && <><h3>On this device</h3><p>Your copy takes up {size(used.n)}.</p><p className="muted">{inDesktop || used.safe ? 'It is kept until you remove it.' : 'Your browser may clear it if the device runs very low on space. A server or an export keeps your pages safe.'}</p></>}</>
+    {used && <><h3>On this device</h3><p>Your copy takes up {size(used.n)}.</p><p className="muted">{inApp || used.safe ? 'It is kept until you remove it.' : 'Your browser may clear it if the device runs very low on space. A server or an export keeps your pages safe.'}</p></>}</>
 }
 
 function Updates() {
@@ -67,7 +67,7 @@ export function About() {
   const c = useConfig(), [s, setS] = useState<{ version: string; mode: string } | null>(null)
   useEffect(() => { if (c.server) void call('GET', 'info').then(setS, () => {}) }, [c.server])
   return <><h1>About Pagebind</h1><p>Notes, documents, databases and calendars on your own devices and your own server.</p>
-    <dl className="about-list"><div><dt>This app</dt><dd>{__VERSION__}{inDesktop ? ', for Windows' : inPanel ? ', inside Home Assistant' : ', in a browser'}</dd></div>{s && <div><dt>Your server</dt><dd>{s.version}{s.mode === 'sync' ? ', sync only' : ''}</dd></div>}<div><dt>Licence</dt><dd>AGPL-3.0, open source</dd></div></dl>
+    <dl className="about-list"><div><dt>This app</dt><dd>{__VERSION__}{inPhone ? ', for iPhone and iPad' : inDesktop ? ', for Windows' : inPanel ? ', inside Home Assistant' : ', in a browser'}</dd></div>{s && <div><dt>Your server</dt><dd>{s.version}{s.mode === 'sync' ? ', sync only' : ''}</dd></div>}<div><dt>Licence</dt><dd>AGPL-3.0, open source</dd></div></dl>
     {s && s.version !== __VERSION__ && <p className="warn">The app and the server are not the same version. Update the older one so everything works together.</p>}
     {inDesktop && <Updates />}
     <div className="row-btns"><a className="btn plain" href="https://github.com/officialxndr/Pagebind" target="_blank" rel="noreferrer">Source code</a><a className="btn plain" href="https://github.com/officialxndr/Pagebind/issues" target="_blank" rel="noreferrer">Report a problem</a></div></>

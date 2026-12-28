@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ArrowDownToLine, ArrowLeft, ArrowRight, CalendarDays, CalendarRange, ChevronRight, ChevronLeft, ChevronsLeft, ChevronsRight, ChevronsUpDown, Cloud, CloudOff, Copy, Database as DbIcon, FileText, FileUp, FolderInput, HardDrive, Home as HomeIcon, Image, Inbox as InboxIcon, Keyboard, Layers, LayoutTemplate, Link2, Maximize2, Lock, Menu as MenuIcon, MessageSquare, MoreHorizontal, Plus, RefreshCw, Search, Settings as Cog, SlidersHorizontal, SmilePlus, SquarePlus, Star, StarOff, Trash2, UserRound, Users, Waypoints, X } from 'lucide-react'
 import { goBack } from './phone'
-import { config, inDesktop, prefs, setConfig, useConfig } from './config'
+import { config, inApp, prefs, setConfig, useConfig } from './config'
 import { wear } from './appearance'
 import { SpaceColors, SpaceMark } from './Spaces'
 import { addSpace, colorFor, inTrash, kids, open, spaces, startLocal, useSnap, useSpaces, useStatus, type Page, type Space } from './space'
@@ -73,7 +73,7 @@ function Workspace({ space, page, peek }: { space: Space; page: string; peek: st
   useEffect(() => {
     const k = (e: KeyboardEvent) => { const m = e.ctrlKey || e.metaKey; if (m && !e.shiftKey && e.key.toLowerCase() === 'k' && !(getSelection()?.toString() && (e.target as HTMLElement).closest?.('.bn-editor'))) { e.preventDefault(); setFind(true) } if (e.key === 'Escape' && !e.defaultPrevented && !typing(e.target) && !document.querySelector('.pop,dialog[open],.picked-bar')) closePeek()
       if (m && e.key === '\\') { e.preventDefault(); setConfig({ shut: !config.shut }) } if (m && e.key === '/') { e.preventDefault(); setKeys(true) }
-      if (m && e.code === 'KeyN' && (e.altKey || inDesktop) && !space.readOnly) { e.preventDefault(); act.current.make('page') } if (m && e.altKey && e.code === 'KeyT' && !space.readOnly) { e.preventDefault(); act.current.today() }
+      if (m && e.code === 'KeyN' && (e.altKey || inApp) && !space.readOnly) { e.preventDefault(); act.current.make('page') } if (m && e.altKey && e.code === 'KeyT' && !space.readOnly) { e.preventDefault(); act.current.today() }
       if (ownWindow && m && !e.altKey) { // a browser keeps these keys for its own tabs
         const k = e.key.toLowerCase(), run = k === 't' ? e.shiftKey ? reopenTab : () => blankTab(space.id) : k === 'w' && !e.shiftKey ? () => closeTab(act.current.here) : k === 'tab' ? () => stepTab(e.shiftKey ? -1 : 1) : /^[1-9]$/.test(k) ? () => nthTab(+k) : null
         if (run) { e.preventDefault(); e.stopPropagation(); if (!e.repeat || k === 'tab') run() } }

@@ -1,4 +1,5 @@
 // What a touch screen needs: room for the keyboard, buttons that answer a finger, and a way back.
+import { inPhone } from './config'
 import { go } from './ui'
 
 export const isPhone = () => innerWidth <= 760
@@ -24,6 +25,12 @@ export function startPhone() {
     document.addEventListener('load', e => { const l = e.target; if (l instanceof HTMLLinkElement && l.rel === 'stylesheet') restyle(l.sheet) }, true)
     document.addEventListener('touchstart', () => {}, { passive: true }) // without this, iPhones do not show a button as pressed
   }
+  // In the installed app the web view does not swipe back by itself, as Safari does.
+  if (inPhone) document.addEventListener('touchstart', e => {
+    const { clientX: x, clientY: y } = e.touches[0]; if (x > 22 || e.touches.length > 1 || depth < 1 || document.querySelector('.pop,dialog[open],.side-open')) return
+    const end = (u: TouchEvent) => { document.removeEventListener('touchend', end); document.removeEventListener('touchcancel', end); const t = u.changedTouches[0]; if (u.type === 'touchend' && t.clientX - x > 70 && Math.abs(t.clientY - y) < 70) history.back() }
+    document.addEventListener('touchend', end); document.addEventListener('touchcancel', end)
+  }, { passive: true })
   // iPhones lay the keyboard over the page and only tell how much is left to see.
   const v = window.visualViewport; if (!v) return
   const fit = () => { const kb = v.scale > 1.05 ? 0 : Math.round(innerHeight - v.height - v.offsetTop); document.documentElement.style.setProperty('--kb', (kb > 60 ? kb : 0) + 'px') }

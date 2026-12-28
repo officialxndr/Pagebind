@@ -1,3 +1,4 @@
+import { keepFile } from './keep'
 import { useEffect, useRef, useState } from 'react'
 import { Download, LayoutTemplate, Pencil, Plus, Search, Server, Sparkles, Trash2, Upload, X } from 'lucide-react'
 import { COLORS, type Option, type Page, type Prop, type Space, type View } from './space'
@@ -116,7 +117,7 @@ export function TemplateGallery({ space, onClose }: { space: Space; onClose: () 
     <div className="body" ref={box}>{words.length ? cards.length ? <>{grid(() => null)}{cards.length > most && <More key={most} left={cards.length - most} run={() => setMost(n => n + PAGE)} />}</> : <p className="muted">No template has “{q.trim()}” in it. Try one word, such as “trip” or “money”.</p>
       : tab !== 'mine' && tab !== 'server' ? <>{err && <p className="error">{err}</p>}{grid(() => null)}</>
       : tab === 'mine' ? <>{grid(i => { const t = mine[i]; return <Menu className="ghost-btn" title={`More for ${titleOf(t)}`} width={220} label="⋯">{close => <><button className="item" onClick={() => { close(); onClose(); go(space.id, t.id) }}><Pencil size={16} />Edit</button>
-          <button className="item" onClick={async () => { close(); try { const b = new Blob([JSON.stringify(await bundle(space, t.id, true))], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${titleOf(t).replace(/[^\p{L}\p{N} -]/gu, '').trim() || 'template'}.pagebind.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60_000) } catch (e: any) { toast(e.message) } }}><Download size={16} />Save as a file</button>
+          <button className="item" onClick={async () => { close(); try { await keepFile(`${titleOf(t).replace(/[^\p{L}\p{N} -]/gu, '').trim() || 'template'}.pagebind.json`, new Blob([JSON.stringify(await bundle(space, t.id, true))], { type: 'application/json' })) } catch (e: any) { toast(e.message) } }}><Download size={16} />Save as a file</button>
           {config.server && <button className="item" onClick={async () => { close(); try { await call('POST', 'templates', await bundle(space, t.id, true, kindFor(t) === 'db' ? 'A database' : 'A page')); toast('Everyone with an account on this server can now use it.') } catch (e: any) { toast(e.message) } }}><Server size={16} />Share on this server</button>}
           <button className="item danger" onClick={() => { close(); trashPage(space, t.id) }}><Trash2 size={16} />Move to trash</button></>}</Menu> })}
           {!mine.length && <p className="muted">You have no templates yet. Open any page or database, then choose “Save as template” from its menu.</p>}
