@@ -1,6 +1,6 @@
 [package]
 name = "pagebind"
-version = "0.25.0"
+version = "0.26.0"
 description = "Notes, documents and databases on your own server"
 authors = []
 license = "AGPL-3.0-only"
