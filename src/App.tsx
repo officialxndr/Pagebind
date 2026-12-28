@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, CalendarDays, CalendarRange, ChevronRight, ChevronsLeft, ChevronsRight, ChevronsUpDown, Cloud, CloudOff, Copy, Database as DbIcon, FileText, FileUp, FolderInput, HardDrive, Home as HomeIcon, Image, Inbox as InboxIcon, Keyboard, Layers, LayoutTemplate, Link2, Maximize2, Lock, Menu as MenuIcon, MessageSquare, MoreHorizontal, Plus, RefreshCw, Search, Settings as Cog, SlidersHorizontal, SmilePlus, SquarePlus, Star, StarOff, Trash2, UserRound, Users, Waypoints, X } from 'lucide-react'
+import { ArrowDownToLine, ArrowLeft, ArrowRight, CalendarDays, CalendarRange, ChevronRight, ChevronsLeft, ChevronsRight, ChevronsUpDown, Cloud, CloudOff, Copy, Database as DbIcon, FileText, FileUp, FolderInput, HardDrive, Home as HomeIcon, Image, Inbox as InboxIcon, Keyboard, Layers, LayoutTemplate, Link2, Maximize2, Lock, Menu as MenuIcon, MessageSquare, MoreHorizontal, Plus, RefreshCw, Search, Settings as Cog, SlidersHorizontal, SmilePlus, SquarePlus, Star, StarOff, Trash2, UserRound, Users, Waypoints, X } from 'lucide-react'
 import { config, inDesktop, prefs, setConfig, useConfig } from './config'
 import { wear } from './appearance'
 import { SpaceColors, SpaceMark } from './Spaces'
@@ -29,6 +29,7 @@ import { Repeat } from './repeat'
 import { LOOKS, Notes, PageFacts, PageHistory, PageLook, PageOut, Shortcuts } from './page'
 import { saveAsTemplate, TemplateGallery } from './Gallery'
 import { Form, Settings, SignIn, SpaceName, STATUS } from './Settings'
+import { useUpdate } from './update'
 
 const SuggestAsViewer = lazy(() => import('./suggest').then(m => ({ default: m.SuggestAsViewer })))
 const Agenda = lazy(() => import('./Agenda').then(m => ({ default: m.Agenda })))
@@ -58,7 +59,9 @@ function Welcome() {
 }
 
 function Workspace({ space, page, peek }: { space: Space; page: string; peek: string }) {
-  const snap = useSnap(space), [settings, setSettings] = useState(''), [find, setFind] = useState(false), [side, setSide] = useState(false), [trash, setTrash] = useState(false), [gallery, setGallery] = useState(false), [keys, setKeys] = useState(false), [inbox, setInbox] = useState(false), [graph, setGraph] = useState(false), news = useNews(space), today = () => go(space.id, journal(space)), files = useRef<HTMLInputElement>(null), tip = useRef(0 as any), c = useConfig(), [sideW, setSideW] = useState(c.side ?? 264)
+  const snap = useSnap(space), [settings, setSettings] = useState(''), [find, setFind] = useState(false), [side, setSide] = useState(false), [trash, setTrash] = useState(false), [gallery, setGallery] = useState(false), [keys, setKeys] = useState(false), [inbox, setInbox] = useState(false), [graph, setGraph] = useState(false), news = useNews(space), today = () => go(space.id, journal(space)), files = useRef<HTMLInputElement>(null), tip = useRef(0 as any), c = useConfig(), [sideW, setSideW] = useState(c.side ?? 264), up = useUpdate()
+  // Speak up once about each new version. After that the sidebar shows it.
+  useEffect(() => { if (up.to && c.told !== up.to) { setConfig({ told: up.to }); if (settings !== 'about') toast(`Pagebind ${up.to} is ready.`, { label: 'See what is new', run: () => setSettings('about') }) } }, [up.to])
   useEffect(() => watch(space), [space]); useLinkMenu(space); const shown = (k: string) => !c.prefs?.hide?.includes(k)
   useLayoutEffect(() => { wear(c.prefs?.plain ? '' : snap.color); return () => wear('') }, [snap.color, c.prefs?.plain])
   const last = config.last?.split('/')[1], blank = page === 'new', home = page === 'home', agenda = page === 'calendar', id = blank || home || agenda ? undefined : snap.pages[page] ? page : last && snap.pages[last] && !inTrash(snap, last) ? last : kids(snap, null)[0]?.id
@@ -91,7 +94,7 @@ function Workspace({ space, page, peek }: { space: Space; page: string; peek: st
       <div className="side-top"><button aria-current={home ? 'page' : undefined} onClick={() => go(space.id, 'home')}><HomeIcon size={17} />Home</button>{shown('calendar') && <button aria-current={agenda ? 'page' : undefined} onClick={() => go(space.id, 'calendar')}><CalendarRange size={17} />Calendar</button>}{shown('inbox') && <button onClick={() => setInbox(true)}><InboxIcon size={17} />Inbox{news.unread > 0 && <span className="badge">{news.unread}</span>}</button>}{!space.readOnly && shown('today') && <button onClick={today}><CalendarDays size={17} />Today</button>}</div>
       {shown('stars') && <Starred space={space} at={id} />}<div className="side-head"><span>Pages</span>{!space.readOnly && <Menu className="ghost-btn" title="New page or database" width={180} label={<Plus size={17} />}>{NewMenu}</Menu>}</div>
       <Tree space={space} at={id} add={make} />
-      <div className="side-foot">{shown('graph') && <button onClick={() => setGraph(true)}><Waypoints size={17} />Graph</button>}{shown('templates') && <button onClick={() => setGallery(true)}><LayoutTemplate size={17} />Templates</button>}<button onClick={() => setTrash(true)}><Trash2 size={17} />Trash</button><button onClick={() => setSettings('look')}><Cog size={17} />Settings</button><SyncState open={() => setSettings('sync')} /></div></aside>
+      <div className="side-foot">{up.to && <button className="has-update" onClick={() => setSettings('about')}><ArrowDownToLine size={17} />Update to {up.to}</button>}{shown('graph') && <button onClick={() => setGraph(true)}><Waypoints size={17} />Graph</button>}{shown('templates') && <button onClick={() => setGallery(true)}><LayoutTemplate size={17} />Templates</button>}<button onClick={() => setTrash(true)}><Trash2 size={17} />Trash</button><button onClick={() => setSettings('look')}><Cog size={17} />Settings</button><SyncState open={() => setSettings('sync')} /></div></aside>
     <button className="shade" aria-label="Close menu" tabIndex={side ? 0 : -1} onClick={() => setSide(false)} />
     <button className="show-side ghost-btn" aria-label="Show the sidebar" title="Show the sidebar (Ctrl \)" onClick={() => setConfig({ shut: false })}><ChevronsRight size={18} /></button>
     <main className="main">{p ? <PageView key={p.id} space={space} page={p} /> : home ? <Home space={space} find={() => setFind(true)} make={() => make('page')} today={today} /> : agenda ? <Suspense fallback={null}><Agenda space={space} /></Suspense> : blank ? <BlankTab space={space} find={() => setFind(true)} make={() => make('page')} today={today} /> : <div className="empty"><h1>Nothing here yet</h1><p className="muted">Make your first page to get started.</p>{!space.readOnly && <button className="btn" onClick={() => make('page')}><Plus size={16} />New page</button>}</div>}</main>

@@ -22,11 +22,12 @@ export interface Config {
   /** How this person looks to others: a small picture or an emoji, and a colour. The newest one wins on every device. */ face?: { face: string; color: string; at: number }
   /** When this person last looked at their inbox. */ seen?: number
   /** Widths of the side panels, and whether the page list is hidden. */ /** Items open in the middle of the window, not at its side. */ centre?: boolean; /** The calendar: how much it shows, what is hidden on this device, and where new things go. */ calMode?: 'month' | 'week' | 'day'; calOff?: string[]; calTo?: string; peek?: number; side?: number; shut?: boolean
+  /** The newer version we already spoke up about. */ told?: string
   /** How the app behaves on this device. */ prefs?: Prefs
   /** Spaces deleted while there was no server. Their pages stay on this device for a while. */ gone?: { id: string; name: string; at: number }[]
 }
 /** What someone can choose in the settings. Anything missing means the usual way. */
-export interface Prefs { /** The day a week begins with, where Sunday is 0. */ week?: 0 | 1 | 6; hour?: 12 | 24; start?: 'home' | 'calendar' | 'today'; spell?: false; peeks?: false; outline?: false; calm?: true; /** New pages: full width, and their font. */ wide?: true; font?: 'serif' | 'mono'; /** Buttons left out of the sidebar. */ hide?: string[]; /** Kinds of news not to speak up about. */ quiet?: string[]; /** Keep the accent colour when a space has its own. */ plain?: true }
+export interface Prefs { /** The day a week begins with, where Sunday is 0. */ week?: 0 | 1 | 6; hour?: 12 | 24; start?: 'home' | 'calendar' | 'today'; spell?: false; peeks?: false; outline?: false; calm?: true; /** New pages: full width, and their font. */ wide?: true; font?: 'serif' | 'mono'; /** Buttons left out of the sidebar. */ hide?: string[]; /** Kinds of news not to speak up about. */ quiet?: string[]; /** Keep the accent colour when a space has its own. */ plain?: true; /** Do not look for newer versions of the Windows app. */ update?: false }
 const KEY = 'homeleaf'
 const read = (): Config => {
   const base: Config = { me: null, server: null, spaces: [], hosted: false, open: {} }

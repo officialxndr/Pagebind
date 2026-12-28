@@ -6,6 +6,7 @@ import { loadPageStates } from './local'
 import { journal } from './journal'
 import { connect, disconnect, open, spaces, sweep } from './space'
 import { settled, startTabs } from './tabs'
+import { watch } from './update'
 import './styles.css'
 
 apply(); applyPrefs()
@@ -27,7 +28,7 @@ async function boot() {
   const first = config.spaces.find(s => config.last?.startsWith(s.id)) ?? config.spaces[0], start = prefs().start
   if (fresh && start && first) { const s = spaces.get(first.id)!, to = start !== 'today' ? start : s.readOnly ? 'home' : journal(s); history.replaceState(history.state, '', `#/${first.id}/${to}`); settled() }
   createRoot(document.getElementById('root')!).render(<App />)
-  void connect(); void sweep().catch(() => {})
+  watch(); void connect(); void sweep().catch(() => {})
 }
 void boot()
 if (!link) addEventListener('online', () => void connect())

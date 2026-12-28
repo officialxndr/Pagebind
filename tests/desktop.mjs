@@ -12,10 +12,10 @@ const srv = fork('dist/server/server.mjs', { env: { ...process.env, PORT, PAGEBI
 const hidden = !!process.env.HIDDEN, TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', woff2: 'font/woff2', json: 'application/json' }
 const web = hidden && http.createServer((q, r) => { const f = path.join('dist/web', q.url.replace(/[?#].*/, '').replace(/\/$/, '/index.html')); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPES[f.split('.').pop()] ?? 'application/octet-stream' }); r.end(d) }) }).listen(18990)
 const app = !hidden && spawn(process.env.PAGEBIND_EXE ?? 'src-tauri/target/release/pagebind.exe', { env: { ...process.env, WEBVIEW2_USER_DATA_FOLDER: dir + '/profile', WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9444' } })
-const lan = hidden && Object.values(os.networkInterfaces()).flat().find(i => i.family === 'IPv4' && !i.internal)?.address // an address that is not this very device
+const lan = hidden && Object.values(os.networkInterfaces()).flat().find(i => i.family === 'IPv4' && !i.internal && !i.address.startsWith('169.254.'))?.address // an address that is not this very device
 let code = 0, b
 try {
-  if (hidden) { b = await chromium.launch({ channel: 'msedge' }); const c = await b.newContext({ viewport: { width: 1280, height: 840 } }); await c.addInitScript(() => { window.sent = []; window.__TAURI_INTERNALS__ = { invoke: async (c, a) => { window.sent.push([c, a?.url]) } } }); await (await c.newPage()).goto('http://localhost:18990/') }
+  if (hidden) { b = await chromium.launch({ channel: 'msedge' }); const c = await b.newContext({ viewport: { width: 1280, height: 840 } }); await c.addInitScript(() => { window.sent = []; window.__TAURI_INTERNALS__ = { invoke: async (c, a) => { window.sent.push([c, a?.url]); if (c === 'update_look') return ['9.9.9', '- Softer colours\n- Faster search']; if (c === 'update_get') throw 'no line' } } }); await (await c.newPage()).goto('http://localhost:18990/') }
   for (let i = 0; i < 60 && !b; i++) b = await chromium.connectOverCDP('http://127.0.0.1:9444').catch(() => new Promise(r => setTimeout(r, 200)))
   for (let i = 0; i < 50 && !b.contexts()[0]?.pages()[0]; i++) await new Promise(r => setTimeout(r, 200)) // The window can be reachable before its page is
   const p = b.contexts()[0].pages()[0], errors = []; p.setDefaultTimeout(8000); p.on('pageerror', e => errors.push(e.message))
@@ -48,6 +48,11 @@ try {
   if (hidden) { await p.evaluate(() => sessionStorage.clear()); await p.goto('about:blank'); await p.goto('http://localhost:18990/'); await till(tabs, 'Drag,Rows'); await till(title, 'Drag') }
   console.log('ok   tabs: new, open, switch, close, reopen, move, kept')
   if (hidden) { await make('Page', 'Web'); await p.locator('.bn-editor').click(); await p.keyboard.type('https://example.org/x and'); await p.locator('.bn-editor a').click(); await till(() => p.evaluate(() => window.sent.map(String).join()), 'plugin:opener|open_url,https://example.org/x'); assert.equal(p.context().pages().length, 1); console.log('ok   a web link goes to the browser') }
+  if (hidden) {
+    await p.locator('.side').getByRole('button', { name: 'Update to 9.9.9' }).click(); await p.getByText('Pagebind 9.9.9 is ready.').waitFor(); assert.deepEqual(await p.locator('.update-news li').allInnerTexts(), ['Softer colours', 'Faster search']); if (process.argv[2]) await p.screenshot({ path: path.join(process.argv[2], 'update.png') })
+    await p.getByRole('button', { name: 'Update now' }).click(); await p.getByText('The update did not work.').waitFor(); assert.ok(await p.getByRole('button', { name: 'Update now' }).isEnabled()); assert.ok(await p.evaluate(() => window.sent.some(s => s[0] === 'update_get')))
+    const looks = () => p.evaluate(() => window.sent.filter(s => s[0] === 'update_look').length); await p.getByLabel('Look for updates by itself').uncheck(); await p.goto('about:blank'); await p.goto('http://localhost:18990/'); await p.waitForTimeout(5000); assert.equal(await looks(), 0); console.log('ok   shows an update, tries it, and can stop looking')
+  }
   assert.deepEqual(errors, [])
 } catch (e) { console.log('FAIL', e.message); code = 1 }
 app ? app.kill() : (await b?.close(), web.close()); srv.kill(); setTimeout(() => { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); process.exit(code) }, 1200)

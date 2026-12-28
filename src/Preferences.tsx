@@ -1,11 +1,12 @@
 // The parts of the settings about how the app behaves on this device.
 import { useEffect, useRef, useState } from 'react'
-import { BellRing, Download, FileUp } from 'lucide-react'
+import { ArrowDownToLine, BellRing, Download, FileUp, RefreshCw } from 'lucide-react'
 import { call, inDesktop, inPanel, setPrefs, useConfig, type Prefs } from './config'
 import { takeOut } from './exchange'
 import { KEYS } from './page'
 import { useSnap, type Space } from './space'
 import { toast } from './ui'
+import { get, look, useUpdate } from './update'
 
 const Pick = <T extends string | number | undefined>({ name, now, list, set }: { name: string; now: T; list: [T, string][]; set: (v: T) => void }) => <div className="choices" role="group" aria-label={name}>{list.map(([v, n]) => <button key={n} aria-pressed={now === v} onClick={() => set(v)}>{n}</button>)}</div>
 const Switch = ({ on, set, name, about, off }: { on: boolean; set: (v: boolean) => void; name: string; about?: string; off?: boolean }) => <label className="switch-line"><input type="checkbox" className="check" checked={on} disabled={off} onChange={e => set(e.target.checked)} /><span>{name}{about && <small>{about}</small>}</span></label>
@@ -53,11 +54,21 @@ export function Data({ space, bring }: { space: Space; bring: (l: File[]) => voi
     {used && <><h3>On this device</h3><p>Your copy takes up {size(used.n)}.</p><p className="muted">{inDesktop || used.safe ? 'It is kept until you remove it.' : 'Your browser may clear it if the device runs very low on space. A server or an export keeps your pages safe.'}</p></>}</>
 }
 
+function Updates() {
+  const u = useUpdate(), c = useConfig()
+  return <><h3>Updates</h3>{u.to ? <><p><b>Pagebind {u.to} is ready.</b> Your pages stay as they are.</p>{u.news.length > 0 && <><h4>What is new</h4><ul className="update-news">{u.news.map((n, i) => <li key={i}>{n}</li>)}</ul></>}</> : <p className="muted" role="status">{u.doing === 'look' ? 'Looking for a newer version…' : u.fine ? 'You have the newest version.' : 'New versions come from GitHub.'}</p>}
+    {u.wrong && <p className="warn" role="alert">{u.wrong}</p>}
+    <div className="row-btns">{u.to ? <button className="btn" disabled={!!u.doing} onClick={() => void get()}><ArrowDownToLine size={16} />{u.doing === 'get' ? 'Downloading…' : 'Update now'}</button> : <button className="btn plain" disabled={!!u.doing} onClick={() => void look(true)}><RefreshCw size={16} />Check for updates</button>}</div>
+    {u.to && <p className="muted small">Pagebind closes, updates and opens again by itself.</p>}
+    <Switch name="Look for updates by itself" about="When the app opens, and once a day. It only asks GitHub for the newest version number." on={c.prefs?.update !== false} set={v => setPrefs({ update: v ? undefined : false })} /></>
+}
+
 export function About() {
   const c = useConfig(), [s, setS] = useState<{ version: string; mode: string } | null>(null)
   useEffect(() => { if (c.server) void call('GET', 'info').then(setS, () => {}) }, [c.server])
   return <><h1>About Pagebind</h1><p>Notes, documents, databases and calendars on your own devices and your own server.</p>
     <dl className="about-list"><div><dt>This app</dt><dd>{__VERSION__}{inDesktop ? ', for Windows' : inPanel ? ', inside Home Assistant' : ', in a browser'}</dd></div>{s && <div><dt>Your server</dt><dd>{s.version}{s.mode === 'sync' ? ', sync only' : ''}</dd></div>}<div><dt>Licence</dt><dd>AGPL-3.0, open source</dd></div></dl>
     {s && s.version !== __VERSION__ && <p className="warn">The app and the server are not the same version. Update the older one so everything works together.</p>}
+    {inDesktop && <Updates />}
     <div className="row-btns"><a className="btn plain" href="https://github.com/officialxndr/Pagebind" target="_blank" rel="noreferrer">Source code</a><a className="btn plain" href="https://github.com/officialxndr/Pagebind/issues" target="_blank" rel="noreferrer">Report a problem</a></div></>
 }

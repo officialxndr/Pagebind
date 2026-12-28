@@ -26,6 +26,12 @@
       "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost blob: http: https: ws: wss:; frame-src http: https:; object-src 'none'"
     }
   },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEMzM0I3RDM5MjE5Q0ZDOEEKUldTSy9Kd2hPWDA3dzMvNFY0S0FoVkhEcW5jRmN5MDZiMFh5aHRRcXRFUzVmVEFMM0YrYXJCdjMK",
+      "endpoints": ["https://github.com/officialxndr/Pagebind/releases/latest/download/latest.json"]
+    }
+  },
   "bundle": {
     "active": true,
     "targets": [

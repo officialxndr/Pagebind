@@ -1,4 +1,6 @@
 mod back;
+#[cfg(desktop)]
+mod update;
 use std::net::TcpListener;
 use std::sync::Mutex;
 use std::time::Duration;
@@ -34,12 +36,21 @@ pub fn run() {
                 let _ = w.unminimize();
                 let _ = w.set_focus();
             }
-        }));
+        }))
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .manage(update::Found(Mutex::new(None)));
     }
     // The opener plugin sends web links to the default browser.
     app.plugin(tauri_plugin_opener::init())
         .manage(Back(Mutex::new(None)))
-        .invoke_handler(tauri::generate_handler![google_listen, google_wait])
+        .invoke_handler(tauri::generate_handler![
+            google_listen,
+            google_wait,
+            #[cfg(desktop)]
+            update::update_look,
+            #[cfg(desktop)]
+            update::update_get
+        ])
         .run(tauri::generate_context!())
         .expect("error while running Pagebind");
 }
