@@ -53,7 +53,9 @@ Pagebind is an open source workspace in the spirit of Notion that you host yours
 
 ![Tasks and family events on one calendar](docs/images/calendar.png)
 
-- See the databases you choose beside your other calendars, by day, week or month
+- See the databases you choose beside your other calendars, by day, week, month or as a list, from every space or only the one you are in
+- Choose which properties the events of each database show, and which one colours them
+- Drag items without a date on to a day
 - **Read and change** Google Calendar, iCloud, Nextcloud, Fastmail and other CalDAV calendars
 - **Read** any iCal address, and Home Assistant's own calendars
 - Drag to move or resize events and tasks alike

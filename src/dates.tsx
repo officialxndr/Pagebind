@@ -14,7 +14,7 @@ const nextMonth = (day: string, n: number) => { const d = new Date(dayOf(day).sl
 const later = (t: string) => { const h = Number(t.slice(1, 3)); return h > 22 ? 'T23:59' : `T${String(h + 1).padStart(2, '0')}${t.slice(3)}` }
 /** Which reminders make sense for a date. One already chosen stays in the list. */
 export const reminders = (timed: boolean, now?: string) => Object.entries(REMIND).filter(([k]) => timed || k === now || !['at', 'quarter', 'hour'].includes(k))
-const Toggle = ({ name, on, set }: { name: string; on: boolean; set: (on: boolean) => void }) => <label className="item">{name}<input type="checkbox" role="switch" className="toggle end" checked={on} onChange={e => set(e.target.checked)} /></label>
+export const Toggle = ({ name, on, set }: { name: string; on: boolean; set: (on: boolean) => void }) => <label className="item">{name}<input type="checkbox" role="switch" className="toggle end" checked={on} onChange={e => set(e.target.checked)} /></label>
 
 export function DatePick({ prop, v, set, put, close }: { prop: Prop; v?: string; set: (v: string | undefined) => void; /** Changes the property itself. */ put: (p: Partial<Prop>) => void; close: () => void }) {
   const a = v ? startOf(v) : '', b = v?.includes('/') ? endOf(v) : '', today = iso(), order = orderOf(prop.format)

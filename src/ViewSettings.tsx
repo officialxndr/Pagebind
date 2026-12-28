@@ -1,7 +1,7 @@
 // Everything that can be set for one view, and for the database behind it. One panel, with a page for each part.
 import { useMemo, useState } from 'react'
 import { ArrowDownUp, ArrowLeft, ArrowUpRight, CalendarDays, CalendarPlus, Check, ChevronLeft, ChevronRight, Copy, Database as DbIcon, Download, Ellipsis, Eye, EyeOff, Flag, GripVertical, Group as GroupIcon, Link2, ListChecks, ListFilter, ListTree, Lock, PanelLeft, Plus, Repeat2, Rss, Settings2, SlidersHorizontal, Trash2, Waypoints, Workflow, X, Zap, Paintbrush, PencilLine, Heading } from 'lucide-react'
-import { COLORS, inTrash, statusOptions, useSnap, type Page, type Prop, type Space, type View, type ViewType } from './space'
+import { COLORS, inTrash, statusOptions, useSnap, spaces, type Page, type Prop, type Space, type View, type ViewType } from './space'
 import { newId } from './config'
 import { byOrder, canGroup, kindOf, propsOf, SPANS, sortsOf, statusProp, type Span } from './values'
 import { AddProp, databases, PropHead, relate, TYPES } from './cells'
@@ -85,7 +85,7 @@ export function ViewMenu(g: Given) {
 /** Puts a database on the calendar by its likeliest date. */
 export function showInCalendar(space: Space, db: Page) {
   const l = propsOf(db).filter(p => p.type === 'date'), p = l.find(p => /due|deadline|when|date|start/i.test(p.name)) ?? l[0]; if (!p) { toast(`${titleOf(db)} has no Date property yet. Add one, and it can go on the calendar.`); return false }
-  const used = databases(space).map(d => d.cal?.color); space.set(db.id, { cal: { prop: p.id, color: COLORS.slice(1).find(c => !used.includes(c)) ?? 'blue' } }); toast(`${titleOf(db)} is on your calendar, by ${p.name}.`, { label: 'Open calendar', run: () => go(space.id, 'calendar') }); return true
+  const used = [...new Set([space, ...spaces.values()])].flatMap(databases).map(d => d.cal?.color); space.set(db.id, { cal: { prop: p.id, color: COLORS.slice(1).find(c => !used.includes(c)) ?? 'blue', show: propsOf(db).filter(p => p.type === 'status').slice(0, 1).map(p => p.id) } }); toast(`${titleOf(db)} is on your calendar, by ${p.name}.`, { label: 'Open calendar', run: () => go(space.id, 'calendar') }); return true
 }
 
 type At = { space: Space; db: Page; view: View; save: (p: Partial<View>) => void }
@@ -155,12 +155,19 @@ function Databases({ space, db, close, change }: At & { close: () => void; chang
   return <><input className="pop-q" aria-label="Find a database" placeholder="Find a database" value={q} onChange={e => setQ(e.target.value)} />{l.map(d => <div key={d.id} className="pick"><button className="item tall" aria-pressed={d.id === db.id} onClick={() => { close(); go(space.id, d.id) }}><Icon page={d} size={16} /><span className="vs-two"><b className="clip">{titleOf(d)}</b><small>{many(d)} {many(d) === 1 ? 'item' : 'items'}{d.parent && s.pages[d.parent] && !inTrash(s, d.parent) ? `, in ${titleOf(s.pages[d.parent])}` : ''}</small></span></button>
     <button className="ghost-btn" aria-label={d.cal ? `Take ${titleOf(d)} off the calendar` : `Show ${titleOf(d)} in the calendar`} title={d.cal ? 'On the calendar' : 'Show in the calendar'} aria-pressed={!!d.cal} onClick={() => d.cal ? space.set(d.id, { cal: undefined }) : showInCalendar(space, d)}>{d.cal ? <CalendarDays size={16} className="on" /> : <CalendarPlus size={16} />}</button>{change && d.id !== db.id && <button className="ghost-btn" aria-label={`Show ${titleOf(d)} here`} title="Show here instead" onClick={() => { close(); change(d.id) }}><ListTree size={16} /></button>}</div>)}</>
 }
+/** Which properties the events of a database show, and what colours them. */
+export function CalendarDetails({ space, db: from }: { space: Space; db: Page }) {
+  const db = useSnap(space).pages[from.id], cal = db?.cal; if (!cal) return null
+  const l = propsOf(db), hues = l.filter(p => p.options), on = cal.show ?? [], put = (p: Partial<typeof cal>) => space.set(db.id, { cal: { ...cal, ...p } })
+  return <>{hues.length > 0 && <label className="field">Colour events by<select value={db.schema[cal.by ?? ''] ? cal.by : ''} onChange={e => put({ by: e.target.value || undefined })}><option value="">The database’s colour</option>{hues.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>}
+    <h4>Show on each event</h4>{l.filter(p => p.id !== cal.prop && p.type !== 'button').map(p => <Tick key={p.id} label={p.name} on={on.includes(p.id)} put={x => put({ show: x ? [...on, p.id] : on.filter(i => i !== p.id) })} />)}<p className="muted pad small">Empty ones are left out. A crowded day in the month shows only names.</p></>
+}
 /** Whether a database is on the calendar, by which date, and in what colour. Used here and on the calendar itself. */
 export function CalendarChoice({ space, db: from, close, feed, plain }: { space: Space; db: Page; close: () => void; feed?: () => void; plain?: boolean }) {
   const db = useSnap(space).pages[from.id], dates = propsOf(db).filter(p => p.type === 'date'), cal = db.cal
   return <>{!dates.length ? <><p className="muted pad">Items go on the calendar by a date, and this database has no Date property yet.</p><button className="item" onClick={() => { const id = newId(); space.edit(() => { space.setSchema(db.id, { id, name: 'Date', type: 'date', time: true, range: true, order: Math.max(0, ...propsOf(db).map(p => p.order)) + 1 }); space.set(db.id, { cal: { prop: id, color: 'blue' } }) }) }}><CalendarPlus size={16} />Add a Date property and show it</button></>
     : <><Tick label={`Show ${titleOf(db)} in the calendar`} on={!!cal} put={on => on ? showInCalendar(space, db) : space.set(db.id, { cal: undefined })} />
-      {cal && <><label className="field">By which date<select value={cal.prop} onChange={e => space.set(db.id, { cal: { ...cal, prop: e.target.value } })}>{!db.schema[cal.prop] && <option value={cal.prop}>Choose…</option>}{dates.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label><h4>Colour</h4><div className="hue-pick">{COLORS.map(c => <button key={c} className={'swatch c-' + c} aria-label={c} aria-pressed={c === cal.color} onClick={() => space.set(db.id, { cal: { ...cal, color: c } })}>{c === cal.color && <Check size={13} strokeWidth={3} />}</button>)}</div></>}</>}
+      {cal && <><label className="field">By which date<select value={cal.prop} onChange={e => space.set(db.id, { cal: { ...cal, prop: e.target.value } })}>{!db.schema[cal.prop] && <option value={cal.prop}>Choose…</option>}{dates.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label><h4>Colour</h4><div className="hue-pick">{COLORS.map(c => <button key={c} className={'swatch c-' + c} aria-label={c} aria-pressed={c === cal.color} onClick={() => space.set(db.id, { cal: { ...cal, color: c } })}>{c === cal.color && <Check size={13} strokeWidth={3} />}</button>)}</div><CalendarDetails space={space} db={db} /></>}</>}
     {!plain && cal && <button className="item sep" onClick={() => { close(); go(space.id, 'calendar') }}><ArrowUpRight size={16} />Open the calendar</button>}{feed && <button className="item" onClick={feed}><Rss size={16} />Show this view in another calendar app</button>}{!plain && <p className="muted pad small">Everyone in this space sees the same databases on it.</p>}</>
 }
 

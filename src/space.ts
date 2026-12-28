@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
 import * as Y from 'yjs'
 import { IndexeddbPersistence } from 'y-indexeddb'
 import { HocuspocusProvider, HocuspocusProviderWebsocket } from '@hocuspocus/provider'
@@ -46,7 +46,7 @@ export interface Page {
   /** Rows: finishing this one makes the next, with this date moved on. */ repeat?: { prop: string; every: 'day' | 'workday' | 'week' | 'month'; n: number; day?: number }
   /** A copy to suggest changes in: of which page, when it was handed in, and the blocks already decided on. */ draft?: { of: string; sent?: number; done?: string[] }
   /** Rows: the row this one is a part of. */ sub?: string
-  /** Databases: a line or two under the name, and the template every new item starts from. */ about?: string; start?: string; /** Databases: shown on the space's calendar, by one of its dates. */ cal?: { prop: string; color: string }
+  /** Databases: a line or two under the name, and the template every new item starts from. */ about?: string; start?: string; /** Databases: shown on the space's calendar, by one of its dates. */ cal?: { prop: string; color: string; /** Properties each event shows. */ show?: string[]; /** Colour events by this property's options. */ by?: string }
   /** Databases: automations, and the sprint database that belongs to this one. */ autos?: Auto[]; sprint?: { db: string; prop: string; start: string; end: string; done: string }; /** Databases: the highest number given out for each ID property, so none is used twice. */ ids?: Record<string, number>
   props: Record<string, any>; schema: Record<string, Prop>; views: Record<string, View>
 }
@@ -474,6 +474,10 @@ export function become(was: string, now: string) {
 export const kids = (s: Snap, parent: string | null) => Object.values(s.pages).filter(p => !p.trashed && p.kind !== 'template' && p.kind !== 'synced' && (p.parent === parent || (parent === null && p.kind !== 'row' && p.parent && !s.pages[p.parent]))).sort((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1))
 export const inTrash = (s: Snap, id: string) => { const seen = new Set<string>(); for (let p: string | null = id; p && !seen.has(p); p = s.pages[p]?.parent ?? null) { if (s.pages[p]?.trashed) return true; seen.add(p) } return false }
 export const useSnap = (s: Space) => useSyncExternalStore(s.subscribe, () => s.snap)
+
+let turns = 0
+/** Draws again when any of these spaces changes. The number is new each time. */
+export const useTurns = (l: Space[]) => { const key = l.map(s => s.id).join(); return useSyncExternalStore(useCallback((f: () => void) => { const off = l.map(s => s.subscribe(() => { turns++; f() })); return () => off.forEach(o => o()) }, [key]), () => turns) }
 
 /** Make a first space on this device, with no server. */
 export async function startLocal(name: string) {

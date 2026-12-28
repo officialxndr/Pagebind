@@ -31,7 +31,7 @@ export function waiting(space: Space, now = iso()): Record<'late' | 'today' | 's
   return out
 }
 /** Tick something off, whatever its database uses for that. */
-function finish(space: Space, { row, db }: Item) {
+export function finish(space: Space, { row, db }: Pick<Item, 'row' | 'db'>) {
   const p = statusProp(db); if (!p) return; const was = row.props[p.id], done = p.type === 'checkbox' ? true : (p.options?.find(o => o.group === 'done') ?? p.options?.find(o => /^(done|complete|completed|finished|closed)$/i.test(o.name)) ?? p.options?.at(-1))?.id
   space.setProp(row.id, p.id, done); toast(`“${titleOf(row)}” is done.`, { label: 'Undo', run: () => space.setProp(row.id, p.id, was) })
 }

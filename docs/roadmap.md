@@ -12,7 +12,7 @@ Several blocks picked at once can be turned into another kind, coloured or moved
 
 **Together:** suggested edits on a copy of a page, taken or left out one by one, also from people who can only look, comments on a page or on marked text, an inbox for comments, mentions, items given to you and reminders, live editing, spaces with roles. Public links to a page or a form, and an address that shows a calendar view in other calendar apps.
 
-**Your day:** a calendar by day, week or month that shows the databases you choose beside your Google, iCloud and other calendars, where both can be moved and changed; one address shows it all in Home Assistant. A home page with the pages you were at last and what is waiting for you, reminders written in the text, a journal with one page a day, and a graph of how pages link.
+**Your day:** a calendar by day, week, month or as a list that shows the databases you choose, from all your spaces or one, beside your Google, iCloud and other calendars, where both can be moved and changed; each database's events show the properties you pick for them and can be coloured by one, open in a small card, and items without a date wait at the side to be dragged on to a day; one address shows it all in Home Assistant. A home page with the pages you were at last and what is waiting for you, reminders written in the text, a journal with one page a day, and a graph of how pages link.
 
 **You:** a profile picture or emoji, a colour and a name, the same on every device.
 
