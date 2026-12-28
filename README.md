@@ -7,7 +7,7 @@
 
 Pagebind is an open source workspace in the spirit of Notion that you host yourself. It works offline, syncs between your devices through a server you run, and needs no account with anyone else.
 
-> **Early days.** Pagebind is young and changes quickly. Keep backups of anything you care about. The Docker and Home Assistant packages have not been tried on real installs yet, and there are no ready-made downloads: you build it from the source for now.
+> **Early days.** Pagebind is young and changes quickly. Keep backups of anything you care about. The Docker and Home Assistant packages have not been tried on real installs yet.
 
 ## Contents
 
@@ -105,6 +105,10 @@ A full server can be installed on a phone as a web app. This needs an https addr
 
 ## Get started
 
+**On Windows**, download the installer from the [latest release](https://github.com/officialxndr/Pagebind/releases/latest) and open it. It is not signed, so Windows shows a warning first: choose **More info**, then **Run anyway**. The app works by itself without a server; connect one later under Settings, Sync.
+
+### From the source
+
 You need [Node](https://nodejs.org) 22.13 or newer.
 
 ```
@@ -117,7 +121,7 @@ npm start
 
 Open http://localhost:8420. The first person to do so creates the admin account.
 
-### The Windows app
+### Building the Windows app
 
 This also needs [Rust](https://rustup.rs) and the [Tauri requirements](https://tauri.app/start/prerequisites/).
 
@@ -125,7 +129,7 @@ This also needs [Rust](https://rustup.rs) and the [Tauri requirements](https://t
 npm run desktop:build
 ```
 
-The installer is then in `src-tauri/target/release/bundle/nsis`. It is not signed, so Windows shows a warning when you open it. The app works by itself without a server; connect one later under Settings, Sync.
+The installer is then in `src-tauri/target/release/bundle/nsis`.
 
 ## Run your own server
 
