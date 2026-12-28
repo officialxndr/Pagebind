@@ -24,6 +24,7 @@ import { Ask, BlockSide, MoveBlocks, TURN, turnInto, type Job } from './BlockMen
 import { copyPicked, pickedIds, picking, removePicked, unpick } from './select'
 import { follow, go, Icon, Menu, ownLink, titleOf, toast } from './ui'
 import { Suggestions } from './suggest'
+import { PhoneBar } from './PhoneBar'
 import { Tab, TabList } from './tabsBlock'
 import { Bookmark, fillBookmark, siteOf, ButtonBlock, Callout, Column, ColumnList, DbBlock, Embed, embedOf, Equation, Here, InlineEquation, Mention, PageLink, Synced } from './blocks'
 
@@ -228,6 +229,7 @@ function Body({ space, id, page, talk, still }: { still?: boolean; space: Space;
     <SuggestionMenuController triggerCharacter="/" getItems={slash} />
     <SuggestionMenuController triggerCharacter="@" getItems={mention} />
     <SuggestionMenuController triggerCharacter="[[" getItems={wiki} />
+    {!off && <PhoneBar editor={editor} />}
     {talk && createPortal(<div className={`bn-root bn-container bn-mantine ${isDark() ? 'dark' : 'light'}`} data-color-scheme={isDark() ? 'dark' : 'light'} data-mantine-color-scheme={isDark() ? 'dark' : 'light'}><ThreadsSidebar filter="all" sort="position" /></div>, talk)}
   </BlockNoteView>
     {job && <MoveBlocks job={job} done={() => setJob(null)} append={ask.append} />}

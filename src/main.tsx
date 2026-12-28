@@ -7,9 +7,11 @@ import { journal } from './journal'
 import { connect, disconnect, open, spaces, sweep } from './space'
 import { settled, startTabs } from './tabs'
 import { watch } from './update'
+import { startPhone } from './phone'
 import './styles.css'
+import './phone.css'
 
-apply(); applyPrefs()
+apply(); applyPrefs(); startPhone()
 // The Windows app has no tabs: web links go to the default browser.
 if (inDesktop) { const own = window.open.bind(window); window.open = (u, ...more) => { const url = String(u ?? ''); if (!/^(https?|mailto|tel):/.test(url)) return own(u, ...more); void (window as any).__TAURI_INTERNALS__.invoke('plugin:opener|open_url', { url }); return null } }
 const link = new URLSearchParams(location.search).get('p')
@@ -32,6 +34,8 @@ async function boot() {
 }
 void boot()
 if (!link) addEventListener('online', () => void connect())
+// A phone puts the app to sleep in the background, and its line to the server is dead when it wakes.
+let slept = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) slept = Date.now(); else if (!link && config.server && slept && Date.now() - slept > 30_000) void connect() })
 addEventListener('pagehide', e => { if (!e.persisted) disconnect() })
 // A file dropped where nothing takes it must not replace the app with that file.
 for (const t of ['dragover', 'drop'] as const) addEventListener(t, e => { if (!e.defaultPrevented && e.dataTransfer?.types.includes('Files')) e.preventDefault() })

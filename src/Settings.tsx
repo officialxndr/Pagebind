@@ -4,7 +4,7 @@ import { EmojiPicker } from './emoji'
 import { Assistants } from './assistants'
 import { PublicLinks } from './share'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowDownUp, Bell, Check, Download, Info, Keyboard, KeyRound, Layers, Search, SlidersHorizontal, Laptop, Lock, LockOpen, Palette, Plug, RefreshCw, Server, Smartphone, Smile, Trash2, Upload, UserRound, Users, X } from 'lucide-react'
+import { ArrowDownUp, Bell, Check, ChevronLeft, Download, Info, Keyboard, KeyRound, Layers, Search, SlidersHorizontal, Laptop, Lock, LockOpen, Palette, Plug, RefreshCw, Server, Smartphone, Smile, Trash2, Upload, UserRound, Users, X } from 'lucide-react'
 import { ApiError, call, config, deviceName, inDesktop, inPanel, isOpenLine, setConfig, useConfig, type Me, type Role } from './config'
 import { become, colorFor, connect, disconnect, PEOPLE, setFace, setName, spaces, unsent, useSnap, useStatus, wipe, type Space } from './space'
 import { ACCENTS, FONTS, setLook, SHADES, shadeOf, useLook } from './appearance'
@@ -25,12 +25,12 @@ const PARTS: [string, Part[]][] = [
   ['', [['about', 'About', Info, 'version licence source github help problem']]],
 ]
 export function Settings({ onClose, space, tab: first = 'look', bring }: { onClose: () => void; space: Space; tab?: string; bring: (l: File[]) => void }) {
-  const [tab, setTab] = useState(first), [q, setQ] = useState(''), hasServer = !!useConfig().server, words = q.toLowerCase().split(/\s+/).filter(Boolean), pane = useRef<HTMLDivElement>(null)
-  const parts = PARTS.map(([g, l]) => [g, l.filter(p => (hasServer || !p[4]) && words.every(w => `${p[1]} ${p[3]}`.toLowerCase().includes(w)))] as [string, Part[]]).filter(g => g[1].length), show = (k: string) => { setTab(k); pane.current?.scrollTo(0, 0) }
+  const [tab, setTab] = useState(first === 'all' ? 'look' : first), [listing, setListing] = useState(first === 'all'), [q, setQ] = useState(''), hasServer = !!useConfig().server, words = q.toLowerCase().split(/\s+/).filter(Boolean), pane = useRef<HTMLDivElement>(null)
+  const parts = PARTS.map(([g, l]) => [g, l.filter(p => (hasServer || !p[4]) && words.every(w => `${p[1]} ${p[3]}`.toLowerCase().includes(w)))] as [string, Part[]]).filter(g => g[1].length), show = (k: string) => { setTab(k); setListing(false); pane.current?.scrollTo(0, 0) }
   useEffect(() => void document.querySelector('.settings nav [aria-current=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' }), [tab])
-  return <Dialog onClose={onClose} className="settings" label="Settings"><nav><h2>Settings</h2><label className="set-find"><Search size={16} /><input type="search" aria-label="Find a setting" placeholder="Find a setting" value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && parts[0]) show(parts[0][1][0][0]); if (e.key === 'Escape' && q) { e.preventDefault(); e.stopPropagation(); setQ('') } }} /></label>
+  return <Dialog onClose={onClose} className={'settings' + (listing ? ' listing' : '')} label="Settings"><button className="close" aria-label="Close settings" onClick={onClose}><X size={20} /></button><button className="set-back phone-only" onClick={() => setListing(true)}><ChevronLeft size={22} />Settings</button><nav><h2>Settings</h2><label className="set-find"><Search size={16} /><input type="search" aria-label="Find a setting" placeholder="Find a setting" value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && parts[0]) show(parts[0][1][0][0]); if (e.key === 'Escape' && q) { e.preventDefault(); e.stopPropagation(); setQ('') } }} /></label>
     {parts.map(([g, l]) => <div key={g} role="group" aria-label={g || 'More'}>{g && <h4>{g}</h4>}{l.map(([k, n, I]) => <button key={k} aria-current={tab === k} onClick={() => show(k)}><I size={18} />{n}</button>)}</div>)}{!parts.length && <p className="muted pad small">Nothing here has that name.</p>}</nav>
-    <div className="pane" ref={pane}><button className="close" aria-label="Close settings" onClick={onClose}><X size={20} /></button>{tab === 'me' ? <Profile /> : tab === 'look' ? <Look space={space} /> : tab === 'sync' ? <Sync /> : tab === 'links' ? <Connections /> : tab === 'people' ? <People space={space} /> : tab === 'backups' ? <Backups /> : tab === 'general' ? <General /> : tab === 'news' ? <Notifications /> : tab === 'keys' ? <Keys /> : tab === 'spaces' ? <SpacesTab space={space} /> : tab === 'data' ? <Data space={space} bring={l => { onClose(); bring(l) }} /> : tab === 'about' ? <About /> : <Account />}</div></Dialog>
+    <div className="pane" ref={pane}>{tab === 'me' ? <Profile /> : tab === 'look' ? <Look space={space} /> : tab === 'sync' ? <Sync /> : tab === 'links' ? <Connections /> : tab === 'people' ? <People space={space} /> : tab === 'backups' ? <Backups /> : tab === 'general' ? <General /> : tab === 'news' ? <Notifications /> : tab === 'keys' ? <Keys /> : tab === 'spaces' ? <SpacesTab space={space} /> : tab === 'data' ? <Data space={space} bring={l => { onClose(); bring(l) }} /> : tab === 'about' ? <About /> : <Account />}</div></Dialog>
 }
 
 function Profile() {

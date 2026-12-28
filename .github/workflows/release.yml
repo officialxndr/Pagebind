@@ -49,7 +49,7 @@ jobs:
           - { name: one, suites: unit e2e e2e-data e2e-pages }
           - { name: two, suites: e2e-select e2e-types e2e-db e2e-more }
           - { name: three, suites: e2e-public e2e-blocks e2e-ai e2e-views }
-          - { name: four, suites: e2e-home e2e-suggest e2e-calendar e2e-settings }
+          - { name: four, suites: e2e-home e2e-suggest e2e-calendar e2e-settings e2e-phone }
     name: test (${{ matrix.name }})
     steps:
       - uses: actions/checkout@v7

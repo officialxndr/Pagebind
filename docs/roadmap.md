@@ -26,6 +26,8 @@ Several blocks picked at once can be turned into another kind, coloured or moved
 
 **Settings:** what the app opens with, the first day of the week, the clock, how new pages look, spelling, page previews, what the sidebar shows and what to be told about, all for each device, with a search. A whole space can be exported at once.
 
+**On a phone:** a bar at the bottom for home, pages, search and the calendar, a way back on every page, menus that rise from below and can be pulled away, rows that open with a tap, and writing tools above the keyboard.
+
 **Everywhere:** accent colour, five backgrounds from white to black, 20 fonts, text size, commands and shortcuts, offline use, nightly backups.
 
 ## Limits worth knowing

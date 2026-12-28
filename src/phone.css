@@ -1,0 +1,62 @@
+/* Phones. Everything here is for narrow screens or fingers, and comes after the other styles. */
+@media(hover:none){
+*{-webkit-tap-highlight-color:transparent}button,a,label,select,input,.item{touch-action:manipulation}button,.item,.bottom,.topbar,.side,.home{-webkit-user-select:none;user-select:none}
+.main,.tree,.pane,.pop,.scroll,dialog{overscroll-behavior:contain}
+}
+html,body{overscroll-behavior:none}
+@keyframes sheet-up{from{transform:translateY(100%)}}@keyframes sheet-in{from{transform:translateY(24px);opacity:0}}
+.settings>.close{z-index:3;background:var(--panel);border-radius:50%}.settings>.close:hover{background:var(--hover)}
+.sheet-top,.phone-only,.find-cancel{display:none}
+@media(max-width:760px){
+.phone-only{display:grid}
+/* the strip behind the clock */
+.app::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--bg);z-index:7}
+/* top bar */
+.topbar{height:48px;padding:0 8px 0 6px;gap:2px}.topbar .ghost-btn{width:42px;height:42px}.crumbs{font-size:15px;padding-left:4px}.crumbs>span:not(:last-child):not(:nth-last-child(2)){display:none}.crumbs>span:last-child{color:var(--ink);font-weight:600}
+.page .topbar .phone-back{color:var(--link);margin-right:-2px}
+/* bottom bar */
+.bottom{background:color-mix(in srgb,var(--panel) 96%,transparent);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);padding-inline:4px}
+.bottom button{min-height:52px;font-size:11px;font-weight:500;gap:3px;border-radius:12px;transition:scale .12s}.bottom button:active{scale:.92}.bottom [aria-current]{color:var(--acc)}[data-theme=dark] .bottom [aria-current]{color:var(--link)}
+.bottom .bottom-new svg{box-sizing:content-box;background:var(--acc);color:var(--on);border-radius:13px;padding:8px 13px}.bottom .bottom-new{font-size:0;gap:0}
+.main{padding-bottom:calc(56px + env(safe-area-inset-bottom));scrollbar-gutter:auto;scrollbar-width:none}.toast{bottom:calc(68px + env(safe-area-inset-bottom))}.toast[popover]{bottom:calc(68px + env(safe-area-inset-bottom))}
+[data-writing] .bottom{display:none}[data-writing] .main{padding-bottom:calc(var(--kb,0px) + 60px)}
+/* page head */
+.head{padding-top:6px;display:flex;flex-wrap:wrap;align-items:center}.head>.title,.head>.db-about{flex:0 0 100%}.big-icon{font-size:46px;width:62px;height:62px;margin-left:-5px}.head-acts{margin:0 -8px 0 auto;gap:0}.head-acts:first-child{margin:0 0 0 -8px}.has-cover .head-acts{align-self:flex-end}.head-acts .soft{font-size:13px;min-height:40px;padding:0 8px;gap:5px}
+.title{margin:4px 0 12px;font-size:calc(var(--size)*1.8)!important}.cover-box{height:clamp(130px,21vh,190px)}
+.props{padding-bottom:8px;margin-bottom:10px}
+/* menus rise from the bottom edge */
+.pop.sheet{left:0;right:0;top:auto;bottom:var(--kb,0px);width:auto!important;max-width:none;max-height:min(82dvh,calc(100dvh - var(--kb,0px) - env(safe-area-inset-top) - 12px));border-radius:18px 18px 0 0;padding:0 10px calc(12px + env(safe-area-inset-bottom));font-size:16px;box-shadow:0 0 0 100vmax #0b0e1466;animation:sheet-up .24s cubic-bezier(.2,.8,.2,1);outline:0}
+.sheet-top{display:grid;place-items:center;position:sticky;top:0;z-index:3;height:22px;margin:0 -10px;background:var(--panel);border-radius:18px 18px 0 0;touch-action:none}.sheet-top::after{content:"";width:38px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--mut) 45%,transparent)}
+.sheet .item{min-height:48px;gap:13px;padding:0 10px;border-radius:10px}.sheet h4{font-size:13px;padding:12px 10px 6px}.sheet .sep{margin-top:4px}.sheet>div:not(.sheet-top){max-width:100%}.sheet .emojis{grid-template-columns:repeat(8,1fr)}.sheet .emojis button{height:44px;font-size:26px}.sheet .date-grid button,.sheet .date-grid i{height:44px}
+/* dialogs fill the screen */
+.finder:has(>.dialog-head),.finder.find-all{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;overflow:auto;padding-bottom:env(safe-area-inset-bottom);animation:sheet-in .2s ease-out}.finder.gallery-dialog,.finder.autos{max-height:none}
+.finder>.dialog-head{position:sticky;top:0;z-index:4;background:var(--panel);padding:calc(6px + env(safe-area-inset-top)) 8px 6px 18px}.finder:has(>.dialog-head)>.rows,.finder:has(>.dialog-head)>.body{max-height:none;overflow:visible}
+.finder.gallery-dialog,.finder.autos{overflow:hidden}.finder.autos>.body{overflow:auto}
+.find-all[open]{display:flex;flex-direction:column;overflow:hidden}.find-all>input{padding:14px 92px 14px 18px;margin-top:env(safe-area-inset-top);flex:none}.find-all .hits{max-height:none;flex:1;padding-bottom:calc(16px + var(--kb,0px))}.find-all .hits button{min-height:52px}.find-cancel{display:block;position:absolute;right:6px;top:calc(4px + env(safe-area-inset-top));min-height:46px;padding:0 12px;color:var(--link);font-weight:600}
+.tshelves .set-find{width:46vw}
+/* settings: a list, then the part that was chosen */
+.settings[open]{display:block;animation:sheet-in .2s ease-out}.settings nav,.settings .pane{height:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+.settings nav{display:block;padding:calc(10px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}.settings nav h2{display:block;font-size:28px;letter-spacing:-.02em;padding:2px 4px 14px}.settings .set-find{display:flex;min-height:44px;border-radius:12px}
+.settings nav>div{display:block;background:var(--panel);border-radius:14px;margin-top:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}.settings nav h4{display:block;padding:12px 14px 2px}.settings nav button{width:100%;min-height:50px;padding:0 14px;gap:13px;font-size:16px;color:var(--ink);border-radius:0}.settings nav button svg{color:var(--link)}.settings nav button::after{content:"";width:8px;height:8px;border:solid color-mix(in srgb,var(--mut) 70%,transparent);border-width:2px 2px 0 0;rotate:45deg;margin-left:auto}.settings nav [aria-current=true]{background:none;font-weight:400}
+.settings.listing .pane,.settings:not(.listing) nav,.settings.listing .set-back{display:none}
+.settings .pane{padding:calc(60px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom))}.settings .close,.set-back{position:absolute;top:calc(6px + env(safe-area-inset-top));z-index:3;height:44px;border-radius:22px;background:color-mix(in srgb,var(--panel) 90%,transparent)!important;box-shadow:none!important}.settings .close{right:8px;width:44px}.settings.listing .close{background:none!important}.set-back{left:6px;display:flex;align-items:center;gap:2px;padding:0 12px 0 4px;color:var(--link);font-size:16px;font-weight:500}
+.settings:not(.listing)::before{content:"";position:absolute;z-index:2;inset:0 0 auto;height:calc(54px + env(safe-area-inset-top));background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(10px)}
+/* databases */
+.db-bar{gap:2px;padding-bottom:4px;border:0;margin-bottom:6px}.db-bar .tabs{width:calc(100% + 32px);margin-inline:-16px;padding-inline:16px}.tabs>button:not(.ghost-btn){min-height:38px;border-radius:19px;padding:0 13px}.ops>button:not(.btn){min-height:42px;min-width:42px;padding:0 11px;justify-content:center}.ops>button>span{display:none}.ops>button:first-child{margin-left:-11px}.ops .new-row{margin-left:auto}.new-row .btn{min-height:38px!important}.new-row .btn:first-child{border-radius:19px 0 0 19px;padding:0 10px 0 14px}.new-row .btn:last-child{border-radius:0 19px 19px 0;padding:0 11px 0 8px}.rule{min-height:34px}
+.wide>.db>.scroll{margin-inline:-16px!important;padding-inline:16px!important;scrollbar-width:none}
+.grid td{height:46px}.grid .name{min-width:200px}.grid td.name .cell{font-size:15.5px!important}.grid .cell:not(.name *){font-size:15px!important}
+.board section{flex:0 0 min(78vw,310px);scroll-snap-align:center;border-radius:14px}.scroll:has(>.board){scroll-snap-type:x proximity}.board .card{padding:13px 14px;font-size:15px;border-radius:11px}
+.gallery{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.gallery .thumb{height:92px}
+/* home */
+.home{position:relative;padding:18px 18px 40px}.home h1{font-size:27px;padding-right:48px}.home h2{margin:26px 0 10px;font-size:17px}.home .home-set{position:absolute;right:10px;top:12px;width:44px;height:44px;color:var(--mut)}.tick{position:relative}.tick::before{content:"";position:absolute;inset:-13px}
+.home .row-btns{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:16px}.home .row-btns .btn{width:auto;flex-direction:column;justify-content:center;gap:5px;min-height:64px;padding:8px 4px;font-size:13px;border-radius:14px;background:var(--tint);box-shadow:none}.home .row-btns svg{width:20px;height:20px;color:var(--link)}
+.recent{display:flex;overflow-x:auto;margin-inline:-18px;padding:2px 18px 6px;scroll-snap-type:x proximity;scroll-padding:18px;scrollbar-width:none;overscroll-behavior-x:contain}.recent a{flex:0 0 142px;scroll-snap-align:start;border-radius:14px}
+/* writing */
+.bn-suggestion-menu{width:min(320px,calc(100vw - 24px));max-height:min(46dvh,340px)!important}.bn-suggestion-menu :is(.bn-mt-suggestion-menu-item-title){font-size:15px}.bn-suggestion-menu .bn-mt-suggestion-menu-item-subtitle{font-size:12.5px}
+}
+@media(max-width:760px) and (hover:none){
+/* A finger opens a row. Its name is changed on its page. */
+.grid .name-cell{min-height:46px;cursor:pointer}.grid .name-cell .cell:not(:focus){pointer-events:none}.grid .name-cell .open{display:none}.grid .name-cell:active{background:var(--hover)}
+}
+.phone-bar{position:fixed;z-index:58;left:0;right:0;bottom:var(--kb,0px);padding-bottom:max(0px,calc(env(safe-area-inset-bottom) - var(--kb,0px)));display:flex;background:var(--panel);border-top:1px solid var(--line);animation:sheet-in .16s ease-out}.phone-bar>div{display:flex;flex:1;overflow-x:auto;scrollbar-width:none;padding-left:4px;overscroll-behavior-x:contain}.phone-bar button{flex:none;width:44px;height:46px;display:grid;place-items:center;border-radius:10px;font-size:16px}.phone-bar [aria-pressed=true]{color:var(--link);background:color-mix(in srgb,var(--acc) 14%,transparent)}.phone-bar>button{border-left:1px solid var(--line);border-radius:0;color:var(--mut);width:50px}
+[data-calm] :is(.sheet,.finder,.settings,.phone-bar),:root[data-calm] dialog{animation:none!important}@media(prefers-reduced-motion:reduce){.pop.sheet,.finder,.settings,.phone-bar{animation:none!important}}

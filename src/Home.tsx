@@ -1,6 +1,6 @@
 // Where a day starts: the pages this person was at last, and what waits for them.
 import { useMemo, useState } from 'react'
-import { CalendarDays, Check, FileText, Plus, Search } from 'lucide-react'
+import { CalendarDays, Check, Cog, FileText, Plus, Search } from 'lucide-react'
 import { config, useConfig } from './config'
 import { inTrash, useSnap, type Page, type Prop, type Space } from './space'
 import { addDays, dayOf, endOf, isDay, isDone, iso, propsOf, showDate, startOf, statusProp } from './values'
@@ -44,11 +44,11 @@ function Part({ space, name, list, late }: { space: Space; name: string; list: I
     <button className="due-name" onClick={() => openRow(space.id, it.row.id)}><b><Icon page={it.row} size={16} />{titleOf(it.row)}</b><small><Icon page={it.db} size={13} />{titleOf(it.db)}</small></button>{it.day && <time className={late ? 'late' : 'muted'}>{showDate(it.day)}</time>}</div>)}
     {list.length > FEW && <button className="link" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show ${list.length - FEW} more`}</button>}</section>
 }
-export function Home({ space, find, make, today }: { space: Space; find: () => void; make: () => void; today: () => void }) {
+export function Home({ space, find, make, today, settings }: { space: Space; find: () => void; make: () => void; today: () => void; settings: () => void }) {
   const snap = useSnap(space), c = useConfig(), h = new Date().getHours(), w = useMemo(() => waiting(space), [snap, c.me]), n = w.late.length + w.today.length + w.soon.length + w.open.length
   const last = useMemo(() => seen(space.id), [space, snap]).filter(([p]) => snap.pages[p] && !snap.pages[p].draft && !inTrash(snap, p)), known = new Set(last.map(([p]) => p))
   const recent = [...last, ...Object.values(snap.pages).filter(p => ['page', 'db'].includes(p.kind) && !known.has(p.id) && !inTrash(snap, p.id)).sort((a, b) => b.updated - a.updated).map(p => [p.id, p.updated] as [string, number])].slice(0, 8)
-  return <div className="home"><h1>{h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'}{c.me?.name ? `, ${c.me.name.split(' ')[0]}` : ''}</h1><p className="muted">{new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+  return <div className="home"><button className="home-set phone-only ghost-btn" aria-label="Settings" onClick={settings}><Cog size={21} /></button><h1>{h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'}{c.me?.name ? `, ${c.me.name.split(' ')[0]}` : ''}</h1><p className="muted">{new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
     <div className="row-btns"><button className="btn plain" onClick={find}><Search size={16} />Search</button>{!space.readOnly && <><button className="btn plain" onClick={make}><Plus size={16} />New page</button><button className="btn plain" onClick={today}><CalendarDays size={16} />Today’s journal</button></>}</div>
     {!!recent.length && <><h2>Pick up where you left off</h2><div className="recent">{recent.map(([id, at]) => { const p = snap.pages[id]; return <a key={id} href={`#/${space.id}/${id}`} draggable={false}><span className="recent-top">{p.cover ? <CoverOf value={p.cover} small /> : null}</span><span className="recent-icon"><Icon page={p} size={26} /></span><b>{titleOf(p)}</b><small>{ago(at)}</small></a> })}</div></>}
     <h2>What is waiting</h2>{n ? <div className="waiting"><Part space={space} name="Late" list={w.late} late /><Part space={space} name="Today" list={w.today} /><Part space={space} name="Next 7 days" list={w.soon} /><Part space={space} name="No date yet" list={w.open} /></div>

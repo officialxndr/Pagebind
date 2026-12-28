@@ -44,11 +44,21 @@ if (typeof document !== 'undefined') addEventListener('mousedown', e => { const 
 if (typeof document !== 'undefined') for (const k of ['hashchange', 'pagehide']) addEventListener(k, () => { const a = document.activeElement as HTMLElement | null; if (a?.matches('input,textarea')) a.blur() }, true) // going back, or closing the app, in the middle of a field
 /** A finger put down beside a panel only closes it. What lies under the finger is left alone. */
 function swallow() { const stop = (e: Event) => { e.stopPropagation(); e.preventDefault(); done() }, done = () => { removeEventListener('click', stop, true); clearTimeout(t); removeEventListener('pointercancel', done, true) }, t = setTimeout(done, 700); addEventListener('click', stop, true); addEventListener('pointercancel', done, true) }
+/** Pulling a sheet down closes it, but only from its very top, so that a long one can still be scrolled. */
+function pull(e: React.TouchEvent, el: HTMLElement, close: () => void) {
+  const t = e.target as HTMLElement, y = e.touches[0].clientY; if (e.touches.length > 1 || el.scrollTop > 0 || t.closest('input,textarea,select,[data-drop],[draggable=true],.leaflet-container') || t.closest('.pop') !== el) return
+  for (let x: HTMLElement | null = t; x && x !== el; x = x.parentElement) if (x.scrollTop > 0) return
+  let d = 0; const from = Date.now()
+  const move = (m: TouchEvent) => { d = el.scrollTop > 0 ? 0 : Math.max(0, m.touches[0].clientY - y - 8); el.style.transition = 'none'; el.style.transform = d ? `translateY(${d}px)` : '' }
+  const up = () => { el.removeEventListener('touchmove', move); el.removeEventListener('touchend', up); el.removeEventListener('touchcancel', up); if (d > 110 || d > 30 && d / (Date.now() - from) > 0.5) close(); else { el.style.transition = 'transform .18s'; el.style.transform = '' } }
+  el.addEventListener('touchmove', move, { passive: true }); el.addEventListener('touchend', up); el.addEventListener('touchcancel', up)
+}
 /** A small floating panel anchored to a button. */
 export function Pop({ at, onClose, children, width = 240 }: { at: HTMLElement | DOMRect; onClose: () => void; children: ReactNode; width?: number }) {
-  const ref = useRef<HTMLDivElement>(null), back = useRef(document.activeElement as HTMLElement | null)
+  const ref = useRef<HTMLDivElement>(null), back = useRef(document.activeElement as HTMLElement | null), [sheet] = useState(() => innerWidth <= 760) // on a phone it rises from the bottom edge
   const [pos, setPos] = useState({ left: -999, top: 0 })
   useLayoutEffect(() => {
+    if (sheet) return
     const place = () => {
       const r = at instanceof HTMLElement ? at.getBoundingClientRect() : at, el = ref.current; if (!el) return
       const w = el.offsetWidth, h = el.offsetHeight
@@ -63,10 +73,10 @@ export function Pop({ at, onClose, children, width = 240 }: { at: HTMLElement | 
     const down = (e: PointerEvent) => { const t = e.target as HTMLElement; if (!ref.current?.contains(t) && !(t.closest?.('.pop') && document.querySelectorAll('.pop').length > 1 && ref.current !== [...document.querySelectorAll('.pop')].at(-1))) { if (e.pointerType === 'touch' && !t.closest?.('.pop')) swallow(); close.current() } }
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && ref.current === [...document.querySelectorAll('.pop')].at(-1)) { e.stopPropagation(); e.preventDefault(); close.current(); back.current?.focus() } }
     document.addEventListener('pointerdown', down, true); document.addEventListener('keydown', key, true)
-    if (!ref.current?.contains(document.activeElement)) ref.current?.querySelector<HTMLElement>('input,button,select')?.focus({ preventScroll: true })
+    if (!ref.current?.contains(document.activeElement)) (sheet ? ref.current : ref.current?.querySelector<HTMLElement>('input,button,select'))?.focus({ preventScroll: true })
     return () => { document.removeEventListener('pointerdown', down, true); document.removeEventListener('keydown', key, true) }
   }, [])
-  return createPortal(<div ref={ref} className="pop" style={{ ...pos, width }}>{children}</div>, (at instanceof HTMLElement && at.closest('dialog')) || document.body) // a modal dialog covers everything outside it
+  return createPortal(<div ref={ref} className={'pop' + (sheet ? ' sheet' : '')} tabIndex={sheet ? -1 : undefined} style={sheet ? undefined : { ...pos, width }} onTouchStart={sheet ? e => pull(e, ref.current!, () => close.current()) : undefined}>{sheet && <div className="sheet-top" />}{children}</div>, (at instanceof HTMLElement && at.closest('dialog')) || document.body) // a modal dialog covers everything outside it
 }
 /** A button that opens a panel. */
 export function Menu({ label, className, children, title, width, right }: { /** Open on a right click too. */ right?: boolean; label: ReactNode; className?: string; title?: string; width?: number; children: (close: () => void) => ReactNode }) {
