@@ -149,7 +149,7 @@ There are two kinds of server. The **full** one also serves the web app. The **s
 - The server keeps its data in one folder, with a backup made every night.
 - Use https when a server is reached over a network. Without it, others on the same network could read what is sent.
 - **Pages are not encrypted on the server's disk or in its backups.** Whoever runs the server can read them.
-- There is no tracking. Some features do contact other sites: maps, embeds, Unsplash, linked pictures, bookmarks and linked calendars.
+- There is no tracking. The [privacy policy](docs/privacy.md) says it all in full. Some features do contact other sites: maps, embeds, Unsplash, linked pictures, bookmarks and linked calendars.
 
 ## Good to know
 
