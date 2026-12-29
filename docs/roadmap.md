@@ -1,6 +1,6 @@
 # What is done and what is next
 
-## Working in 0.26
+## Working in 0.27
 
 **Pages:** nesting, icons with every emoji or a picture of your own, covers (built in, Unsplash, upload or link) whose position you choose, sidebar you can reorder, resize and hide, favourites, trash, duplicate, search in names and text that can be narrowed by kind, time and place, backlinks, `/` menu, Markdown shortcuts, `@` mentions of people, pages and dates, `[[` links that can make the page. Full width, small text, three fonts and a lock for each page. Outline, page history, word count, printing. Pages and items can be moved anywhere, also to another space with all that is inside them, and resting on a link shows what it leads to. Tabs, so several pages stay open at once; the app opens with the ones you had.
 
