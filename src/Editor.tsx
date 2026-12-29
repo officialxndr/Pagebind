@@ -23,7 +23,7 @@ import { TINT, unsafe, untint } from './notion'
 import { Contents, Trail } from './outline'
 import { Ask, BlockSide, MoveBlocks, TURN, turnInto, type Job } from './BlockMenu'
 import { copyPicked, pickedIds, picking, removePicked, unpick } from './select'
-import { follow, go, Icon, Menu, ownLink, titleOf } from './ui'
+import { follow, goNew, Icon, Menu, ownLink, titleOf } from './ui'
 import { Suggestions } from './suggest'
 import { PhoneBar } from './PhoneBar'
 import { Tab, TabList } from './tabsBlock'
@@ -212,7 +212,7 @@ function Body({ space, id, page, talk, still }: { still?: boolean; space: Space;
   const put = (b: object) => { insertOrUpdateBlockForSlashMenu(editor, b as any) }
   const columns = (n: number) => { const b = insertOrUpdateBlockForSlashMenu(editor, { type: 'columnList', children: Array.from({ length: n }, () => ({ type: 'column', children: [{ type: 'paragraph' }] })) } as any) as any; const first = b?.children?.[0]?.children?.[0]; if (first) editor.setTextCursorPosition(first.id) }
   const group = 'Workspace', slash = async (q: string) => { const pages = Object.values(space.snap.pages).filter(p => !inTrash(space.snap, p.id)); return filterSuggestionItems([
-    { title: 'Page', subtext: 'A new page inside this one', group, aliases: ['subpage', 'new'], icon: <FileText size={18} />, onItemClick: () => { const p = space.add({ parent: nested ? null : id }); put({ type: 'pageLink', props: { page: p } }); setTimeout(() => go(space.id, p), 900) } },
+    { title: 'Page', subtext: 'A new page inside this one', group, aliases: ['subpage', 'new'], icon: <FileText size={18} />, onItemClick: () => { const p = space.add({ parent: nested ? null : id }); put({ type: 'pageLink', props: { page: p } }); goNew(space.id, p) } },
     { title: 'Database', subtext: 'Table, board, calendar and more', group, aliases: ['board', 'kanban', 'tracker', 'calendar', 'timeline', 'chart'], icon: <DbIcon size={18} />, onItemClick: () => { const p = space.addDatabase(nested ? null : id, 'New database'); put({ type: 'database', props: { page: p } }) } },
     ...(q.length > 1 ? pages.filter(p => p.kind === 'db').map(p => ({ title: 'Show ' + titleOf(p), subtext: 'An existing database', group, aliases: ['linked'], icon: <Table2 size={18} />, onItemClick: () => put({ type: 'database', props: { page: p.id } }) })) : []),
     { title: 'Table of contents', subtext: 'The headings of this page', group, aliases: ['toc', 'outline', 'headings'], icon: <TableOfContents size={18} />, onItemClick: () => put({ type: 'contents' }) },

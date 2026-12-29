@@ -147,6 +147,11 @@ export function toast(msg: string, ...acts: { label: string; run: () => void }[]
   d.popover = 'manual'; place(); if (acts.length) toastHome = setInterval(() => { if (!d.isConnected) place() }, 60); else if (d.parentElement !== document.body) { document.body.append(d); d.showPopover() }
   toastTimer = setTimeout(off, 6000)
 }
+/** Open a page that was just made, ready to type its title. Someone who is already writing in it is left alone. */
+export function goNew(space: string, page: string) {
+  go(space, page); const end = Date.now() + 3000
+  const look = () => { const t = document.querySelector<HTMLElement>(`.main .title[data-page="${page}"]`); if (t) { if (!t.closest('.page')!.contains(document.activeElement)) t.focus() } else if (Date.now() < end) setTimeout(look, 15) }; look()
+}
 export const trashPage = (s: Space, id: string) => { const t = titleOf(s.snap.pages[id]); s.trash(id); toast(`“${t}” moved to trash.`, { label: 'Undo', run: () => s.restore(id) }) }
 
 export const COVERS = ['hills', 'dusk', 'sea', 'forest', 'blocks', 'paper']
