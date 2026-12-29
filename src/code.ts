@@ -4,6 +4,7 @@ import { Plugin, TextSelection } from 'prosemirror-state'
 import { Decoration, DecorationSet } from 'prosemirror-view'
 import { SyntaxHighlightingExtension } from '@blocknote/core/extensions'
 import { isDark } from './appearance'
+import { toast } from './ui'
 
 const LANGS: Record<string, [string, ...string[]]> = { text: ['Plain text', 'txt', 'plain', 'none'], bash: ['Shell', 'sh', 'zsh', 'shell'], c: ['C'], cpp: ['C++', 'c++'], csharp: ['C#', 'cs', 'c#'], css: ['CSS'], diff: ['Diff'], docker: ['Dockerfile', 'dockerfile'], go: ['Go', 'golang'], html: ['HTML'], ini: ['INI'], java: ['Java'], javascript: ['JavaScript', 'js'], json: ['JSON'], jsx: ['JSX'], kotlin: ['Kotlin', 'kt'], lua: ['Lua'], markdown: ['Markdown', 'md'], mermaid: ['Mermaid diagram'], nginx: ['Nginx'], php: ['PHP'], powershell: ['PowerShell', 'ps1', 'ps'], python: ['Python', 'py'], r: ['R'], ruby: ['Ruby', 'rb'], rust: ['Rust', 'rs'], scss: ['SCSS'], sql: ['SQL'], swift: ['Swift'], toml: ['TOML'], tsx: ['TSX'], typescript: ['TypeScript', 'ts'], xml: ['XML'], yaml: ['YAML', 'yml'] }
 let n = 0, mermaid: Promise<typeof import('mermaid')['default']> | null = null
@@ -30,7 +31,17 @@ export const diagrams = createExtension(() => ({ key: 'diagrams', prosemirrorPlu
     return false
   }); return DecorationSet.create(state.doc, out)
 } } })] }))
-export const CodeBlock = createCodeBlockSpec({ defaultLanguage: 'text', supportedLanguages: Object.fromEntries(Object.entries(LANGS).map(([k, [name, ...aliases]]) => [k, { name, aliases }])) })
+const CODE = createCodeBlockSpec({ defaultLanguage: 'text', supportedLanguages: Object.fromEntries(Object.entries(LANGS).map(([k, [name, ...aliases]]) => [k, { name, aliases }])) })
+const ICON = (d: string) => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`, COPY = ICON('<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'), DONE = ICON('<path d="M20 6 9 17l-5-5"/>')
+/** Every code block has a button that copies all of it, also for people who can only read. */
+export const CodeBlock: typeof CODE = { ...CODE, implementation: { ...CODE.implementation, render(this: any, block: any, editor: any) {
+  const r = (CODE.implementation.render as any).call(this, block, editor), b = document.createElement('button'); let t = 0
+  const show = (done: boolean) => { b.innerHTML = (done ? DONE : COPY) + `<span>${done ? 'Copied' : 'Copy'}</span>` }
+  b.type = 'button'; b.className = 'copy-code'; b.contentEditable = 'false'; b.setAttribute('aria-label', 'Copy this code'); show(false)
+  b.addEventListener('mousedown', e => e.preventDefault())
+  b.addEventListener('click', () => void navigator.clipboard?.writeText(r.contentDOM.textContent ?? '').then(() => { show(true); clearTimeout(t); t = window.setTimeout(show, 1600, false) }, () => toast('Your browser did not allow copying. Select the text instead.')))
+  r.dom.append(b); return { ...r, stopEvent: (e: Event) => e.composedPath().includes(b) || !!r.stopEvent?.(e), ignoreMutation: (m: any) => m.type !== 'selection' && (b.contains(m.target) || !r.contentDOM.contains(m.target)), destroy: () => { clearTimeout(t); r.destroy?.() } }
+} } as any }
 /** The language a code block should have, from whatever another app or person called it. */
 export const language = (name = '') => { const n = name.trim().toLowerCase(); return n in LANGS ? n : Object.keys(LANGS).find(k => LANGS[k].some(a => a.toLowerCase() === n)) ?? 'text' }
 export const highlight = () => SyntaxHighlightingExtension({ createHighlighter: async () => { const { createHighlighter } = await import('./shiki'), h = await createHighlighter(), load = h.loadLanguage; h.loadLanguage = (...l: any[]) => load(...l.map(x => typeof x === 'string' ? language(x) : x)); return h } })

@@ -4,7 +4,7 @@ import { goBack } from './phone'
 import { config, inApp, prefs, setConfig, useConfig } from './config'
 import { wear } from './appearance'
 import { SpaceColors, SpaceMark } from './Spaces'
-import { addSpace, colorFor, inTrash, kids, open, spaces, startLocal, useSnap, useSpaces, useStatus, type Page, type Space } from './space'
+import { addSpace, colorFor, inTrash, kids, open, spaces, startLocal, usePlaced, useSnap, useSpaces, useStatus, type Page, type Space } from './space'
 import { pageState, useTexts } from './local'
 import { Home, visited } from './Home'
 import { BlankTab, TabBar } from './TabBar'
@@ -190,7 +190,7 @@ function PageView({ space, page: p, peek }: { space: Space; page: Page; peek?: b
   const isDb = p.kind === 'db' || p.kind === 'template' && kindFor(p) === 'db', db = (p.kind === 'row' || p.kind === 'template') && p.parent ? snap.pages[p.parent] : undefined
   const crumbs: Page[] = []; for (let x = p.parent; x && snap.pages[x] && crumbs.length < 20 && !crumbs.includes(snap.pages[x]); x = snap.pages[x].parent) crumbs.unshift(snap.pages[x])
   const linking = (id: string): Page[] => Object.values(snap.pages).filter(x => x.links?.includes(id) && x.id !== p.id && !inTrash(snap, x.id)), back = [...new Set(linking(p.id).flatMap(x => x.kind === 'synced' ? linking(x.id) : x))].filter(x => x.kind !== 'synced' && x.kind !== 'template'), gone = inTrash(snap, p.id)
-  const inside = isDb ? [] : kids(snap, p.id).filter(k => !p.links?.includes(k.id))
+  const placed = usePlaced(space, isDb ? '' : p.id), inside = placed ? kids(snap, p.id).filter(k => !placed.has(k.id)) : []
   return <article ref={box} className={'page ' + (isDb ? 'db' : p.draft ? 'draft' : p.kind) + (p.small ? ' small-text' : '') + (p.wide ? ' full' : '') + (talk ? ' talking' : '')}>
     <header className="topbar">{peek && <><button className="ghost-btn" aria-label="Close" title="Close" onClick={closePeek}>{config.centre && innerWidth > 760 ? <X size={18} /> : <ChevronsRight size={18} />}</button><button className="ghost-btn" aria-label="Open as a full page" title="Open as a full page" onClick={() => go(space.id, p.id)}><Maximize2 size={16} /></button></>}{!peek && <button className="ghost-btn phone-only phone-back" aria-label="Go back" onClick={() => goBack(space.id, p.parent)}><ChevronLeft size={25} /></button>}{!peek && ownWindow && <BackForward />}<div className="crumbs">{crumbs.map(c => <span key={c.id}><a href={`#/${space.id}/${c.id}`}>{titleOf(c)}</a><i>/</i></span>)}<span>{p.draft ? 'Suggested changes' : titleOf(p)}</span></div>{viewer && <span className="chip c-gray">View only</span>}{p.locked && <button className="chip c-gray lock" disabled={viewer} title={viewer ? undefined : 'Unlock this page'} onClick={() => space.set(p.id, { locked: undefined })}><Lock size={13} />Locked</button>}
       {!gone && !p.draft && <>{!isDb && <button className="ghost-btn" aria-label="Comments in the text" title="Comments in the text" aria-pressed={talk} onClick={() => setTalk(!talk)}><MessageSquare size={17} /></button>}{p.kind !== 'template' && <button className={'ghost-btn star' + (snap.stars.includes(p.id) ? ' on' : '')} aria-label={snap.stars.includes(p.id) ? 'Remove from favourites' : 'Add to favourites'} title={snap.stars.includes(p.id) ? 'Remove from favourites' : 'Add to favourites'} onClick={() => space.star(p.id)}><Star size={17} /></button>}
@@ -216,7 +216,7 @@ function PageView({ space, page: p, peek }: { space: Space; page: Page; peek?: b
       {p.kind === 'row' && <SubItems space={space} row={p} />}
       {p.kind !== 'template' && !p.draft && !isDb && <Notes space={space} page={p.id} open={say || p.kind === 'row'} />}
       {isDb ? <Database space={space} id={p.id} /> : <><Suspense fallback={<div className="editor-wait" />}><Editor space={space} id={p.id} talk={talk ? talkTo : null} /></Suspense>
-        {!!inside.length && <section className="refs"><h4>Inside this page</h4>{inside.map(x => <a key={x.id} href={`#/${space.id}/${x.id}`}><Icon page={x} size={17} />{titleOf(x)}</a>)}</section>}</>}
+        {!!inside.length && <section className="inside" aria-label="Pages inside this page" onClick={e => { const d = box.current?.querySelector<HTMLElement>('.bn-editor'); if (e.target === e.currentTarget && d) { d.focus(); getSelection()?.selectAllChildren(d); getSelection()?.collapseToEnd() } }}>{inside.map(x => <a key={x.id} className="pagelink" href={`#/${space.id}/${x.id}`}><Icon page={x} size={18} />{titleOf(x)}</a>)}</section>}</>}
       {!!back.length && <section className="refs"><h4>Linked from</h4>{back.map(x => <a key={x.id} href={`#/${space.id}/${x.id}`}><Icon page={x} size={17} />{titleOf(x)}</a>)}</section>}
     </div></article>
 }

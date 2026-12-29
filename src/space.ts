@@ -1,4 +1,4 @@
-import { useCallback, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import * as Y from 'yjs'
 import { IndexeddbPersistence } from 'y-indexeddb'
 import { HocuspocusProvider, HocuspocusProviderWebsocket } from '@hocuspocus/provider'
@@ -473,6 +473,18 @@ export function become(was: string, now: string) {
 }
 export const kids = (s: Snap, parent: string | null) => Object.values(s.pages).filter(p => !p.trashed && p.kind !== 'template' && p.kind !== 'synced' && (p.parent === parent || (parent === null && p.kind !== 'row' && p.parent && !s.pages[p.parent]))).sort((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1))
 export const inTrash = (s: Snap, id: string) => { const seen = new Set<string>(); for (let p: string | null = id; p && !seen.has(p); p = s.pages[p]?.parent ?? null) { if (s.pages[p]?.trashed) return true; seen.add(p) } return false }
+/** The pages that have a line of their own in a page's text, read from the text itself so that it is never out of date. Nothing until the text is there. */
+export function usePlaced(s: Space, id: string) {
+  const [now, setNow] = useState<{ id: string; has: Set<string> }>()
+  useEffect(() => {
+    if (!id) return
+    let live = true, was = '', f: Y.XmlFragment | undefined; const o = s.openPage(id)
+    const read = () => { const l: string[] = [], walk = (n: any) => { if (!(n instanceof Y.XmlElement || n instanceof Y.XmlFragment)) return; if (n instanceof Y.XmlElement && ['pageLink', 'database'].includes(n.nodeName)) l.push(n.getAttribute('page') ?? ''); n.toArray().forEach(walk) }; walk(f); const k = l.sort().join(); if (k !== was) { was = k; setNow({ id, has: new Set(l) }) } }
+    void o.ready.then(() => { if (!live) return; f = o.doc.getXmlFragment('body'); was = '-'; read(); f.observeDeep(read) })
+    return () => { live = false; f?.unobserveDeep(read); s.closePage(id) }
+  }, [s, id])
+  return now?.id === id ? now.has : undefined
+}
 export const useSnap = (s: Space) => useSyncExternalStore(s.subscribe, () => s.snap)
 
 let turns = 0

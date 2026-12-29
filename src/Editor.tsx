@@ -1,4 +1,4 @@
-import { useContext, useEffect, useMemo, useState } from 'react'
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import * as Y from 'yjs'
 import { BlockNoteEditor, BlockNoteSchema, defaultBlockSpecs, defaultInlineContentSpecs, filterSuggestionItems, insertOrUpdateBlockForSlashMenu } from '@blocknote/core'
@@ -10,23 +10,24 @@ import { BlockNoteView } from '@blocknote/mantine'
 import '@blocknote/core/style.css'
 import '@blocknote/react/style.css'
 import '@blocknote/mantine/style.css'
-import { Bell, Bookmark as BookmarkIcon, AppWindow, CalendarDays, Columns2, Columns3, Database as DbIcon, Copy, FileText, FolderInput, Paintbrush, Shapes, Info, MousePointerClick, Radical, RefreshCw, Route, SquareArrowOutUpRight, Table2, TableOfContents, Trash2, UserRound, Workflow, X } from 'lucide-react'
+import { Bell, Bookmark as BookmarkIcon, AppWindow, CalendarDays, Columns2, Columns3, Database as DbIcon, Copy, FileText, FolderInput, Paintbrush, Shapes, Info, Link2, MousePointerClick, Radical, RefreshCw, Route, SquareArrowOutUpRight, Table2, TableOfContents, Trash2, UserRound, Workflow, X } from 'lucide-react'
 import { addFile, colorFor, fileUrl, inTrash, type OpenPage, type Space } from './space'
 import { pageState } from './local'
 import { config, newId } from './config'
 import { isDark, useLook } from './appearance'
 import { addDays, clock, dateBucket, iso, readWhen, showDate } from './values'
 import { CodeBlock, diagrams, highlight, language } from './code'
+import { asMarkdown, copying, isRich, withBoxes } from './clip'
 import { OWN } from './exchange'
 import { TINT, unsafe, untint } from './notion'
 import { Contents, Trail } from './outline'
 import { Ask, BlockSide, MoveBlocks, TURN, turnInto, type Job } from './BlockMenu'
 import { copyPicked, pickedIds, picking, removePicked, unpick } from './select'
-import { follow, go, Icon, Menu, ownLink, titleOf, toast } from './ui'
+import { follow, go, Icon, Menu, ownLink, titleOf } from './ui'
 import { Suggestions } from './suggest'
 import { PhoneBar } from './PhoneBar'
 import { Tab, TabList } from './tabsBlock'
-import { Bookmark, fillBookmark, siteOf, ButtonBlock, Callout, Column, ColumnList, DbBlock, Embed, embedOf, Equation, Here, InlineEquation, Mention, PageLink, Synced } from './blocks'
+import { Bookmark, toCard, ButtonBlock, Callout, Column, ColumnList, DbBlock, Embed, embedOf, Equation, Here, InlineEquation, Mention, PageLink, Synced } from './blocks'
 
 const schema = BlockNoteSchema.create({
   blockSpecs: { ...defaultBlockSpecs, codeBlock: CodeBlock, contents: Contents(), trail: Trail(), callout: Callout(), pageLink: PageLink(), database: DbBlock(), columnList: ColumnList(), column: Column(), tabList: TabList(), tab: Tab(), equation: Equation(), embed: Embed(), synced: Synced(), button: ButtonBlock(), bookmark: Bookmark() },
@@ -157,11 +158,25 @@ const besideLine = { useFloatingOptions: { middleware: [{ name: 'firstLine', fn:
   return { x, y: y + at.top + (text ? parseFloat(css.paddingTop) : 0) + height / 2 - block.getBoundingClientRect().top - rects.floating.height / 2 }
 } }] } }
 
-/** A link pasted on an empty line can become a bookmark, and one to a video, song or map can become the thing itself. */
-function offer(t: string, ed: any) {
+/** A link pasted on an empty line can become a card, and one to a video, song or map can become the thing itself. */
+interface Offer { id: string; url: string; embed?: string }
+function offer(t: string, ed: any): Offer | undefined {
   const b = ed.getTextCursorPosition().block; if (!/^https?:\/\/\S+$/i.test(t) || !URL.canParse(t) || b.type !== 'paragraph' || b.content.length) return
-  const e = embedOf(t), known = e && e.url !== new URL(t).href, become = (x: object) => ed.getBlock(b.id) && ed.replaceBlocks([b.id], [x]).insertedBlocks[0]
-  setTimeout(() => toast('Link added.', ...(known ? [{ label: `Show the ${e.name} content here`, run: () => { become({ type: 'embed', props: { url: t } }) } }] : []), { label: 'Make it a bookmark', run: () => { const n = become({ type: 'bookmark', props: { url: t, title: siteOf(t) } }); if (n) void fillBookmark(ed, n.id, t) } }), 50)
+  const e = embedOf(t); return { id: b.id, url: t, embed: e && e.url !== new URL(t).href ? e.name : undefined }
+}
+/** Asks how a pasted link should look. It never takes the cursor: typing on, or pressing elsewhere, leaves a plain link. */
+function LinkAs({ at, editor, done }: { at: Offer; editor: any; done: () => void }) {
+  const box = useRef<HTMLDivElement>(null), shut = useRef(done); shut.current = done
+  useLayoutEffect(() => {
+    const el = editor.prosemirrorView.dom.querySelector(`[data-id="${at.id}"]`), b = box.current!; if (!el) return shut.current()
+    const place = () => { const r = el.getBoundingClientRect(), v = window.visualViewport, end = v ? v.offsetTop + v.height : innerHeight, y = r.bottom + 6 + b.offsetHeight > end - 60 ? r.top - b.offsetHeight - 6 : r.bottom + 6; b.style.left = Math.max(8, Math.min(r.left, innerWidth - b.offsetWidth - 8)) + 'px'; b.style.top = Math.max(8, y) + 'px' }
+    place(); const key = (e: KeyboardEvent) => { if (!['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation() } shut.current() } }, down = (e: Event) => { if (!b.contains(e.target as Element)) shut.current() }
+    document.addEventListener('keydown', key, true); document.addEventListener('pointerdown', down, true); document.addEventListener('scroll', place, true); addEventListener('resize', place)
+    return () => { document.removeEventListener('keydown', key, true); document.removeEventListener('pointerdown', down, true); document.removeEventListener('scroll', place, true); removeEventListener('resize', place) }
+  }, [at])
+  const run = (f: () => void) => () => { done(); f() }
+  return createPortal(<div ref={box} className="link-as" role="toolbar" aria-label="Show this link as" onPointerDown={e => e.preventDefault()} onMouseDown={e => e.preventDefault()}>
+    <button onClick={run(() => toCard(editor, at.id, at.url))}><BookmarkIcon size={16} />Card</button>{at.embed && <button onClick={run(() => { if (editor.getBlock(at.id)) editor.replaceBlocks([at.id], [{ type: 'embed', props: { url: at.url } }]) })}><AppWindow size={16} />{at.embed}</button>}<button onClick={done}><Link2 size={16} />Plain link</button></div>, document.body)
 }
 /** The blocks picked as a whole, leaving out those inside another picked one. */
 const taken = (editor: any): any[] => { const l = pickedIds(editor.prosemirrorState); return l.map(i => editor.getBlock(i)).filter(b => { if (!b) return false; for (let p = editor.getParentBlock(b.id); p; p = editor.getParentBlock(p.id)) if (l.includes(p.id)) return false; return true }) }
@@ -169,8 +184,9 @@ const taken = (editor: any): any[] => { const l = pickedIds(editor.prosemirrorSt
 function Marks() { const editor = useBlockNoteEditor<any, any, any>(), type = useEditorState({ editor, selector: ({ editor }) => editor.getSelection()?.blocks.length ? '' : editor.getTextCursorPosition().block.type }); return ['bookmark', 'embed'].includes(type) ? null : <FormattingToolbar /> }
 function Body({ space, id, page, talk, still }: { still?: boolean; space: Space; id: string; page: OpenPage; talk?: HTMLElement | null }) {
   useLook()
+  const called = (n: any) => { const a = n.attrs, page = a.page && titleOf(space.snap.pages[a.page]); return n.type.name === 'mention' ? a.kind === 'page' ? page : a.kind === 'date' ? showDate(a.text) : '@' + a.text : n.type.name === 'bookmark' ? [a.title, a.url].filter((x, i, l) => x && l.indexOf(x) === i).join('\n') : page || a.tex || a.url || (n.type.name === 'divider' ? '---' : '') }
   const off = still || space.readOnly || !!space.snap.pages[id]?.locked
-  const [picked, setPicked] = useState(0), [job, setJob] = useState<Job | null>(null), extensions = useMemo(() => { const me = config.me?.id ?? ''; return [picking(setPicked)(), highlight(), diagrams(), CommentsExtension({ threadStore: new YjsThreadStore(me, space.threads(id), space.readOnly ? new Reader(me) : new DefaultThreadStoreAuth(me, 'editor')), resolveUsers: async ids => ids.map(i => ({ id: i, username: space.snap.people[i]?.name ?? 'Someone', avatarUrl: /^data:image\//.test(space.snap.people[i]?.face ?? '') ? space.snap.people[i].face! : '' })) })] }, [])
+  const [picked, setPicked] = useState(0), [job, setJob] = useState<Job | null>(null), [pasted, setPasted] = useState<Offer>(), extensions = useMemo(() => { const me = config.me?.id ?? ''; return [picking(setPicked)(), copying(called)(), highlight(), diagrams(), CommentsExtension({ threadStore: new YjsThreadStore(me, space.threads(id), space.readOnly ? new Reader(me) : new DefaultThreadStoreAuth(me, 'editor')), resolveUsers: async ids => ids.map(i => ({ id: i, username: space.snap.people[i]?.name ?? 'Someone', avatarUrl: /^data:image\//.test(space.snap.people[i]?.face ?? '') ? space.snap.people[i].face! : '' })) })] }, [])
   const user = useMemo(() => ({ name: config.me?.name ?? 'Someone', color: config.face?.color ?? colorFor(config.me?.id ?? '') }), []), nested = space.snap.pages[id]?.kind === 'synced'
   const editor = useCreateBlockNote(withCollaboration({
     // The handle shows from anywhere beside a block, not only over its text, so it does not vanish on the way to it.
@@ -179,7 +195,15 @@ function Body({ space, id, page, talk, still }: { still?: boolean; space: Space;
     // A link to a page of this space, pasted by itself, becomes a mention that keeps the page's name.
     pasteHandler: ({ event, editor: ed, defaultPasteHandler }: any) => {
       const t = event.clipboardData?.getData('text/plain').trim() ?? '', own = /^\S+$/.test(t) ? ownLink(t) : null, p = own?.space === space.id && space.snap.pages[own.page]
-      if (!p || !ed.prosemirrorState.selection.empty || ed.getTextCursorPosition().block.type === 'codeBlock') { offer(t, ed); return defaultPasteHandler() }
+      if (!p || !ed.prosemirrorState.selection.empty || ed.getTextCursorPosition().block.type === 'codeBlock') {
+        const d: DataTransfer = event.clipboardData, html = d.getData('text/html'), words = d.getData('text/plain')
+        if (d.types.includes('blocknote/html') || d.types.includes('vscode-editor-data') || ed.getTextCursorPosition().block.type === 'codeBlock') return defaultPasteHandler()
+        const link = offer(t, ed); if (link) { const done = defaultPasteHandler(); setTimeout(() => setPasted(link), 50); return done }
+        // The layout another app sends along is worth more than its bare text.
+        if (isRich(html)) { const boxes = withBoxes(html); if (!boxes) return defaultPasteHandler({ prioritizeMarkdownOverHTML: false }); ed.pasteHTML(boxes); return true }
+        if (!words.trim().includes('\n') && !/^\s*\[[ xX]?\]\s/.test(words)) return defaultPasteHandler()
+        ed.pasteMarkdown(asMarkdown(words)); return true
+      }
       ed.insertInlineContent([own!.block ? { type: 'link', href: t, content: titleOf(p) } : { type: 'mention', props: { kind: 'page', page: p.id, text: '' } }, ' ']); return true
     },
     collaboration: { fragment: page.doc.getXmlFragment('body'), user, provider: page.provider?.awareness ? { awareness: page.provider.awareness } : undefined },
@@ -198,7 +222,7 @@ function Body({ space, id, page, talk, still }: { still?: boolean; space: Space;
     { title: 'Tabs', subtext: 'Parts of a page, shown one at a time', group, aliases: ['tab', 'sections', 'layout'], icon: <AppWindow size={18} />, onItemClick: () => { const b = insertOrUpdateBlockForSlashMenu(editor, { type: 'tabList', children: [1, 2].map(n => ({ type: 'tab', props: { name: `Tab ${n}` }, children: [{ type: 'paragraph' }] })) } as any) as any, first = b?.children?.[0]?.children?.[0]; if (first) editor.setTextCursorPosition(first.id) } },
     { title: '2 columns', subtext: 'Side by side', group, aliases: ['columns', 'layout', 'split'], icon: <Columns2 size={18} />, onItemClick: () => columns(2) },
     { title: '3 columns', subtext: 'Side by side', group, aliases: ['columns', 'layout', 'split'], icon: <Columns3 size={18} />, onItemClick: () => columns(3) },
-    { title: 'Bookmark', subtext: 'A link with its title and picture', group, aliases: ['link', 'web', 'url', 'website', 'preview'], icon: <BookmarkIcon size={18} />, onItemClick: () => put({ type: 'bookmark' }) },
+    { title: 'Bookmark', subtext: 'A link with its title and picture', group, aliases: ['link', 'card', 'web', 'url', 'website', 'preview'], icon: <BookmarkIcon size={18} />, onItemClick: () => put({ type: 'bookmark' }) },
     { title: 'Embed', subtext: 'A video, map, song or website', group, aliases: ['youtube', 'video', 'spotify', 'map', 'figma', 'website', 'iframe'], icon: <SquareArrowOutUpRight size={18} />, onItemClick: () => put({ type: 'embed' }) },
     { title: 'Equation', subtext: 'Maths on its own line', group, aliases: ['math', 'latex', 'katex', 'formula'], icon: <Radical size={18} />, onItemClick: () => put({ type: 'equation' }) },
     { title: 'Inline equation', subtext: 'Maths inside a sentence', group, aliases: ['math', 'latex', 'formula'], icon: <Radical size={18} />, onItemClick: () => inline('math', { tex: 'x^2' }) },
@@ -207,7 +231,7 @@ function Body({ space, id, page, talk, still }: { still?: boolean; space: Space;
       ...(q.length > 2 ? pages.filter(p => p.kind === 'synced' && !p.draft && pageState.get(p.id)?.text?.trim()).map(p => ({ title: 'Synced: ' + pageState.get(p.id)!.text!.trim().slice(0, 40), subtext: 'Show this block here too', group, icon: <RefreshCw size={18} />, onItemClick: () => put({ type: 'synced', props: { page: p.id } }) })) : [])]),
     { title: 'Reminder', subtext: 'A date that brings itself up', group, aliases: ['remind', 'alarm', 'notify'], icon: <Bell size={18} />, onItemClick: () => link('date', { text: readWhen('tomorrow 9am')!, remind: config.me?.id }) },
     { title: 'Today', subtext: 'Mention today’s date', group, aliases: ['date', 'now'], icon: <CalendarDays size={18} />, onItemClick: () => link('date', { text: iso() }) },
-    ...getDefaultReactSlashMenuItems(editor),
+    ...getDefaultReactSlashMenuItems(editor).map(i => i.title === 'Code Block' ? { ...i, subtext: 'Code or a command, with a button to copy it', aliases: [...i.aliases ?? [], 'copy', 'snippet', 'command'] } : i),
   ], q) }
   const pageItems = (only?: boolean) => Object.values(space.snap.pages).filter(p => p.id !== id && p.kind !== 'template' && p.kind !== 'synced' && !inTrash(space.snap, p.id)).sort((a, b) => b.updated - a.updated).map(p => ({ title: titleOf(p), group: only ? 'Link to' : 'Pages', icon: <Icon page={p} />, onItemClick: () => link('page', { page: p.id }) }))
   const newPage = (q: string) => q.trim() ? [{ title: `New page “${q.trim()}”`, group: 'Make', icon: <FileText size={18} />, onItemClick: () => link('page', { page: space.add({ parent: nested ? null : id, title: q.trim() }) }) }] : []
@@ -232,6 +256,7 @@ function Body({ space, id, page, talk, still }: { still?: boolean; space: Space;
     {!off && <PhoneBar editor={editor} />}
     {talk && createPortal(<div className={`bn-root bn-container bn-mantine ${isDark() ? 'dark' : 'light'}`} data-color-scheme={isDark() ? 'dark' : 'light'} data-mantine-color-scheme={isDark() ? 'dark' : 'light'}><ThreadsSidebar filter="all" sort="position" /></div>, talk)}
   </BlockNoteView>
+    {pasted && !off && <LinkAs key={pasted.id} at={pasted} editor={editor} done={() => setPasted(undefined)} />}
     {job && <MoveBlocks job={job} done={() => setJob(null)} append={ask.append} />}
     {picked > 0 && !off && <div className="picked-bar" role="toolbar" aria-label="Selected blocks" onPointerDown={e => e.preventDefault()} onMouseDown={e => e.preventDefault()}><b>{picked} selected</b>
       <Menu title="Turn into" width={190} label={<><Shapes size={16} />Turn into</>}>{close => TURN.map(([n, type, props]) => <button key={n} className="item" onMouseDown={e => e.preventDefault()} onClick={() => { close(); turnInto(editor, taken(editor), type, props) }}>{n}</button>)}</Menu>

@@ -128,6 +128,8 @@ export async function fillBookmark(editor: any, id: string, url: string) {
   try { const p = await call('POST', 'preview', { url }), b = editor.getBlock(id); if (b?.type === 'bookmark' && b.props.url === url) editor.updateBlock(id, { props: { title: p.title || b.props.title, about: p.about, icon: p.icon, image: p.image } }) } catch { /* the address alone will do */ }
 }
 export const siteOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return u } }
+/** Put a card in the place of a line that holds only a link. */
+export function toCard(editor: any, id: string, url: string) { if (!editor.getBlock(id)) return; const n = editor.replaceBlocks([id], [{ type: 'bookmark', props: { url, title: siteOf(url) } }]).insertedBlocks[0]; if (n) void fillBookmark(editor, n.id, url) }
 /** A link to a web page, with what that page says about itself. */
 export const Bookmark = createReactBlockSpec({ type: 'bookmark', propSchema: { url: { default: '' }, title: { default: '' }, about: { default: '' }, icon: { default: '' }, image: { default: '' } }, content: 'none' }, { render: ({ block, editor }) => {
   const p = block.props, { space } = useContext(Here), [err, setErr] = useState('')

@@ -1,4 +1,5 @@
 // What the handle beside a block offers.
+import { toCard } from './blocks'
 import { createContext, useContext, useState } from 'react'
 import { SideMenuExtension } from '@blocknote/core/extensions'
 import { BlockColorsItem, DragHandleMenu, SideMenu, TableColumnHeaderItem, TableRowHeaderItem, useBlockNoteEditor, useComponentsContext, useExtensionState, usePortalElement } from '@blocknote/react'
@@ -27,10 +28,11 @@ function Items() {
   // The first line names the columns, and the kind of each is worked out from what is in it.
   const toDb = () => { const cell = (c: any) => wordsOf({ content: Array.isArray(c) ? c : c?.content }).trim(), rows: string[][] = (block.content as any).rows.map((r: any) => r.cells.map(cell)), was = bare(block); if (rows.length < 2) return toast('A table needs a line of names and at least one more to become a database.')
     try { const id = addTable(space, space.snap.pages[page]?.kind === 'synced' ? null : page, 'New database', rows, { first: true }), [now] = editor.replaceBlocks([block.id], [{ type: 'database', props: { page: id } } as any]).insertedBlocks; toast('The table is a database now.', { label: 'Undo', run: () => { if (now && editor.getBlock(now.id)) editor.replaceBlocks([now.id], [was]); space.erase(id) } }) } catch (e: any) { toast(e.message) } }
+  const c = block.content as any, lone = Array.isArray(c) && c.filter((x: any) => x.type === 'link' || x.text?.trim()).length === 1 ? c.find((x: any) => x.type === 'link' && /^https?:/i.test(x.href))?.href as string | undefined : undefined // a line with one link and nothing else
   const many = all(), alone = !['column', 'columnList'].includes(editor.getParentBlock(block.id)?.type as string) && block.type !== 'columnList'
   return <DragHandleMenu>
     {alone && many.length > 1 && many.length < 6 && many.every(b => b.type !== 'columnList') && <Item run={() => { const [a, ...rest] = many; editor.transact(() => { editor.removeBlocks(rest.map(b => b.id)); editor.replaceBlocks([a.id], [{ type: 'columnList', children: many.map(b => ({ type: 'column', children: [b] })) } as any]) }) }}>Put side by side</Item>}
-    {(plain === 'inline' || plain === 'plain') && <C.Generic.Menu.Root position="right" sub portalElement={over}><C.Generic.Menu.Trigger sub><C.Generic.Menu.Item className="bn-menu-item" subTrigger>Turn into</C.Generic.Menu.Item></C.Generic.Menu.Trigger><C.Generic.Menu.Dropdown sub className="bn-menu-dropdown">{TURN.map(([n, type, props]) => <Item key={n} run={() => turnInto(editor, all(), type, props)}>{n}</Item>)}<Item run={() => void toPage()}>Page</Item>{alone && <Item run={() => beside(editor, block.id, [{ type: 'paragraph' }])}>2 columns</Item>}</C.Generic.Menu.Dropdown></C.Generic.Menu.Root>}
+    {(plain === 'inline' || plain === 'plain') && <C.Generic.Menu.Root position="right" sub portalElement={over}><C.Generic.Menu.Trigger sub><C.Generic.Menu.Item className="bn-menu-item" subTrigger>Turn into</C.Generic.Menu.Item></C.Generic.Menu.Trigger><C.Generic.Menu.Dropdown sub className="bn-menu-dropdown">{TURN.map(([n, type, props]) => <Item key={n} run={() => turnInto(editor, all(), type, props)}>{n}</Item>)}<Item run={() => void toPage()}>Page</Item>{lone && <Item run={() => toCard(editor, block.id, lone)}>Link card</Item>}{alone && <Item run={() => beside(editor, block.id, [{ type: 'paragraph' }])}>2 columns</Item>}</C.Generic.Menu.Dropdown></C.Generic.Menu.Root>}
     {block.type === 'table' && many.length < 2 && <Item run={toDb}>Turn into a database</Item>}
     <Item run={() => { const l = all(); editor.insertBlocks(l.map(bare), l[l.length - 1].id, 'after') }}>Duplicate</Item>
     <Item run={() => ask.move({ blocks: all(), editor })}>Move to another page</Item>
