@@ -3,7 +3,7 @@ import * as Y from 'yjs'
 import type { Page, Prop, Snap } from '../src/space.ts'
 import { COMPUTED, isDone, plain, propsOf, statusProp, valueOf } from '../src/values.ts'
 import { COLORS, newId, statusOptions } from './stand-in.ts'
-import { addBlocks, fromMarkdown, readWords, swapWords, toMarkdown } from './markdown.ts'
+import { addBlocks, fromMarkdown, pageLine, readWords, swapWords, toMarkdown } from './markdown.ts'
 import type { Key, Role } from './db.ts'
 
 type Any = Record<string, any>
@@ -117,7 +117,7 @@ export function desk(d: Desk, version: string) {
       case 'create_page': {
         const at = a.parent ? find(a.parent) : (() => { const space = pick(); return { space, s: snapOf(space), p: null } })(), db = at.p?.kind === 'db' ? at.p : undefined, g = given(at.s, db), pic = icon(), blocks = a.text ? fromMarkdown(a.text, nameOf(at.s)) : []
         const id = await make(at.space, at.s, { kind: db ? 'row' : 'page', title: title(), parent: at.p?.id ?? null, icon: pic, asked: g.asked }, g.props)
-        if (blocks.length) await write(at.space, id, b => addBlocks(b, blocks)); return `Made “${title() || 'Untitled'}”, id ${id}.`
+        if (blocks.length) await write(at.space, id, b => addBlocks(b, blocks)); if (at.p && !db && !at.p.locked) await write(at.space, at.p.id, b => addBlocks(b, [pageLine(id)])); return `Made “${title() || 'Untitled'}”, id ${id}.`
       }
       case 'update_page': {
         const { space, s, p } = find(a.page), g = given(s, p.kind === 'row' ? s.pages[p.parent ?? ''] : undefined), pic = icon(), name = title(); if (name === undefined && pic === undefined && !a.properties) throw new Oops('Say what to change: title, icon or properties.')

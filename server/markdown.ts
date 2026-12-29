@@ -114,6 +114,8 @@ export function addBlocks(body: Y.XmlFragment, l: Y.XmlElement[]) {
   const g = body.length ? body.get(0) as Y.XmlElement : null; if (!g) return body.insert(0, [el('blockGroup', {}, l)])
   const last = kidsOf(g).at(-1), it = last && kidsOf(last); if (it?.length === 1 && it[0].nodeName === 'paragraph' && !words(it[0], () => 'x')) g.delete(g.length - 1, 1); g.push(l)
 }
+/** The line that shows a page inside another. */
+export const pageLine = (id: string) => el('blockContainer', { id: newId() }, [el('pageLink', { page: id })])
 /** Change some words, wherever they are, keeping how they look. Says how many times they were found, and changes them only if that is once. */
 export function swapWords(body: Y.XmlFragment, find: string, put: string) {
   const hits: [Y.XmlText, number][] = []

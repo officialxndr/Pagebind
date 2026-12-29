@@ -439,6 +439,28 @@ export class Space {
     const a = sib[i - 1]?.order, b = sib[i]?.order
     this.set(id, { parent: t.parent, order: a === undefined ? (b ?? 1) - 1 : b === undefined ? a + 1 : (a + b) / 2 })
   }
+  /** Pages went from one page to another: each gives up its line in the text of the first and gets one in the second. */
+  async rehome(ids: string[], from: (string | null)[], to: string | null) { for (const [i, id] of ids.entries()) if (from[i] !== to) { if (from[i]) await this.unline(from[i]!, id); if (to) await this.line(to, id) } }
+  /** Whether this device holds the text of a page, or knows that it has none yet. */
+  private async body(id: string, f: (b: Y.XmlFragment, doc: Y.Doc) => void) {
+    const p = this.snap.pages[id]; if (!p || this.readOnly || p.locked || !['page', 'row'].includes(p.kind)) return
+    const o = this.openPage(id); try { await o.ready; const b = o.doc.getXmlFragment('body'); for (let i = 0; i < 30 && !b.length && p.rev; i++) await new Promise(r => setTimeout(r, 100)); if (b.length || !p.rev) o.doc.transact(() => f(b, o.doc)) } finally { this.closePage(id) }
+  }
+  /** Gives a page a line of its own at the end of another page's text, unless it is on there already. */
+  line(on: string, id: string) {
+    return this.body(on, b => {
+      if (scan(b).links.includes(id)) return
+      const box = new Y.XmlElement('blockContainer'), link = new Y.XmlElement('pageLink'); box.setAttribute('id', newId()); link.setAttribute('page', id); box.insert(0, [link])
+      if (!b.length) { const g = new Y.XmlElement('blockGroup'); g.insert(0, [box]); return b.insert(0, [g]) }
+      const g = b.get(0) as Y.XmlElement, last = g.length ? g.get(g.length - 1) as Y.XmlElement : undefined, only = last?.length === 1 ? last.get(0) as Y.XmlElement : undefined // an empty line at the end stays the end
+      g.insert(g.length - (only?.nodeName === 'paragraph' && !scan(last as any).text.trim() && !scan(last as any).links.length ? 1 : 0), [box])
+    })
+  }
+  private unline(on: string, id: string) {
+    return this.body(on, b => {
+      const walk = (n: any) => { if (!(n instanceof Y.XmlElement || n instanceof Y.XmlFragment)) return; for (let i = n.length - 1; i >= 0; i--) { const c = n.get(i) as any; if (c instanceof Y.XmlElement && c.nodeName === 'blockContainer' && c.length === 1 && (c.get(0) as Y.XmlElement).nodeName === 'pageLink' && (c.get(0) as Y.XmlElement).getAttribute('page') === id) { if (n.length > 1) n.delete(i, 1); else { c.delete(0, 1); c.insert(0, [new Y.XmlElement('paragraph')]) } } else walk(c) } }; walk(b)
+    })
+  }
   /** Put rows, in this order, just before or after another row. */
   place(ids: string[], target: string, after: boolean) {
     const t = this.snap.pages[target]; if (!t || ids.includes(target)) return
@@ -473,13 +495,13 @@ export function become(was: string, now: string) {
 }
 export const kids = (s: Snap, parent: string | null) => Object.values(s.pages).filter(p => !p.trashed && p.kind !== 'template' && p.kind !== 'synced' && (p.parent === parent || (parent === null && p.kind !== 'row' && p.parent && !s.pages[p.parent]))).sort((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1))
 export const inTrash = (s: Snap, id: string) => { const seen = new Set<string>(); for (let p: string | null = id; p && !seen.has(p); p = s.pages[p]?.parent ?? null) { if (s.pages[p]?.trashed) return true; seen.add(p) } return false }
-/** The pages that have a line of their own in a page's text, read from the text itself so that it is never out of date. Nothing until the text is there. */
+/** The pages that a page's text shows or mentions, read from the text itself so that it is never out of date. Nothing until the text is there. */
 export function usePlaced(s: Space, id: string) {
   const [now, setNow] = useState<{ id: string; has: Set<string> }>()
   useEffect(() => {
     if (!id) return
     let live = true, was = '', f: Y.XmlFragment | undefined; const o = s.openPage(id)
-    const read = () => { const l: string[] = [], walk = (n: any) => { if (!(n instanceof Y.XmlElement || n instanceof Y.XmlFragment)) return; if (n instanceof Y.XmlElement && ['pageLink', 'database'].includes(n.nodeName)) l.push(n.getAttribute('page') ?? ''); n.toArray().forEach(walk) }; walk(f); const k = l.sort().join(); if (k !== was) { was = k; setNow({ id, has: new Set(l) }) } }
+    const read = () => { const l: string[] = [], walk = (n: any) => { if (!(n instanceof Y.XmlElement || n instanceof Y.XmlFragment)) return; if (n instanceof Y.XmlElement && n.getAttribute('page')) l.push(n.getAttribute('page')!); n.toArray().forEach(walk) }; walk(f); const k = l.sort().join(); if (k !== was) { was = k; setNow({ id, has: new Set(l) }) } }
     void o.ready.then(() => { if (!live) return; f = o.doc.getXmlFragment('body'); was = '-'; read(); f.observeDeep(read) })
     return () => { live = false; f?.unobserveDeep(read); s.closePage(id) }
   }, [s, id])

@@ -29,8 +29,8 @@ export function moveTo(space: Space, ids: string[], to: string | null) {
   space.edit(() => was.forEach((p, i) => {
     const kind = p.kind === 'db' ? 'db' : target?.kind === 'db' ? 'row' : 'page', values = kind === 'row' && target ? carried(space, p, target) : []
     space.set(p.id, { parent: to, kind, order: last + i + 1, sub: undefined }); for (const [k, v] of values) { space.setProp(p.id, k, v); added.push([p.id, k]) }
-  })); space.quiet--
-  toast(`${was.length > 1 ? `${was.length} items` : `“${titleOf(was[0])}”`} moved to ${target ? titleOf(target) : 'the top of your pages'}.`, { label: 'Undo', run: () => space.edit(() => { for (const [id, k] of added) space.setProp(id, k, undefined); for (const p of was) space.set(p.id, { parent: p.parent, kind: p.kind, order: p.order, sub: p.sub }) }) }, ...(target ? [{ label: 'Open', run: () => go(space.id, target.id) }] : []))
+  })); space.quiet--; void space.rehome(was.map(p => p.id), was.map(p => p.parent), to)
+  toast(`${was.length > 1 ? `${was.length} items` : `“${titleOf(was[0])}”`} moved to ${target ? titleOf(target) : 'the top of your pages'}.`, { label: 'Undo', run: () => space.edit(() => { for (const [id, k] of added) space.setProp(id, k, undefined); for (const p of was) space.set(p.id, { parent: p.parent, kind: p.kind, order: p.order, sub: p.sub }); for (const p of was) void space.rehome([p.id], [to], p.parent) }) }, ...(target ? [{ label: 'Open', run: () => go(space.id, target.id) }] : []))
 }
 
 let job: { space: Space; ids: string[] } | null = null; const subs = new Set<() => void>(), ask = (j: typeof job) => { job = j; subs.forEach(f => f()) }
