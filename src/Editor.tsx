@@ -27,6 +27,7 @@ import { follow, goNew, Icon, Menu, ownLink, titleOf } from './ui'
 import { Suggestions } from './suggest'
 import { PhoneBar } from './PhoneBar'
 import { Tab, TabList } from './tabsBlock'
+import { useNested } from './nest'
 import { Bookmark, toCard, ButtonBlock, Callout, Column, ColumnList, DbBlock, Embed, embedOf, Equation, Here, InlineEquation, Mention, PageLink, Synced } from './blocks'
 
 const schema = BlockNoteSchema.create({
@@ -208,6 +209,7 @@ function Body({ space, id, page, talk, still }: { still?: boolean; space: Space;
     },
     collaboration: { fragment: page.doc.getXmlFragment('body'), user, provider: page.provider?.awareness ? { awareness: page.provider.awareness } : undefined },
   }))
+  useNested(space, id, page, editor)
   const inline = (type: string, props: object) => editor.insertInlineContent([{ type, props }, ' '] as any), link = (kind: string, props: { page?: string; text?: string; remind?: string }) => inline('mention', { kind, page: '', text: '', ...props }), dated = (d: string) => dateBucket(d, 'day').name + (d.length > 10 ? `, ${clock(new Date(d))}` : ''), remind = (d: string) => ({ title: `Remind me: ${dated(d)}`, group: 'Reminders', icon: <Bell size={18} />, onItemClick: () => link('date', { text: d, remind: config.me?.id }) })
   const put = (b: object) => { insertOrUpdateBlockForSlashMenu(editor, b as any) }
   const columns = (n: number) => { const b = insertOrUpdateBlockForSlashMenu(editor, { type: 'columnList', children: Array.from({ length: n }, () => ({ type: 'column', children: [{ type: 'paragraph' }] })) } as any) as any; const first = b?.children?.[0]?.children?.[0]; if (first) editor.setTextCursorPosition(first.id) }

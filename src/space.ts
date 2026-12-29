@@ -40,7 +40,7 @@ export interface View {
 }
 export interface Page {
   id: string; kind: 'page' | 'db' | 'row' | 'template' | 'synced'; title: string; icon: string; cover: string; /** How far down the cover is shown, in percent. The middle if not set. */ coverY?: number; credit?: { name: string; url: string }; parent: string | null; order: number
-  created: number; updated: number; /** Who made this, and who changed it last. Missing on anything from before this was kept. */ by?: string; editor?: string; rev?: string; links?: string[]; trashed?: number
+  created: number; updated: number; /** Who made this, and who changed it last. Missing on anything from before this was kept. */ by?: string; editor?: string; rev?: string; links?: string[]; trashed?: number; /** In the trash: where its line was in the page it belongs to, so it can go back there. */ spot?: { after?: string; db?: true; own?: string }
   /** How the page is laid out, and whether it is protected from changes by accident. */ wide?: boolean; small?: boolean; font?: 'serif' | 'mono'; locked?: boolean
   /** The last time this was given to someone, and people mentioned in its text. Their inboxes read these. */ asked?: { to: string; by: string; at: number }; dated?: { by: string; at: number }; called?: Record<string, { by: string; at: number }>; /** Reminders written in its text: when, and for whom. */ alarms?: [when: string, who: string][]
   /** Rows: finishing this one makes the next, with this date moved on. */ repeat?: { prop: string; every: 'day' | 'workday' | 'week' | 'month'; n: number; day?: number }
@@ -441,25 +441,45 @@ export class Space {
   }
   /** Pages went from one page to another: each gives up its line in the text of the first and gets one in the second. */
   async rehome(ids: string[], from: (string | null)[], to: string | null) { for (const [i, id] of ids.entries()) if (from[i] !== to) { if (from[i]) await this.unline(from[i]!, id); if (to) await this.line(to, id) } }
-  /** Whether this device holds the text of a page, or knows that it has none yet. */
+  /** Changes the text of a page, open or not, once this device holds it or knows that it has none yet. */
   private async body(id: string, f: (b: Y.XmlFragment, doc: Y.Doc) => void) {
-    const p = this.snap.pages[id]; if (!p || this.readOnly || p.locked || !['page', 'row'].includes(p.kind)) return
+    const p = this.snap.pages[id]; if (!p || this.readOnly || !['page', 'row', 'template'].includes(p.kind) || Object.keys(p.views).length) return
     const o = this.openPage(id); try { await o.ready; const b = o.doc.getXmlFragment('body'); for (let i = 0; i < 30 && !b.length && p.rev; i++) await new Promise(r => setTimeout(r, 100)); if (b.length || !p.rev) o.doc.transact(() => f(b, o.doc)) } finally { this.closePage(id) }
   }
-  /** Gives a page a line of its own at the end of another page's text, unless it is on there already. */
-  line(on: string, id: string) {
+  /** Gives a page a line of its own in another page's text, unless it is on there already: at the end, or where it was before it went to the trash. */
+  line(on: string, id: string, spot?: Page['spot']) {
     return this.body(on, b => {
       if (scan(b).links.includes(id)) return
-      const box = new Y.XmlElement('blockContainer'), link = new Y.XmlElement('pageLink'); box.setAttribute('id', newId()); link.setAttribute('page', id); box.insert(0, [link])
+      const box = new Y.XmlElement('blockContainer'), link = new Y.XmlElement(spot?.db ? 'database' : 'pageLink'); box.setAttribute('id', newId()); link.setAttribute('page', id); if (spot?.own) link.setAttribute('own', spot.own); box.insert(0, [link])
       if (!b.length) { const g = new Y.XmlElement('blockGroup'); g.insert(0, [box]); return b.insert(0, [g]) }
-      const g = b.get(0) as Y.XmlElement, last = g.length ? g.get(g.length - 1) as Y.XmlElement : undefined, only = last?.length === 1 ? last.get(0) as Y.XmlElement : undefined // an empty line at the end stays the end
+      const g = b.get(0) as Y.XmlElement, put = (n: any): boolean => { if (!(n instanceof Y.XmlElement)) return false; for (let i = 0; i < n.length; i++) { const c = n.get(i) as any; if (c instanceof Y.XmlElement && c.nodeName === 'blockContainer' && c.getAttribute('id') === spot!.after) { n.insert(i + 1, [box]); return true } if (put(c)) return true } return false }
+      if (spot?.after === '') return g.insert(0, [box]); if (spot?.after && put(g)) return
+      const last = g.length ? g.get(g.length - 1) as Y.XmlElement : undefined, only = last?.length === 1 ? last.get(0) as Y.XmlElement : undefined // an empty line at the end stays the end
       g.insert(g.length - (only?.nodeName === 'paragraph' && !scan(last as any).text.trim() && !scan(last as any).links.length ? 1 : 0), [box])
     })
   }
-  private unline(on: string, id: string) {
-    return this.body(on, b => {
-      const walk = (n: any) => { if (!(n instanceof Y.XmlElement || n instanceof Y.XmlFragment)) return; for (let i = n.length - 1; i >= 0; i--) { const c = n.get(i) as any; if (c instanceof Y.XmlElement && c.nodeName === 'blockContainer' && c.length === 1 && (c.get(0) as Y.XmlElement).nodeName === 'pageLink' && (c.get(0) as Y.XmlElement).getAttribute('page') === id) { if (n.length > 1) n.delete(i, 1); else { c.delete(0, 1); c.insert(0, [new Y.XmlElement('paragraph')]) } } else walk(c) } }; walk(b)
+  /** Takes the lines of a page out of another page's text. Tells where the first of them was. */
+  private async unline(on: string, id: string) {
+    let spot: Page['spot']
+    await this.body(on, b => {
+      const walk = (n: any, top: boolean) => { if (!(n instanceof Y.XmlElement || n instanceof Y.XmlFragment)) return; for (let i = n.length - 1; i >= 0; i--) {
+        const c = n.get(i) as any, k = c instanceof Y.XmlElement && c.nodeName === 'blockContainer' && c.length === 1 ? c.get(0) as Y.XmlElement : undefined
+        if (!k || !SHOWS.includes(k.nodeName) || k.getAttribute('page') !== id) { walk(c, n === b); continue }
+        spot = { after: i ? (n.get(i - 1) as Y.XmlElement).getAttribute?.('id') : top ? '' : undefined, ...(k.nodeName === 'database' && { db: true as const, own: k.getAttribute('own') || undefined }) }
+        if (n.length > 1) n.delete(i, 1); else { c.delete(0, 1); c.insert(0, [new Y.XmlElement('paragraph')]) }
+      } }; walk(b, false)
     })
+    return spot
+  }
+  /** Every page inside another has a line in its text, and one in the trash has none. Puts right what was made or trashed without the text at hand. */
+  async tidy(on: string) {
+    const o = this.openPage(on)
+    try {
+      await o.ready; if (config.spaces.find(x => x.id === this.id)?.remote && !o.provider?.isSynced) return // others may have put it right already
+      const s = this.snap, has = scan(o.doc.getXmlFragment('body')).links, all = shownBy(o.doc.getXmlFragment('body')); if (!s.pages[on] || inTrash(s, on)) return
+      for (const k of kids(s, on)) if (!has.includes(k.id)) await this.line(on, k.id)
+      for (const id of new Set(all)) if (s.pages[id]?.parent === on && s.pages[id].trashed) { const spot = await this.unline(on, id); if (spot) this.edit(() => this.pages.get(id)?.set('spot', spot)) }
+    } finally { this.closePage(on) }
   }
   /** Put rows, in this order, just before or after another row. */
   place(ids: string[], target: string, after: boolean) {
@@ -469,8 +489,17 @@ export class Space {
     if (b - a > 1e-6) return this.edit(() => ids.forEach((id, n) => this.set(id, { order: a + (b - a) * (n + 1) / (ids.length + 1) })))
     this.edit(() => [...rest.slice(0, i).map(p => p.id), ...ids, ...rest.slice(i).map(p => p.id)].forEach((id, n) => this.pages.get(id)?.set('order', n + 1))) // no room left between the two
   }
-  trash(id: string) { this.set(id, { trashed: Date.now() }) }
-  restore(id: string) { const p = this.snap.pages[id]; this.edit(() => { const m = this.pages.get(id); m?.delete('trashed'); if (p.parent && (!this.snap.pages[p.parent] || inTrash(this.snap, p.parent))) m?.set('parent', null) }) }
+  /** To the trash, and off the page it is on. */
+  trash(id: string, spot?: Page['spot']) {
+    const on = this.snap.pages[id]?.parent; this.set(id, { trashed: Date.now(), spot }); if (!on || this.snap.pages[on]?.kind === 'db') return
+    void this.unline(on, id).then(at => { if (at && this.snap.pages[id]?.trashed) this.edit(() => this.pages.get(id)?.set('spot', at)) })
+  }
+  /** Out of the trash and back where it was, or in another page. */
+  restore(id: string, to?: string | null) {
+    const p = this.snap.pages[id]; if (!p) return; const on = to !== undefined ? to : p.parent && this.snap.pages[p.parent] && !inTrash(this.snap, p.parent) ? p.parent : null
+    this.edit(() => { const m = this.pages.get(id); m?.delete('trashed'); m?.delete('spot'); if (on !== p.parent) m?.set('parent', on) })
+    if (on && this.snap.pages[on]?.kind !== 'db') void this.line(on, id, on === p.parent ? p.spot : undefined)
+  }
   erase(id: string) {
     const all = Object.keys(this.snap.pages).filter(p => this.under(p, id))
     this.edit(() => { all.forEach(p => { this.pages.delete(p); if (this.doc.share.has('threads:' + p)) this.threads(p).clear() }); for (const n of this.snap.notes) if (all.includes(n.page)) this.notes.delete(n.id) })
@@ -495,17 +524,20 @@ export function become(was: string, now: string) {
 }
 export const kids = (s: Snap, parent: string | null) => Object.values(s.pages).filter(p => !p.trashed && p.kind !== 'template' && p.kind !== 'synced' && (p.parent === parent || (parent === null && p.kind !== 'row' && p.parent && !s.pages[p.parent]))).sort((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1))
 export const inTrash = (s: Snap, id: string) => { const seen = new Set<string>(); for (let p: string | null = id; p && !seen.has(p); p = s.pages[p]?.parent ?? null) { if (s.pages[p]?.trashed) return true; seen.add(p) } return false }
-/** The pages that a page's text shows or mentions, read from the text itself so that it is never out of date. Nothing until the text is there. */
+const SHOWS = ['pageLink', 'database']
+/** The pages and databases that have a line in a text, one for each line. */
+export function shownBy(f: Y.XmlFragment) { const l: string[] = [], walk = (n: any) => { if (n instanceof Y.XmlElement && SHOWS.includes(n.nodeName) && n.getAttribute('page')) l.push(n.getAttribute('page')!); if (n instanceof Y.XmlElement || n instanceof Y.XmlFragment) n.toArray().forEach(walk) }; walk(f); return l }
+/** The pages that a page's text shows or mentions, and those that have a line there, read from the text itself so that it is never out of date. Nothing until the text is there. */
 export function usePlaced(s: Space, id: string) {
-  const [now, setNow] = useState<{ id: string; has: Set<string> }>()
+  const [now, setNow] = useState<{ id: string; has: Set<string>; lines: Set<string> }>()
   useEffect(() => {
     if (!id) return
     let live = true, was = '', f: Y.XmlFragment | undefined; const o = s.openPage(id)
-    const read = () => { const l: string[] = [], walk = (n: any) => { if (!(n instanceof Y.XmlElement || n instanceof Y.XmlFragment)) return; if (n instanceof Y.XmlElement && n.getAttribute('page')) l.push(n.getAttribute('page')!); n.toArray().forEach(walk) }; walk(f); const k = l.sort().join(); if (k !== was) { was = k; setNow({ id, has: new Set(l) }) } }
+    const read = () => { const l: string[] = [], walk = (n: any) => { if (!(n instanceof Y.XmlElement || n instanceof Y.XmlFragment)) return; if (n instanceof Y.XmlElement && n.getAttribute('page')) l.push(n.getAttribute('page')!); n.toArray().forEach(walk) }; walk(f); const own = shownBy(f!), k = l.sort().join() + '|' + [...own].sort().join(); if (k !== was) { was = k; setNow({ id, has: new Set(l), lines: new Set(own) }) } }
     void o.ready.then(() => { if (!live) return; f = o.doc.getXmlFragment('body'); was = '-'; read(); f.observeDeep(read) })
     return () => { live = false; f?.unobserveDeep(read); s.closePage(id) }
   }, [s, id])
-  return now?.id === id ? now.has : undefined
+  return now?.id === id ? now : undefined
 }
 export const useSnap = (s: Space) => useSyncExternalStore(s.subscribe, () => s.snap)
 
